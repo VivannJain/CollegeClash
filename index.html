@@ -1,0 +1,2804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CollegeClash | Head-to-Head College & Program Cost Arena</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    @keyframes screenFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .screen-animate {
+      animation: screenFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .card-glow-sky:hover {
+      box-shadow: 0 0 36px -6px rgba(56, 189, 248, 0.25);
+    }
+    .card-glow-emerald:hover {
+      box-shadow: 0 0 36px -6px rgba(52, 211, 153, 0.25);
+    }
+    .card-glow-purple:hover {
+      box-shadow: 0 0 36px -6px rgba(168, 85, 247, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-[#07090E] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-slate-950 overflow-x-hidden">
+
+  <!-- Ambient Glow Background Accents -->
+  <div class="fixed top-0 left-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+  <div class="fixed bottom-0 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+  <!-- ========================================================================= -->
+  <!-- TOP NAVIGATION BAR -->
+  <!-- ========================================================================= -->
+  <header class="w-full px-4 sm:px-6 py-3.5 flex items-center justify-between z-40 border-b border-slate-900/90 bg-[#07090E]/85 backdrop-blur-md sticky top-0">
+    <div class="flex items-center gap-2.5 cursor-pointer" onclick="goToStep(1)">
+      <div class="h-9 w-9 rounded-xl bg-gradient-to-tr from-sky-400 to-indigo-600 flex items-center justify-center font-black text-slate-950 text-lg shadow-lg shadow-sky-500/20">
+        C
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">College<span class="text-sky-400">Clash</span></span>
+        <span class="hidden sm:inline-block text-[10px] uppercase font-bold tracking-widest bg-sky-950/80 text-sky-400 px-2.5 py-0.5 rounded-full border border-sky-800/40">
+          Asia Arena
+        </span>
+      </div>
+    </div>
+
+    <!-- Header Utility Pills (Tucked away to keep Clash primary) -->
+    <div class="flex items-center gap-2">
+      <button onclick="openDrawer('scholarships')" class="text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-full border border-slate-800 hover:border-slate-700 bg-slate-900/80 transition flex items-center gap-1.5">
+        <i data-lucide="award" class="w-3.5 h-3.5 text-emerald-400"></i>
+        <span class="hidden md:inline">Scholarships</span>
+      </button>
+
+      <button onclick="openDrawer('profile')" class="text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-full border border-slate-800 hover:border-slate-700 bg-slate-900/80 transition flex items-center gap-1.5">
+        <i data-lucide="rocket" class="w-3.5 h-3.5 text-purple-400"></i>
+        <span class="hidden md:inline">EC Profile</span>
+      </button>
+
+      <button onclick="openSavedClashes()" class="text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-full border border-slate-800 hover:border-slate-700 bg-slate-900/80 transition flex items-center gap-1.5">
+        <i data-lucide="bookmark" class="w-3.5 h-3.5 text-amber-400"></i>
+        <span class="hidden sm:inline">Saved</span>
+        <span id="saved-count-pill" class="bg-slate-800 text-slate-300 text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+      </button>
+
+      <button onclick="openStoryModal()" class="text-xs text-slate-400 hover:text-white px-2.5 py-1.5 rounded-full border border-slate-800/80 bg-slate-900/50 transition flex items-center gap-1">
+        <i data-lucide="info" class="w-3.5 h-3.5 text-sky-400"></i>
+        <span class="hidden lg:inline">Our Story</span>
+      </button>
+
+      <!-- Step Indicator & Back Button -->
+      <div id="progress-indicator" class="hidden items-center gap-2 bg-slate-900 border border-slate-700/80 px-3 py-1.5 rounded-full text-xs text-slate-300 font-medium ml-1">
+        <span id="step-name" class="hidden sm:inline text-[11px] text-slate-400">Step 2</span>
+        <button id="nav-back-btn" onclick="goBack()" class="text-sky-400 hover:text-sky-300 font-bold flex items-center gap-1 transition">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- SCREEN 1: STREAM GATEWAY (CLASH-FIRST HOMEPAGE) -->
+  <!-- ========================================================================= -->
+  <section id="screen-1" class="flex-1 flex flex-col items-center justify-center px-4 py-12 max-w-6xl mx-auto w-full screen-animate">
+    <div class="text-center max-w-2xl mb-12">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300 mb-6 shadow-sm">
+        <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span> 2026–2027 Fee Baseline • India, Singapore, Hong Kong & East Asia
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
+        Stop guessing. <br/>
+        <span class="bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">Clash your admits head-to-head.</span>
+      </h1>
+      <p class="text-slate-400 mt-4 text-base sm:text-lg leading-relaxed">
+        Compare real out-of-pocket costs, intra-university program tracks, work-bond traps, stipend offsets, and salary payback timelines across Asia.
+      </p>
+    </div>
+
+    <!-- 3 Stream Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl">
+      <!-- Science & Tech -->
+      <button onclick="selectStream('science')" class="group text-left p-8 rounded-3xl bg-slate-900/40 hover:bg-slate-900/90 border border-slate-800 hover:border-sky-500/80 transition-all duration-300 transform hover:-translate-y-1.5 card-glow-sky flex flex-col justify-between h-80 relative overflow-hidden">
+        <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-sky-500/10 rounded-full blur-2xl group-hover:bg-sky-500/25 transition duration-500"></div>
+        <div>
+          <div class="h-14 w-14 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 group-hover:scale-110 group-hover:bg-sky-500 group-hover:text-slate-950 transition duration-300 mb-6">
+            <i data-lucide="cpu" class="w-7 h-7"></i>
+          </div>
+          <span class="text-xs uppercase font-extrabold tracking-wider text-sky-400">Arena 01</span>
+          <h2 class="text-2xl font-bold text-white mt-1 group-hover:text-sky-300 transition">Science & Tech</h2>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">B.Tech / B.Eng, Renaissance Engineering, MBBS, BCA/Data Science & Research.</p>
+        </div>
+        <div class="flex items-center text-xs font-bold text-slate-300 group-hover:text-white gap-2">
+          <span>Select Track</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-1.5 transition"></i>
+        </div>
+      </button>
+
+      <!-- Commerce & Management -->
+      <button onclick="selectStream('commerce')" class="group text-left p-8 rounded-3xl bg-slate-900/40 hover:bg-slate-900/90 border border-slate-800 hover:border-emerald-500/80 transition-all duration-300 transform hover:-translate-y-1.5 card-glow-emerald flex flex-col justify-between h-80 relative overflow-hidden">
+        <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/25 transition duration-500"></div>
+        <div>
+          <div class="h-14 w-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-slate-950 transition duration-300 mb-6">
+            <i data-lucide="trending-up" class="w-7 h-7"></i>
+          </div>
+          <span class="text-xs uppercase font-extrabold tracking-wider text-emerald-400">Arena 02</span>
+          <h2 class="text-2xl font-bold text-white mt-1 group-hover:text-emerald-300 transition">Commerce & Mgmt</h2>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">BBA / Business, B.Com (Hons), CA / CS / CFA Charters, 5-Yr IPM & Flagship MBA.</p>
+        </div>
+        <div class="flex items-center text-xs font-bold text-slate-300 group-hover:text-white gap-2">
+          <span>Select Track</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-1.5 transition"></i>
+        </div>
+      </button>
+
+      <!-- Arts, Law & Design -->
+      <button onclick="selectStream('arts')" class="group text-left p-8 rounded-3xl bg-slate-900/40 hover:bg-slate-900/90 border border-slate-800 hover:border-purple-500/80 transition-all duration-300 transform hover:-translate-y-1.5 card-glow-purple flex flex-col justify-between h-80 relative overflow-hidden">
+        <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl group-hover:bg-purple-500/25 transition duration-500"></div>
+        <div>
+          <div class="h-14 w-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 group-hover:scale-110 group-hover:bg-purple-500 group-hover:text-slate-950 transition duration-300 mb-6">
+            <i data-lucide="scale" class="w-7 h-7"></i>
+          </div>
+          <span class="text-xs uppercase font-extrabold tracking-wider text-purple-400">Arena 03</span>
+          <h2 class="text-2xl font-bold text-white mt-1 group-hover:text-purple-300 transition">Arts, Law & Design</h2>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">5-Yr Integrated Law (NLUs), Liberal Arts, B.Des Design & Psych/Econ Honours.</p>
+        </div>
+        <div class="flex items-center text-xs font-bold text-slate-300 group-hover:text-white gap-2">
+          <span>Select Track</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-1.5 transition"></i>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SCREEN 2: DEGREE TRACK SELECTION -->
+  <!-- ========================================================================= -->
+  <section id="screen-2" class="hidden flex-1 px-4 py-8 max-w-5xl mx-auto w-full screen-animate">
+    <div class="mb-8">
+      <div class="text-xs uppercase font-bold tracking-widest text-sky-400 mb-1" id="degree-stream-subtitle">SCIENCE & TECH</div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Choose Your Target Track</h2>
+      <p class="text-sm text-slate-400 mt-1">Program durations and annualized cost metrics calibrate automatically to each track.</p>
+    </div>
+
+    <div id="degrees-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4"></div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SCREEN 3: COUNTRY SELECTOR (MULTI-SELECT CROSS-BORDER CLASHES) -->
+  <!-- ========================================================================= -->
+  <section id="screen-3" class="hidden flex-1 px-4 py-8 max-w-5xl mx-auto w-full screen-animate">
+    <div class="mb-8">
+      <div class="text-xs uppercase font-bold tracking-widest text-sky-400 mb-1" id="country-degree-subtitle">B.TECH / B.ENG</div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Select Countries to Clash</h2>
+      <p class="text-sm text-slate-400 mt-1">Pick one country—or check multiple countries (e.g., Hong Kong + Singapore + India) to compare side-by-side.</p>
+    </div>
+
+    <div id="countries-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-24"></div>
+
+    <!-- Floating Proceed Bar -->
+    <div id="step3-country-cta" class="fixed bottom-8 left-1/2 -translate-x-1/2 w-full max-w-md px-4 z-30">
+      <button onclick="proceedToRoster()" class="w-full bg-gradient-to-r from-sky-400 via-indigo-500 to-purple-500 hover:opacity-95 text-slate-950 font-extrabold py-4 px-6 rounded-2xl shadow-2xl shadow-sky-500/25 flex items-center justify-center gap-2 transition duration-200 transform hover:-translate-y-0.5">
+        <span id="step3-country-cta-text">Browse Contenders</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SCREEN 4: CONTENDER DRAFT (INTRA-UNIVERSITY & CROSS-BORDER PROGRAMS) -->
+  <!-- ========================================================================= -->
+  <section id="screen-4" class="hidden flex-1 px-4 py-8 max-w-6xl mx-auto w-full screen-animate">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <div class="text-xs uppercase font-bold tracking-widest text-sky-400 mb-1" id="colleges-degree-subtitle">B.TECH • ASIA</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Draft 2 or 3 Programs to Clash</h2>
+        <p class="text-sm text-slate-400 mt-1">Compare different universities or pit multiple tracks inside the same university against each other.</p>
+      </div>
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <button onclick="goToStep(3)" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 transition flex items-center gap-1">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-400"></i> Edit Countries
+        </button>
+        <div id="college-count-badge" class="px-4 py-1.5 rounded-full bg-slate-900 border border-sky-500/40 text-xs font-bold text-sky-300">
+          0 of 3 Selected
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Country Pills -->
+    <div id="active-countries-strip" class="flex flex-wrap items-center gap-2 mb-6"></div>
+
+    <!-- Contender Cards Grid -->
+    <div id="colleges-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pb-28"></div>
+
+    <!-- Floating Clash Action Bar -->
+    <div id="step4-cta-bar" class="fixed bottom-8 left-1/2 -translate-x-1/2 w-full max-w-md px-4 z-30 hidden">
+      <button onclick="goToStep(5)" class="w-full bg-gradient-to-r from-sky-400 via-indigo-500 to-purple-500 hover:opacity-95 text-slate-950 font-extrabold py-4 px-6 rounded-2xl shadow-2xl shadow-sky-500/25 flex items-center justify-center gap-2 transition duration-200 transform hover:-translate-y-0.5">
+        <span id="step4-cta-text">Enter Clash Arena</span>
+        <i data-lucide="swords" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SCREEN 5: THE CLASH ARENA (SIMULATION, TRAPS, BLIND MODE & EXPORT) -->
+  <!-- ========================================================================= -->
+  <section id="screen-5" class="hidden flex-1 px-4 py-8 max-w-6xl mx-auto w-full screen-animate space-y-7 pb-20">
+    
+    <!-- Arena Top HUD: Matchup + Blind Mode + Currency + Save/Download -->
+    <div class="p-5 sm:p-6 bg-slate-900/90 border border-slate-800 rounded-3xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 backdrop-blur-md shadow-xl">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+            <i data-lucide="swords" class="w-3.5 h-3.5"></i> Live Head-to-Head Arena
+          </span>
+          <span class="text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full border border-slate-700" id="chart-duration-badge">
+            4-Year Track
+          </span>
+        </div>
+        <h3 id="sim-college-names" class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Contenders in Battle</h3>
+      </div>
+
+      <!-- HUD Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Blind Mode Toggle -->
+        <button id="blind-mode-btn" onclick="toggleBlindMode()" class="text-xs px-3.5 py-2 rounded-xl font-bold border transition flex items-center gap-1.5 bg-slate-950 border-slate-700 text-slate-300 hover:border-purple-500">
+          <i data-lucide="eye-off" class="w-3.5 h-3.5 text-purple-400"></i>
+          <span id="blind-mode-label">Blind Mode: OFF</span>
+        </button>
+
+        <!-- Currency Toggle -->
+        <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800">
+          <button id="btn-curr-inr" onclick="setCurrencyMode('INR')" class="text-xs px-3 py-1.5 rounded-lg font-bold transition bg-sky-500 text-slate-950">
+            ₹ INR (Lakhs)
+          </button>
+          <button id="btn-curr-local" onclick="setCurrencyMode('LOCAL')" class="text-xs px-3 py-1.5 rounded-lg font-bold transition text-slate-400 hover:text-white">
+            Local Currency
+          </button>
+        </div>
+
+        <!-- Gated High-Intent Actions: Save & Download Clash Card -->
+        <button onclick="handleProtectedAction('save')" class="text-xs px-3.5 py-2 rounded-xl font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5">
+          <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+          <span>Save Clash</span>
+        </button>
+
+        <button onclick="handleProtectedAction('download')" class="text-xs px-4 py-2 rounded-xl font-extrabold bg-gradient-to-r from-sky-400 to-indigo-500 hover:opacity-95 text-slate-950 transition flex items-center gap-1.5 shadow-lg shadow-sky-500/20">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Download Clash Card</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Verdict Crowns (Champion + Brochure Gap Trap) -->
+    <div id="verdict-crowns-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+    <!-- Trajectory Chart -->
+    <div class="bg-slate-900/40 border border-slate-800 p-6 sm:p-7 rounded-3xl shadow-2xl">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+        <div>
+          <h4 id="chart-heading" class="text-base font-bold text-white">Full Program Net Cost Curve (₹ in Lakhs)</h4>
+          <p class="text-xs text-slate-400 mt-0.5">Includes tuition (after waivers), housing, dining, deposits, minus internship stipends</p>
+        </div>
+        <div class="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+          <button id="btn-mode-cum" onclick="setChartMode('cumulative')" class="text-xs px-3.5 py-1.5 rounded-lg font-bold transition bg-sky-500 text-slate-950">
+            Cumulative
+          </button>
+          <button id="btn-mode-yr" onclick="setChartMode('annual')" class="text-xs px-3.5 py-1.5 rounded-lg font-bold transition text-slate-400 hover:text-white">
+            Annual Outflow
+          </button>
+        </div>
+      </div>
+      <div class="relative h-72 sm:h-80 w-full">
+        <canvas id="mainCostChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Interactive Config Cards (Quotas, Living, Waivers, Stipends & Trust Footer) -->
+    <div>
+      <div class="flex items-center justify-between mb-4">
+        <h4 class="text-sm uppercase tracking-wider font-bold text-slate-300">Customize Slabs, Waivers & Stipend Offsets</h4>
+        <span class="text-xs text-slate-500">All changes update crowns & graphs live</span>
+      </div>
+      <div id="sim-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+
+    <!-- Standardized "What You're Walking Into" Reality Matrix (4 Badges per Program) -->
+    <div class="bg-slate-900/40 border border-slate-800 p-6 rounded-3xl">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400"></i>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-slate-200">What You're Walking Into (Fine-Print Matrix)</h4>
+        </div>
+        <span class="text-[11px] text-slate-400">Standardized across lock-ins, work bonds, housing & fee escalations</span>
+      </div>
+      <div id="reality-matrix-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+
+    <!-- ROI & Annualized Comparison Table -->
+    <div class="bg-slate-900/40 border border-slate-800 p-6 rounded-3xl">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-slate-200">Annualized Cost, Next Step & Salary Payback</h4>
+        </div>
+        <span class="text-[11px] text-slate-400">Normalizes 3-year vs. 4/5-year program lengths</span>
+      </div>
+      <div id="roi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+
+    <!-- Summary Box with 1-Click Copy -->
+    <div class="p-6 sm:p-8 bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 rounded-3xl space-y-4 shadow-xl">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h4 class="text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="clipboard-list" class="w-5 h-5 text-sky-400"></i>
+            Clash Breakdown Summary
+          </h4>
+          <p class="text-xs text-slate-400 mt-0.5">Formatted text summary ready to share for family or counseling discussions.</p>
+        </div>
+        <button id="copy-summary-btn" onclick="copySummaryToClipboard()" class="bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-bold py-2.5 px-4 rounded-xl flex items-center gap-2 transition duration-150">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span id="copy-btn-text">Copy Text Summary</span>
+        </button>
+      </div>
+      <div id="summary-content" class="bg-slate-950 p-4 rounded-2xl border border-slate-900 font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed"></div>
+    </div>
+
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 1: DEFERRED SIGN-IN GATE (ONLY ON SAVE OR DOWNLOAD CLASH CARD) -->
+  <!-- ========================================================================= -->
+  <div id="signin-modal" class="fixed inset-0 z-50 flex items-center justify-center px-4 bg-slate-950/85 backdrop-blur-sm hidden">
+    <div class="bg-slate-900 border border-slate-800 max-w-md w-full p-6 sm:p-8 rounded-3xl shadow-2xl relative space-y-5 screen-animate">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-[10px] uppercase font-bold tracking-widest text-sky-400 bg-sky-950/60 px-2.5 py-0.5 rounded-full border border-sky-800/40">
+            Unlock Save & Export
+          </span>
+          <h3 class="text-xl font-extrabold text-white mt-2" id="signin-modal-title">Save or Download Your Clash</h3>
+          <p class="text-xs text-slate-400 mt-1">Sign in once to bookmark unlimited comparisons and export high-resolution Clash Cards.</p>
+        </div>
+        <button onclick="closeSigninModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitSignin(event)" class="space-y-3.5 pt-2">
+        <div>
+          <label class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">Full Name</label>
+          <input type="text" id="signin-name" required placeholder="e.g., Aarav Sharma" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-sky-500">
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">Email or Phone Number</label>
+          <input type="text" id="signin-contact" required placeholder="aarav@email.com or +91 98XXXXXXXX" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-sky-500">
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">Target Admission Year</label>
+          <select id="signin-year" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 outline-none focus:border-sky-500">
+            <option value="2026">2026 Intake</option>
+            <option value="2027" selected>2027 Intake</option>
+            <option value="2028">2028 Intake</option>
+            <option value="Parent / Counselor">Parent / Counselor</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-gradient-to-r from-sky-400 to-indigo-500 hover:opacity-95 text-slate-950 font-extrabold text-xs py-3.5 rounded-xl transition shadow-lg shadow-sky-500/20 mt-2">
+          Continue & Unlock
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 2: FLAG OUTDATED FEE (PARENT-GRADE DATA TRUST) -->
+  <!-- ========================================================================= -->
+  <div id="flag-modal" class="fixed inset-0 z-50 flex items-center justify-center px-4 bg-slate-950/85 backdrop-blur-sm hidden">
+    <div class="bg-slate-900 border border-slate-800 max-w-md w-full p-6 rounded-3xl shadow-2xl relative space-y-4 screen-animate">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-[10px] uppercase font-bold tracking-widest text-amber-400 bg-amber-950/60 px-2.5 py-0.5 rounded-full border border-amber-800/40">
+            Data Audit
+          </span>
+          <h3 class="text-lg font-extrabold text-white mt-1.5">Flag Outdated Fee Circular</h3>
+          <p class="text-xs text-slate-400 mt-0.5" id="flag-college-name">Program Name</p>
+        </div>
+        <button onclick="closeFlagModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitFeeFlag(event)" class="space-y-3">
+        <div>
+          <label class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">What changed in the latest circular?</label>
+          <textarea id="flag-note" rows="3" required placeholder="e.g., 2026–27 hostel AC fee updated to ₹2.35L/yr on official website..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white outline-none focus:border-amber-500"></textarea>
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">Official Circular URL (Optional)</label>
+          <input type="url" id="flag-url" placeholder="https://..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-amber-500">
+        </div>
+        <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs py-3 rounded-xl transition">
+          Submit Fee Verification Note
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 3: OUR STORY (ABOUT CREATOR VIVANN JAIN) -->
+  <!-- ========================================================================= -->
+  <div id="story-modal" class="fixed inset-0 z-50 flex items-center justify-center px-4 bg-slate-950/85 backdrop-blur-sm hidden">
+    <div class="bg-slate-900 border border-slate-800 max-w-xl w-full p-6 sm:p-8 rounded-3xl shadow-2xl relative space-y-5 screen-animate">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-[10px] uppercase font-bold tracking-widest text-sky-400 bg-sky-950/60 px-2.5 py-0.5 rounded-full border border-sky-800/40">
+            Created by Vivann Jain
+          </span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-2">Why I Built CollegeClash</h3>
+        </div>
+        <button onclick="closeStoryModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="text-xs sm:text-sm text-slate-300 space-y-3 leading-relaxed border-t border-slate-800/80 pt-4">
+        <p>
+          I'm <strong class="text-white">Vivann Jain</strong>. The idea for <strong class="text-white">CollegeClash</strong> came from watching my older sister, cousins, and friends navigate university admissions across India and abroad.
+        </p>
+        <p>
+          Getting an offer letter should feel like clarity, not guesswork. Yet almost every brochure highlights base tuition while burying residential fees, meal plans, Year-2 fee jumps, Year-1 weed-out gates, and post-graduation work bonds in fine print. Families end up building messy spreadsheets just to figure out what an offer actually commits them to.
+        </p>
+        <p>
+          <strong class="text-white">CollegeClash</strong> puts specific university tracks side-by-side—starting across Asia—so students and parents can compare real out-of-pocket costs, stipends, and structural rules before making a decision.
+        </p>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button onclick="closeStoryModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs py-2 px-5 rounded-xl transition">
+          Back to Arena
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- SLIDE-OVER DRAWER: SCHOLARSHIPS / EC PROFILE / SAVED CLASHES -->
+  <!-- ========================================================================= -->
+  <div id="utility-drawer" class="fixed inset-0 z-50 flex justify-end bg-slate-950/75 backdrop-blur-sm hidden" onclick="closeDrawer()">
+    <div class="bg-slate-900 border-l border-slate-800 w-full max-w-lg h-full p-6 overflow-y-auto space-y-6 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span id="drawer-tag" class="text-[10px] uppercase font-bold tracking-widest text-emerald-400">Resource Directory</span>
+          <h3 id="drawer-title" class="text-xl font-extrabold text-white mt-0.5">Scholarships & Aid</h3>
+        </div>
+        <button onclick="closeDrawer()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="drawer-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-6 right-6 z-50 bg-slate-900 border border-sky-500/50 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-2xl hidden items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-text">Action completed</span>
+  </div>
+
+  <!-- Micro-Disclaimer Footer -->
+  <footer class="mt-auto py-6 border-t border-slate-900 text-center px-4 bg-[#07090E] space-y-2">
+    <div class="text-xs font-semibold text-slate-400">
+      CollegeClash • Built by <span class="text-sky-400 font-bold">Vivann Jain</span> • Independent Admissions & Cost Comparison Arena
+    </div>
+    <p class="text-[11px] text-slate-500 max-w-3xl mx-auto leading-relaxed">
+      *Disclaimer: Figures are modeled from 2026–2027 institutional fee schedules, hostel circulars, and published placement medians. Currency conversions use indicative academic planning rates and may vary with market FX movements.
+    </p>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- APPLICATION LOGIC & ASIA-FIRST VERIFIED DATABASE -->
+  <!-- ========================================================================= -->
+  <script>
+    const FX_TO_INR_LAKH = {
+      INR: 1,         // Base unit: 1 INR Lakh = 100,000 INR
+      SGD: 1 / 0.645, // 1 SGD ≈ ₹64.5 -> 1 INR Lakh ≈ 1,550 SGD (stored in thousands/units below)
+      HKD: 1 / 0.111, // 1 HKD ≈ ₹11.1 -> 1 INR Lakh ≈ 9,009 HKD
+      USD: 1 / 0.865  // 1 USD ≈ ₹86.5 -> 1 INR Lakh ≈ 1,156 USD
+    };
+
+    const COUNTRIES_META = [
+      { id: "India", name: "India", flag: "🇮🇳", desc: "BITS, VIT, Manipal, AIIMS, IISc, IIMs, ICAI/CFA, NLUs & Ashoka" },
+      { id: "Singapore", name: "Singapore", flag: "🇸🇬", desc: "NTU & NUS (Standard Tracks, Renaissance Engg & MOE Bond Insights)" },
+      { id: "Hong Kong", name: "Hong Kong", flag: "🇭🇰", desc: "HKU & HKUST (Engineering, Dual Engg-Business & Quant Finance)" },
+      { id: "East Asia", name: "East Asia (JP / KR)", flag: "🇯🇵", desc: "KAIST (South Korea) & University of Tokyo PEAK (English Tracks)" }
+    ];
+
+    const DEGREE_CATALOG = {
+      science: [
+        { id: "btech", title: "B.Tech / B.Eng / Dual Engg", desc: "Engineering, Computing & Renaissance Dual Tracks", icon: "code-2", years: 4 },
+        { id: "mbbs", title: "MBBS (Medicine)", desc: "Govt AIIMS vs. Deemed Medical Campuses", icon: "stethoscope", years: 5.5 },
+        { id: "bca", title: "BCA / BS Data Science & AI", desc: "Software Applications & Online/Hybrid Data Science", icon: "terminal", years: 3.5 },
+        { id: "research", title: "BS / BS-MS Pure Sciences", desc: "IISc, IISER & Research-Intensive STEM", icon: "flask-conical", years: 4.5 }
+      ],
+      commerce: [
+        { id: "bba", title: "BBA / Business Admin", desc: "Undergraduate Management, Finance & Global Business", icon: "briefcase", years: 3 },
+        { id: "bcom", title: "B.Com (Honours)", desc: "Corporate Accounting, Taxation & Auditing", icon: "receipt", years: 3 },
+        { id: "charter", title: "CA / CS / CFA Charters", desc: "ICAI, ICSI & CFA Institute Professional Tracks", icon: "badge-check", years: 4 },
+        { id: "ipm", title: "5-Yr Integrated MBA (IPM)", desc: "Direct Class-12 Entry into IIMs & NMIMS", icon: "layers", years: 5 },
+        { id: "mba", title: "2-Yr Flagship MBA / PGP", desc: "Post-Graduation Benchmark (IIM-A, FMS, SPJIMR, ISB)", icon: "award", years: 2 }
+      ],
+      arts: [
+        { id: "ballb", title: "B.A. LL.B (Integrated Law)", desc: "5-Year Constitutional & Corporate Law", icon: "scale", years: 5 },
+        { id: "liberal", title: "B.A. Liberal Arts (Hons)", desc: "Interdisciplinary Humanities & Social Sciences", icon: "book-open", years: 4 },
+        { id: "bdes", title: "B.Des (Bachelor of Design)", desc: "UI/UX, Product & Communication Design (NID / MITID)", icon: "pen-tool", years: 4 },
+        { id: "psych", title: "B.A. Psych, Econ & Media", desc: "3-Year Honours at Public & Private Icons", icon: "activity", years: 3 }
+      ]
+    };
+
+    // Rich Asia-First Program Database (Supports Intra-University Tracks + 4 Standardized Badges + Stipend Offsets)
+    const PROGRAMS_DB = [
+      // ==================== SINGAPORE ====================
+      {
+        id: "ntu-beng",
+        university: "NTU Singapore",
+        program: "B.Eng (Engineering — Standard)",
+        country: "Singapore",
+        stream: "science",
+        degreeIds: ["btech"],
+        years: 4,
+        localCurrency: "SGD",
+        localUnitRate: 1550, // 1 INR Lakh = 1,550 SGD
+        brochureBaseLakh: 55.2,
+        cautionDepositLakh: 0.25,
+        stipendLakh: 1.8,
+        medianCTCLakh: 34.5,
+        nextStep: "Direct Industry Entry (SG / Global)",
+        officialUrl: "https://www.ntu.edu.sg/admissions/undergraduate/financial-matters/tuition-fees",
+        examInfo: "JEE Adv / IB 38+ / 95%+ Boards",
+        traps: {
+          lockIn: { label: "Guaranteed at Entry", level: "good" },
+          postGrad: { label: "3-Yr SG Work Bond (If Grant)", level: "warn" },
+          housing: { label: "Years 1–2 Hall Guaranteed", level: "neutral" },
+          fees: { label: "Fixed Cohort Rate", level: "good" }
+        },
+        quotas: {
+          "MOE Tuition Grant (3-Yr SG Bond)": { min: 13.8, max: 14.2 },
+          "Non-Subsidised (No Work Bond)": { min: 26.2, max: 26.8 }
+        },
+        housing: {
+          "NTU Hall of Residence": { y1: { min: 3.4, max: 4.2 }, yr: { min: 3.4, max: 4.2 } },
+          "Off-Campus SG Shared Condo": { y1: { min: 6.2, max: 7.8 }, yr: { min: 6.2, max: 7.8 } }
+        },
+        mess: {
+          "Campus Canteen + Meal Plan": { min: 2.4, max: 3.1 }
+        }
+      },
+      {
+        id: "ntu-rep",
+        university: "NTU Singapore",
+        program: "Renaissance Engineering (REP Dual)",
+        country: "Singapore",
+        stream: "science",
+        degreeIds: ["btech"],
+        years: 4.5,
+        localCurrency: "SGD",
+        localUnitRate: 1550,
+        brochureBaseLakh: 92.8,
+        cautionDepositLakh: 0.25,
+        stipendLakh: 3.2,
+        medianCTCLakh: 42.0,
+        nextStep: "B.Eng + M.Sc Tech Mgmt (Direct Leadership)",
+        officialUrl: "https://www.ntu.edu.sg/rep",
+        examInfo: "Top 1% Boards / IB 42+ + Interview",
+        traps: {
+          lockIn: { label: "Dual Degree + Overseas Yr", level: "good" },
+          postGrad: { label: "3-Yr SG Work Bond (If Grant)", level: "warn" },
+          housing: { label: "All Years Priority Housing", level: "good" },
+          fees: { label: "Higher REP Tuition Tier", level: "warn" }
+        },
+        quotas: {
+          "MOE Subsidised REP Rate": { min: 20.6, max: 21.2 },
+          "Non-Subsidised REP Rate": { min: 36.5, max: 37.5 }
+        },
+        housing: {
+          "REP Hall + Yr-3 Overseas Exchange": { y1: { min: 4.2, max: 5.0 }, yr: { min: 5.8, max: 7.2 } }
+        },
+        mess: {
+          "Campus + Exchange Dining": { min: 2.8, max: 3.6 }
+        }
+      },
+      {
+        id: "nus-cs",
+        university: "NUS Singapore",
+        program: "B.Comp (Computer Science Hons)",
+        country: "Singapore",
+        stream: "science",
+        degreeIds: ["btech"],
+        years: 4,
+        localCurrency: "SGD",
+        localUnitRate: 1550,
+        brochureBaseLakh: 56.0,
+        cautionDepositLakh: 0.25,
+        stipendLakh: 2.5,
+        medianCTCLakh: 41.0,
+        nextStep: "Direct Industry Entry (Big Tech / Quant)",
+        officialUrl: "https://www.nus.edu.sg/registrar/administrative-policies-procedures/undergraduate/undergraduate-fees",
+        examInfo: "97%+ Boards / IB 41+ / JEE Adv",
+        traps: {
+          lockIn: { label: "Guaranteed CS Major", level: "good" },
+          postGrad: { label: "3-Yr SG Work Bond (If Grant)", level: "warn" },
+          housing: { label: "Yr-1 UTown / Hall Priority", level: "neutral" },
+          fees: { label: "Fixed Cohort Rate", level: "good" }
+        },
+        quotas: {
+          "MOE Tuition Grant (3-Yr SG Bond)": { min: 14.0, max: 14.5 },
+          "Non-Subsidised (No Work Bond)": { min: 27.5, max: 28.2 }
+        },
+        housing: {
+          "NUS Hall / Residential College": { y1: { min: 3.8, max: 4.6 }, yr: { min: 3.8, max: 4.6 } },
+          "Off-Campus SG Rental": { y1: { min: 6.5, max: 8.2 }, yr: { min: 6.5, max: 8.2 } }
+        },
+        mess: {
+          "RC Meal Plan + Campus Food": { min: 2.6, max: 3.3 }
+        }
+      },
+      {
+        id: "ntu-nbs",
+        university: "NTU Singapore",
+        program: "Bachelor of Business (3-Yr Hons)",
+        country: "Singapore",
+        stream: "commerce",
+        degreeIds: ["bba"],
+        years: 3,
+        localCurrency: "SGD",
+        localUnitRate: 1550,
+        brochureBaseLakh: 42.3,
+        cautionDepositLakh: 0.25,
+        stipendLakh: 1.5,
+        medianCTCLakh: 32.0,
+        nextStep: "Direct Industry Entry (3-Yr Accelerated)",
+        officialUrl: "https://www.ntu.edu.sg/business",
+        examInfo: "94%+ Boards / IB 38+ + Interview",
+        traps: {
+          lockIn: { label: "3-Yr Accelerated Honours", level: "good" },
+          postGrad: { label: "3-Yr SG Work Bond (If Grant)", level: "warn" },
+          housing: { label: "Years 1–2 Hall Guaranteed", level: "neutral" },
+          fees: { label: "Fixed Cohort Rate", level: "good" }
+        },
+        quotas: {
+          "MOE Tuition Grant (3-Yr SG Bond)": { min: 14.1, max: 14.5 },
+          "Non-Subsidised (No Work Bond)": { min: 29.4, max: 30.0 }
+        },
+        housing: {
+          "NTU Hall of Residence": { y1: { min: 3.4, max: 4.2 }, yr: { min: 3.4, max: 4.2 } }
+        },
+        mess: {
+          "Campus Dining": { min: 2.4, max: 3.1 }
+        }
+      },
+
+      // ==================== HONG KONG ====================
+      {
+        id: "hku-beng",
+        university: "HKU (Hong Kong)",
+        program: "B.Eng (Engineering — Standard)",
+        country: "Hong Kong",
+        stream: "science",
+        degreeIds: ["btech"],
+        years: 4,
+        localCurrency: "HKD",
+        localUnitRate: 9009, // 1 INR Lakh ≈ 9,009 HKD
+        brochureBaseLakh: 110.4,
+        cautionDepositLakh: 0.35,
+        stipendLakh: 1.6,
+        medianCTCLakh: 38.5,
+        nextStep: "Direct Industry Entry (HK / APAC)",
+        officialUrl: "https://admissions.hku.hk/fees-and-scholarships/fees",
+        examInfo: "95%+ Boards / IB 37+ / SAT 1480+",
+        traps: {
+          lockIn: { label: "Common Engg Yr-1 -> Major", level: "neutral" },
+          postGrad: { label: "No Bond (2-Yr IANG Visa)", level: "good" },
+          housing: { label: "Yr-1 Hall -> City Rent Risk", level: "warn" },
+          fees: { label: "High Non-Local STEM Rate", level: "warn" }
+        },
+        quotas: {
+          "Non-Local STEM Tuition (HK$249k)": { min: 27.6, max: 27.8 }
+        },
+        housing: {
+          "HKU Residential Hall": { y1: { min: 2.2, max: 4.2 }, yr: { min: 2.5, max: 4.5 } },
+          "HK Island Off-Campus Flat": { y1: { min: 4.5, max: 6.2 }, yr: { min: 4.5, max: 6.2 } }
+        },
+        mess: {
+          "Hong Kong Dining & Living": { min: 3.8, max: 5.0 }
+        }
+      },
+      {
+        id: "hku-geb",
+        university: "HKU (Hong Kong)",
+        program: "Global Engg & Business (5-Yr Dual)",
+        country: "Hong Kong",
+        stream: "science",
+        degreeIds: ["btech"],
+        years: 5,
+        localCurrency: "HKD",
+        localUnitRate: 9009,
+        brochureBaseLakh: 138.0,
+        cautionDepositLakh: 0.35,
+        stipendLakh: 2.8,
+        medianCTCLakh: 44.0,
+        nextStep: "Dual B.Eng + BBA (Consulting / FinTech)",
+        officialUrl: "https://engg.hku.hk",
+        examInfo: "97%+ Boards / IB 40+ + Panel Interview",
+        traps: {
+          lockIn: { label: "Dual Degree (B.Eng + BBA)", level: "good" },
+          postGrad: { label: "No Bond (2-Yr IANG Visa)", level: "good" },
+          housing: { label: "Yr-1 Hall -> City Rent Risk", level: "warn" },
+          fees: { label: "5-Year Non-Local Tuition", level: "warn" }
+        },
+        quotas: {
+          "Non-Local Dual Track Tuition": { min: 27.6, max: 27.8 }
+        },
+        housing: {
+          "HKU Hall (Yr 1) + Shared Flat": { y1: { min: 2.5, max: 4.2 }, yr: { min: 4.5, max: 6.0 } }
+        },
+        mess: {
+          "Hong Kong Dining & Living": { min: 3.8, max: 5.0 }
+        }
+      },
+      {
+        id: "hkust-eng",
+        university: "HKUST (Hong Kong)",
+        program: "B.Eng (School of Engineering)",
+        country: "Hong Kong",
+        stream: "science",
+        degreeIds: ["btech"],
+        years: 4,
+        localCurrency: "HKD",
+        localUnitRate: 9009,
+        brochureBaseLakh: 95.2,
+        cautionDepositLakh: 0.30,
+        stipendLakh: 1.5,
+        medianCTCLakh: 36.5,
+        nextStep: "Direct Industry Entry (HK / Global)",
+        officialUrl: "https://join.hkust.edu.hk/fees-and-scholarships",
+        examInfo: "94%+ Boards / IB 36+ / SAT 1450+",
+        traps: {
+          lockIn: { label: "Yr-1 School -> Major Selection", level: "neutral" },
+          postGrad: { label: "No Bond (2-Yr IANG Visa)", level: "good" },
+          housing: { label: "First 2 Yrs Campus Hall", level: "good" },
+          fees: { label: "Fixed Cohort Tuition", level: "good" }
+        },
+        quotas: {
+          "Non-Local Tuition (HK$215k)": { min: 23.8, max: 24.0 }
+        },
+        housing: {
+          "Clear Water Bay Campus Hall": { y1: { min: 2.0, max: 3.2 }, yr: { min: 2.2, max: 3.6 } }
+        },
+        mess: {
+          "Campus Canteen + HK Living": { min: 3.2, max: 4.2 }
+        }
+      },
+      {
+        id: "hku-bba",
+        university: "HKU (Hong Kong)",
+        program: "BBA (Accounting & Finance)",
+        country: "Hong Kong",
+        stream: "commerce",
+        degreeIds: ["bba", "bcom"],
+        years: 4,
+        localCurrency: "HKD",
+        localUnitRate: 9009,
+        brochureBaseLakh: 99.2,
+        cautionDepositLakh: 0.35,
+        stipendLakh: 1.8,
+        medianCTCLakh: 39.0,
+        nextStep: "Direct Industry Entry (HK Banking / Big 4)",
+        officialUrl: "https://ug.hkubs.hku.hk",
+        examInfo: "95%+ Boards / IB 38+ + Interview",
+        traps: {
+          lockIn: { label: "Guaranteed BBA Stream", level: "good" },
+          postGrad: { label: "No Bond (2-Yr IANG Visa)", level: "good" },
+          housing: { label: "Yr-1 Hall -> City Rent Risk", level: "warn" },
+          fees: { label: "Fixed Non-Local Business Rate", level: "neutral" }
+        },
+        quotas: {
+          "Non-Local Business Tuition (HK$224k)": { min: 24.8, max: 25.0 }
+        },
+        housing: {
+          "HKU Hall (Yr 1) + Shared Flat": { y1: { min: 2.5, max: 4.2 }, yr: { min: 4.5, max: 6.0 } }
+        },
+        mess: {
+          "Hong Kong Dining & Living": { min: 3.8, max: 5.0 }
+        }
+      },
+
+      // ==================== EAST ASIA (JP / KR) ====================
+      {
+        id: "kaist-bs",
+        university: "KAIST (South Korea)",
+        program: "B.S. Computer Science / Engg (English)",
+        country: "East Asia",
+        stream: "science",
+        degreeIds: ["btech", "research"],
+        years: 4,
+        localCurrency: "USD",
+        localUnitRate: 1156, // 1 INR Lakh ≈ 1,156 USD
+        brochureBaseLakh: 39.8,
+        cautionDepositLakh: 0.10,
+        stipendLakh: 2.2,
+        medianCTCLakh: 33.0,
+        nextStep: "Direct Tech Entry or Funded MS/PhD",
+        officialUrl: "https://admission.kaist.ac.kr/intl-undergraduate",
+        examInfo: "SAT 1500+ / IB 40+ / Olympiad Profile",
+        traps: {
+          lockIn: { label: "Free Major Choice After Yr-1", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "All 4 Yrs Daejeon Dorms", level: "good" },
+          fees: { label: "Tuition Free If GPA >= 2.7/4.3", level: "warn" }
+        },
+        quotas: {
+          "KAIST Scholarship (GPA >= 2.7/4.3)": { min: 0.0, max: 0.0 },
+          "Standard International (If GPA < 2.7)": { min: 9.8, max: 10.2 }
+        },
+        housing: {
+          "Daejeon On-Campus Dorm": { y1: { min: 1.4, max: 1.8 }, yr: { min: 1.4, max: 1.8 } }
+        },
+        mess: {
+          "Campus Cafeteria + Stipend Offset": { min: 2.0, max: 2.6 }
+        }
+      },
+      {
+        id: "utokyo-peak",
+        university: "Univ. of Tokyo (Japan)",
+        program: "PEAK English Track (Env / Japan in East Asia)",
+        country: "East Asia",
+        stream: "arts",
+        degreeIds: ["liberal"],
+        years: 4,
+        localCurrency: "USD",
+        localUnitRate: 1156,
+        brochureBaseLakh: 14.2,
+        cautionDepositLakh: 0.20,
+        stipendLakh: 1.0,
+        medianCTCLakh: 28.0,
+        nextStep: "Global Grad School or Tokyo Corporate",
+        officialUrl: "https://peak.c.u-tokyo.ac.jp",
+        examInfo: "SAT 1480+ / IB 39+ + Essays & Interview",
+        traps: {
+          lockIn: { label: "2-Yr Komaba -> 2-Yr Senior", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "Yr-1 Dorm -> Tokyo Rent After", level: "warn" },
+          fees: { label: "Low Public National Tuition", level: "good" }
+        },
+        quotas: {
+          "National University Tuition (¥535k/yr)": { min: 3.1, max: 3.3 }
+        },
+        housing: {
+          "Mitaka Dorm (Yr 1) + Tokyo Apartment": { y1: { min: 2.4, max: 3.2 }, yr: { min: 5.2, max: 6.8 } }
+        },
+        mess: {
+          "Tokyo Food & Commute": { min: 3.0, max: 4.0 }
+        }
+      },
+
+      // ==================== INDIA: SCIENCE & TECH ====================
+      {
+        id: "bits-pilani",
+        university: "BITS Pilani",
+        program: "B.E. (Computer Science / Electronics)",
+        country: "India",
+        stream: "science",
+        degreeIds: ["btech"],
+        years: 4,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 24.2,
+        cautionDepositLakh: 0.10,
+        stipendLakh: 2.2, // Practice School-II paid 6-month internship
+        medianCTCLakh: 19.5,
+        nextStep: "Direct Industry Entry (Practice School-II)",
+        officialUrl: "https://www.bitsadmission.com",
+        examInfo: "BITSAT Score 250–335+ / 390",
+        traps: {
+          lockIn: { label: "Guaranteed Branch (Or Dual)", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "All 4 Yrs Campus Hostel", level: "good" },
+          fees: { label: "~5% Annual Tuition Escalation", level: "warn" }
+        },
+        quotas: {
+          "Standard Merit Tuition": { min: 6.0, max: 6.4 },
+          "Merit-Cum-Need (Income <= ₹20L)": { min: 3.2, max: 4.5 }
+        },
+        housing: {
+          "Campus Hostel (Single/Double)": { y1: { min: 0.95, max: 1.15 }, yr: { min: 0.90, max: 1.10 } }
+        },
+        mess: {
+          "Student Mess + Eateries": { min: 0.55, max: 0.72 }
+        }
+      },
+      {
+        id: "vit-vellore",
+        university: "VIT Vellore",
+        program: "B.Tech (Category 1–5 Slabs)",
+        country: "India",
+        stream: "science",
+        degreeIds: ["btech"],
+        years: 4,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 7.9,
+        cautionDepositLakh: 0.03,
+        stipendLakh: 0.6,
+        medianCTCLakh: 9.4,
+        nextStep: "Direct Industry Entry (IT / Product)",
+        officialUrl: "https://vit.ac.in/admissions",
+        examInfo: "VITEEE Rank < 5k (Cat 1) to < 85k (Cat 5)",
+        traps: {
+          lockIn: { label: "Guaranteed at Counseling", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "All 4 Yrs Campus Hostel", level: "good" },
+          fees: { label: "Cat 2–5 Jumps Up to 2.5x", level: "warn" }
+        },
+        quotas: {
+          "Category 1 (Merit)": { min: 1.98, max: 2.10 },
+          "Category 2": { min: 3.07, max: 3.25 },
+          "Category 3": { min: 4.05, max: 4.20 },
+          "Category 4": { min: 4.48, max: 4.65 },
+          "Category 5": { min: 4.93, max: 5.20 }
+        },
+        housing: {
+          "Hostel (Non-AC Shared)": { y1: { min: 1.45, max: 1.65 }, yr: { min: 1.25, max: 1.40 } },
+          "Hostel (AC Shared)": { y1: { min: 2.15, max: 2.45 }, yr: { min: 1.90, max: 2.15 } }
+        },
+        mess: {
+          "Standard / Special Mess": { min: 0.48, max: 0.72 }
+        }
+      },
+      {
+        id: "mit-manipal",
+        university: "MIT Manipal",
+        program: "B.Tech (CSE / Core Engineering)",
+        country: "India",
+        stream: "science",
+        degreeIds: ["btech"],
+        years: 4,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 20.2,
+        cautionDepositLakh: 0.10,
+        stipendLakh: 0.8,
+        medianCTCLakh: 11.2,
+        nextStep: "Direct Industry Entry",
+        officialUrl: "https://manipal.edu/admissions",
+        examInfo: "MET Rank < 1,600 (CSE) to < 25k",
+        traps: {
+          lockIn: { label: "Guaranteed at Counseling", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "All 4 Yrs Campus Hostel", level: "good" },
+          fees: { label: "Fixed 4-Yr Installment Schedule", level: "good" }
+        },
+        quotas: {
+          "General / MET Quota (Tech)": { min: 4.85, max: 5.30 },
+          "Core Engineering Branches": { min: 3.70, max: 4.15 }
+        },
+        housing: {
+          "Hostel (Non-AC)": { y1: { min: 1.20, max: 1.35 }, yr: { min: 1.10, max: 1.25 } },
+          "Hostel (AC Attached)": { y1: { min: 1.85, max: 2.20 }, yr: { min: 1.75, max: 2.05 } }
+        },
+        mess: {
+          "Campus Food Court Plan": { min: 0.50, max: 0.75 }
+        }
+      },
+      {
+        id: "aiims-mbbs",
+        university: "AIIMS New Delhi",
+        program: "MBBS (Govt Flagship Benchmark)",
+        country: "India",
+        stream: "science",
+        degreeIds: ["mbbs"],
+        years: 5.5,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 0.1,
+        cautionDepositLakh: 0.01,
+        stipendLakh: 3.6, // Paid 1-yr internship (~₹30k/mo)
+        medianCTCLakh: 14.5,
+        nextStep: "NEET-PG / INI-CET Residency",
+        officialUrl: "https://www.aiimsexams.ac.in",
+        examInfo: "NEET-UG All-India Rank < 55",
+        traps: {
+          lockIn: { label: "Guaranteed MBBS Seat", level: "good" },
+          postGrad: { label: "No Service Bond", level: "good" },
+          housing: { label: "Subsidized Campus Hostel", level: "good" },
+          fees: { label: "Virtually Zero Tuition", level: "good" }
+        },
+        quotas: {
+          "AIIMS Subsidized Fee (₹1,628 Total)": { min: 0.01, max: 0.02 }
+        },
+        housing: {
+          "AIIMS Campus Hostel": { y1: { min: 0.05, max: 0.08 }, yr: { min: 0.04, max: 0.06 } }
+        },
+        mess: {
+          "Hostel Mess & Books": { min: 0.42, max: 0.55 }
+        }
+      },
+      {
+        id: "kmc-mbbs",
+        university: "KMC Manipal (MAHE)",
+        program: "MBBS (Deemed Medical Track)",
+        country: "India",
+        stream: "science",
+        degreeIds: ["mbbs"],
+        years: 5.5,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 71.5,
+        cautionDepositLakh: 0.25,
+        stipendLakh: 3.0,
+        medianCTCLakh: 12.5,
+        nextStep: "NEET-PG / USMLE / PLAB Residency",
+        officialUrl: "https://manipal.edu/kmc-manipal.html",
+        examInfo: "NEET-UG Rank < 45,000 (General)",
+        traps: {
+          lockIn: { label: "Guaranteed MBBS Seat", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "All 5.5 Yrs Campus Hostel", level: "good" },
+          fees: { label: "4.5 Yrs Tuition + Hostel Overheads", level: "warn" }
+        },
+        quotas: {
+          "General Management Quota": { min: 14.5, max: 15.2 },
+          "NRI Quota": { min: 29.0, max: 31.0 }
+        },
+        housing: {
+          "KMC AC Hostel": { y1: { min: 1.85, max: 2.15 }, yr: { min: 1.75, max: 2.05 } }
+        },
+        mess: {
+          "Campus Mess + Clinical Books": { min: 0.65, max: 0.85 }
+        }
+      },
+      {
+        id: "iitm-bs",
+        university: "IIT Madras",
+        program: "BS in Data Science & Applications",
+        country: "India",
+        stream: "science",
+        degreeIds: ["bca"],
+        years: 4,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 3.2,
+        cautionDepositLakh: 0.0,
+        stipendLakh: 0.8,
+        medianCTCLakh: 10.5,
+        nextStep: "Direct Data Science / ML Entry",
+        officialUrl: "https://study.iitm.ac.in/ds/",
+        examInfo: "Qualifier Exam (No JEE Required)",
+        traps: {
+          lockIn: { label: "Flexible Exit (Diploma / BS)", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "Online / Hybrid (Zero Rent)", level: "good" },
+          fees: { label: "Pay Per Credit Registered", level: "good" }
+        },
+        quotas: {
+          "Standard Credit Fee": { min: 0.78, max: 0.88 },
+          "Family Income < ₹5L Waiver": { min: 0.38, max: 0.44 }
+        },
+        housing: {
+          "Home / Remote Study Setup": { y1: { min: 0.0, max: 0.0 }, yr: { min: 0.0, max: 0.0 } }
+        },
+        mess: {
+          "Exam Center Travel & Internet": { min: 0.12, max: 0.20 }
+        }
+      },
+      {
+        id: "christ-bca",
+        university: "Christ University (Central)",
+        program: "BCA (Computer Applications)",
+        country: "India",
+        stream: "science",
+        degreeIds: ["bca"],
+        years: 3,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 4.8,
+        cautionDepositLakh: 0.05,
+        stipendLakh: 0.4,
+        medianCTCLakh: 6.8,
+        nextStep: "Direct IT Entry or MCA / MBA",
+        officialUrl: "https://christuniversity.in/admissions",
+        examInfo: "Christ Entrance + Micro-Presentation + PI",
+        traps: {
+          lockIn: { label: "Guaranteed at Entry", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "Limited Hostel -> Koramangala PG", level: "warn" },
+          fees: { label: "Domicile vs. Outstation Slab", level: "neutral" }
+        },
+        quotas: {
+          "Karnataka Domicile": { min: 1.45, max: 1.65 },
+          "Other Indian States": { min: 1.75, max: 1.95 }
+        },
+        housing: {
+          "Koramangala Shared PG": { y1: { min: 1.65, max: 2.10 }, yr: { min: 1.65, max: 2.10 } }
+        },
+        mess: {
+          "PG + City Dining": { min: 0.55, max: 0.75 }
+        }
+      },
+      {
+        id: "iisc-bs",
+        university: "IISc Bengaluru",
+        program: "B.Sc. (Research) — 4-Yr Flagship",
+        country: "India",
+        stream: "science",
+        degreeIds: ["research"],
+        years: 4,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 0.8,
+        cautionDepositLakh: 0.15,
+        stipendLakh: 2.4, // INSPIRE / KVPY / Summer research fellowships
+        medianCTCLakh: 16.0,
+        nextStep: "Global PhD or R&D Labs",
+        officialUrl: "https://bs-ug.iisc.ac.in",
+        examInfo: "JEE Adv / IAT Top Ranks",
+        traps: {
+          lockIn: { label: "Choose Major After 3 Semesters", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "All 4 Yrs Bengaluru Campus", level: "good" },
+          fees: { label: "Heavily Subsidized Govt Fee", level: "good" }
+        },
+        quotas: {
+          "General Tuition (₹10k/yr)": { min: 0.18, max: 0.22 }
+        },
+        housing: {
+          "IISc Campus Hostel": { y1: { min: 0.35, max: 0.45 }, yr: { min: 0.35, max: 0.45 } }
+        },
+        mess: {
+          "IISc Student Mess": { min: 0.45, max: 0.55 }
+        }
+      },
+      {
+        id: "iiser-bsms",
+        university: "IISER Pune",
+        program: "BS-MS Dual Degree (5-Yr Research)",
+        country: "India",
+        stream: "science",
+        degreeIds: ["research"],
+        years: 5,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 4.5,
+        cautionDepositLakh: 0.10,
+        stipendLakh: 3.0,
+        medianCTCLakh: 13.5,
+        nextStep: "Direct Master's + PhD / Biotech R&D",
+        officialUrl: "https://www.iiseradmission.in",
+        examInfo: "IISER Aptitude Test (IAT)",
+        traps: {
+          lockIn: { label: "5-Yr Integrated BS + MS", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "All 5 Yrs Residential Campus", level: "good" },
+          fees: { label: "Moderate Govt Tuition", level: "good" }
+        },
+        quotas: {
+          "General / OBC Tuition": { min: 0.88, max: 0.98 }
+        },
+        housing: {
+          "IISER Campus Hostel": { y1: { min: 0.38, max: 0.48 }, yr: { min: 0.38, max: 0.48 } }
+        },
+        mess: {
+          "Campus Dining": { min: 0.45, max: 0.55 }
+        }
+      },
+
+      // ==================== INDIA: COMMERCE & CHARTERS ====================
+      {
+        id: "nmims-bba",
+        university: "NMIMS Mumbai",
+        program: "BBA (ASMSOC Mumbai Campus)",
+        country: "India",
+        stream: "commerce",
+        degreeIds: ["bba", "bcom"],
+        years: 3,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 10.8,
+        cautionDepositLakh: 0.05,
+        stipendLakh: 0.5,
+        medianCTCLakh: 8.6,
+        nextStep: "Often Followed by MBA / CFA",
+        officialUrl: "https://www.nmims.edu/admissions",
+        examInfo: "NPAT Top 1,500 Rank",
+        traps: {
+          lockIn: { label: "Guaranteed at Entry", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "Non-Residential (High Mumbai Rent)", level: "warn" },
+          fees: { label: "Fixed 3-Yr Tuition", level: "good" }
+        },
+        quotas: {
+          "General NPAT Merit": { min: 3.50, max: 3.85 },
+          "NRI Quota": { min: 7.00, max: 7.80 }
+        },
+        housing: {
+          "Vile Parle / Juhu Shared PG": { y1: { min: 2.80, max: 3.60 }, yr: { min: 2.80, max: 3.60 } },
+          "Day Scholar (Local Mumbai)": { y1: { min: 0.0, max: 0.0 }, yr: { min: 0.0, max: 0.0 } }
+        },
+        mess: {
+          "Mumbai Food & Commute": { min: 0.80, max: 1.15 }
+        }
+      },
+      {
+        id: "christ-bba",
+        university: "Christ University (Central)",
+        program: "BBA / B.Com (Honours)",
+        country: "India",
+        stream: "commerce",
+        degreeIds: ["bba", "bcom"],
+        years: 3,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 6.9,
+        cautionDepositLakh: 0.05,
+        stipendLakh: 0.4,
+        medianCTCLakh: 7.4,
+        nextStep: "Often Followed by MBA / CA / CFA",
+        officialUrl: "https://christuniversity.in/admissions",
+        examInfo: "Christ Entrance + MP + PI",
+        traps: {
+          lockIn: { label: "Guaranteed at Entry", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "Limited Hostel -> Koramangala PG", level: "warn" },
+          fees: { label: "Domicile vs. Outstation Slab", level: "neutral" }
+        },
+        quotas: {
+          "Karnataka Domicile": { min: 1.95, max: 2.25 },
+          "Other Indian States": { min: 2.55, max: 2.85 }
+        },
+        housing: {
+          "Koramangala Shared PG": { y1: { min: 1.75, max: 2.20 }, yr: { min: 1.75, max: 2.20 } },
+          "Campus Hostel": { y1: { min: 0.85, max: 1.05 }, yr: { min: 0.80, max: 0.95 } }
+        },
+        mess: {
+          "Food & Living Plan": { min: 0.55, max: 0.78 }
+        }
+      },
+      {
+        id: "scms-bba",
+        university: "Symbiosis (SCMS Pune)",
+        program: "BBA (Honours / Dual Specialisation)",
+        country: "India",
+        stream: "commerce",
+        degreeIds: ["bba"],
+        years: 3,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 11.4,
+        cautionDepositLakh: 0.20,
+        stipendLakh: 0.5,
+        medianCTCLakh: 7.8,
+        nextStep: "Often Followed by MBA",
+        officialUrl: "https://www.scmspune.ac.in",
+        examInfo: "SET Percentile 92+ + PI",
+        traps: {
+          lockIn: { label: "Guaranteed at Entry", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "Yr-1 Hostel -> Viman Nagar Flat", level: "warn" },
+          fees: { label: "Annual Fee Revision (~5%)", level: "neutral" }
+        },
+        quotas: {
+          "SET Open Merit": { min: 3.80, max: 4.15 },
+          "NRI Quota": { min: 5.80, max: 6.50 }
+        },
+        housing: {
+          "Viman Nagar PG / Campus Hostel": { y1: { min: 1.85, max: 2.25 }, yr: { min: 1.85, max: 2.25 } }
+        },
+        mess: {
+          "Dining & Living": { min: 0.60, max: 0.80 }
+        }
+      },
+      {
+        id: "icai-ca",
+        university: "ICAI (Chartered Accountancy)",
+        program: "CA Charter (Foundation -> Inter -> Final)",
+        country: "India",
+        stream: "commerce",
+        degreeIds: ["charter"],
+        years: 4.5,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 0.87,
+        cautionDepositLakh: 0.0,
+        stipendLakh: 2.4, // 2-Yr Mandatory Articleship Stipend (₹5k-₹15k/mo)
+        medianCTCLakh: 13.0,
+        nextStep: "Direct Practice / Big 4 / Corporate Finance",
+        officialUrl: "https://www.icai.org",
+        examInfo: "Class 12 Pass (No Entrance Rank Cap)",
+        traps: {
+          lockIn: { label: "Self-Paced Level Pass Gate", level: "warn" },
+          postGrad: { label: "2-Yr Mandatory Articleship", level: "neutral" },
+          housing: { label: "Home / City Coaching Setup", level: "good" },
+          fees: { label: "Low ICAI Fee + Coaching Cost", level: "good" }
+        },
+        quotas: {
+          "ICAI Fee + Full Private Coaching": { min: 0.55, max: 0.85 },
+          "Self-Study (ICAI Official Material Only)": { min: 0.19, max: 0.22 }
+        },
+        housing: {
+          "Home Base (Zero Hostel Rent)": { y1: { min: 0.0, max: 0.0 }, yr: { min: 0.0, max: 0.0 } }
+        },
+        mess: {
+          "Books, Test Series & IT Training": { min: 0.12, max: 0.18 }
+        }
+      },
+      {
+        id: "icsi-cs",
+        university: "ICSI (Company Secretary)",
+        program: "CS Charter (CSEET -> Executive -> Prof)",
+        country: "India",
+        stream: "commerce",
+        degreeIds: ["charter"],
+        years: 3.5,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 0.70,
+        cautionDepositLakh: 0.0,
+        stipendLakh: 1.5, // 21-month practical training stipend
+        medianCTCLakh: 8.8,
+        nextStep: "Corporate Governance / Legal Compliance",
+        officialUrl: "https://www.icsi.edu",
+        examInfo: "CSEET Online Test after Class 12",
+        traps: {
+          lockIn: { label: "Module-Wise Exam Progression", level: "warn" },
+          postGrad: { label: "21-Month Practical Training", level: "neutral" },
+          housing: { label: "Home / Distance Setup", level: "good" },
+          fees: { label: "Lowest Statutory Charter Fee", level: "good" }
+        },
+        quotas: {
+          "ICSI Fee + Coaching Classes": { min: 0.42, max: 0.65 },
+          "Self-Study (ICSI Official Modules)": { min: 0.18, max: 0.22 }
+        },
+        housing: {
+          "Home Base (Zero Hostel Rent)": { y1: { min: 0.0, max: 0.0 }, yr: { min: 0.0, max: 0.0 } }
+        },
+        mess: {
+          "Books, Mock Tests & EDP Training": { min: 0.10, max: 0.15 }
+        }
+      },
+      {
+        id: "cfa-usa",
+        university: "CFA Institute (Global)",
+        program: "CFA Charter (Levels 1, 2 & 3 + GST)",
+        country: "India",
+        stream: "commerce",
+        degreeIds: ["charter"],
+        years: 3,
+        localCurrency: "USD",
+        localUnitRate: 1156,
+        brochureBaseLakh: 3.4,
+        cautionDepositLakh: 0.0,
+        stipendLakh: 0.0,
+        medianCTCLakh: 15.0,
+        nextStep: "Investment Banking / Equity Research / PE",
+        officialUrl: "https://www.cfainstitute.org",
+        examInfo: "Start L1 Within 23 Months of Graduation",
+        traps: {
+          lockIn: { label: "3 Levels + 4,000 Work Hours", level: "warn" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "Done Alongside Undergrad", level: "good" },
+          fees: { label: "USD Pricing + 18% Indian GST", level: "warn" }
+        },
+        quotas: {
+          "Early Registration + GST + Prep": { min: 1.55, max: 1.95 },
+          "Standard Registration + GST + Prep": { min: 1.90, max: 2.30 }
+        },
+        housing: {
+          "No Extra Rent (Alongside College)": { y1: { min: 0.0, max: 0.0 }, yr: { min: 0.0, max: 0.0 } }
+        },
+        mess: {
+          "Schweser Notes & Question Banks": { min: 0.18, max: 0.25 }
+        }
+      },
+      {
+        id: "iim-indore-ipm",
+        university: "IIM Indore",
+        program: "5-Yr Integrated MBA (BBA + MBA IPM)",
+        country: "India",
+        stream: "commerce",
+        degreeIds: ["ipm"],
+        years: 5,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 38.3,
+        cautionDepositLakh: 0.50,
+        stipendLakh: 2.5, // Paid MBA summer internship between Yr 4 & Yr 5
+        medianCTCLakh: 29.6,
+        nextStep: "Direct Senior Consulting / Finance Entry",
+        officialUrl: "https://www.iimidr.ac.in",
+        examInfo: "IPMAT Indore + Personal Interview",
+        traps: {
+          lockIn: { label: "Direct MBA Progression (No CAT)", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "All 5 Yrs Residential Campus", level: "good" },
+          fees: { label: "Yr 4–5 Jumps to Full PGP Fee", level: "warn" }
+        },
+        quotas: {
+          "General Domestic IPM Fee": { min: 7.50, max: 7.90 }
+        },
+        housing: {
+          "IIM Indore Residential Hostel": { y1: { min: 0.55, max: 0.70 }, yr: { min: 0.55, max: 0.70 } }
+        },
+        mess: {
+          "Campus Mess + Academic Materials": { min: 0.60, max: 0.75 }
+        }
+      },
+      {
+        id: "iim-rohtak-ipm",
+        university: "IIM Rohtak",
+        program: "5-Yr Integrated MBA (IPM)",
+        country: "India",
+        stream: "commerce",
+        degreeIds: ["ipm"],
+        years: 5,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 38.9,
+        cautionDepositLakh: 0.30,
+        stipendLakh: 1.8,
+        medianCTCLakh: 19.3,
+        nextStep: "Direct Management / Corporate Entry",
+        officialUrl: "https://www.iimrohtak.ac.in",
+        examInfo: "IPMAT Rohtak + Personal Interview",
+        traps: {
+          lockIn: { label: "Direct MBA Progression (No CAT)", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "All 5 Yrs Residential Campus", level: "good" },
+          fees: { label: "Yr 4–5 Jumps to Full PGP Fee", level: "warn" }
+        },
+        quotas: {
+          "General Domestic IPM Fee": { min: 7.40, max: 7.80 }
+        },
+        housing: {
+          "IIM Rohtak Campus Hostel": { y1: { min: 0.50, max: 0.65 }, yr: { min: 0.50, max: 0.65 } }
+        },
+        mess: {
+          "Campus Mess & Utilities": { min: 0.55, max: 0.70 }
+        }
+      },
+      {
+        id: "fms-mba",
+        university: "FMS Delhi (DU)",
+        program: "2-Yr Full-Time MBA (Flagship ROI)",
+        country: "India",
+        stream: "commerce",
+        degreeIds: ["mba"],
+        years: 2,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 2.43,
+        cautionDepositLakh: 0.05,
+        stipendLakh: 3.0,
+        medianCTCLakh: 34.1,
+        nextStep: "Direct Tier-1 Consulting / ProdMan / IB",
+        officialUrl: "https://fms.edu",
+        examInfo: "CAT 99.5+ Percentile + Extempore & PI",
+        traps: {
+          lockIn: { label: "Guaranteed MBA Cohort", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "Non-Residential (North Campus PG)", level: "warn" },
+          fees: { label: "₹2.43L Total 2-Yr Tuition", level: "good" }
+        },
+        quotas: {
+          "All-India / DU Quota Tuition": { min: 1.21, max: 1.23 }
+        },
+        housing: {
+          "North Campus Delhi PG / Flat": { y1: { min: 1.50, max: 2.10 }, yr: { min: 1.50, max: 2.10 } }
+        },
+        mess: {
+          "Food & Living in Delhi": { min: 0.70, max: 0.95 }
+        }
+      },
+      {
+        id: "iima-mba",
+        university: "IIM Ahmedabad",
+        program: "2-Yr PGP MBA (Flagship)",
+        country: "India",
+        stream: "commerce",
+        degreeIds: ["mba"],
+        years: 2,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 27.5,
+        cautionDepositLakh: 0.25,
+        stipendLakh: 3.5,
+        medianCTCLakh: 35.2,
+        nextStep: "Direct Global Consulting / PE / Leadership",
+        officialUrl: "https://www.iima.ac.in",
+        examInfo: "CAT 99.6+ Percentile + AWT & PI",
+        traps: {
+          lockIn: { label: "Guaranteed PGP Cohort", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "Fully Residential Campus", level: "good" },
+          fees: { label: "All-Inclusive Academic & Room", level: "good" }
+        },
+        quotas: {
+          "Standard PGP Programme Fee": { min: 13.75, max: 13.75 }
+        },
+        housing: {
+          "Included in PGP Fee": { y1: { min: 0.0, max: 0.0 }, yr: { min: 0.0, max: 0.0 } }
+        },
+        mess: {
+          "Mess Bills, Laptop & Personal": { min: 1.25, max: 1.75 }
+        }
+      },
+
+      // ==================== INDIA: ARTS, LAW & DESIGN ====================
+      {
+        id: "nliu-law",
+        university: "NLIU Bhopal (NLU)",
+        program: "B.A. LL.B (Hons) — 5-Yr Integrated Law",
+        country: "India",
+        stream: "arts",
+        degreeIds: ["ballb"],
+        years: 5,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 9.2,
+        cautionDepositLakh: 0.15,
+        stipendLakh: 1.0,
+        medianCTCLakh: 15.5,
+        nextStep: "Tier-1 Corporate Law Firms / Litigation",
+        officialUrl: "https://www.nliu.ac.in",
+        examInfo: "CLAT All-India Rank < 450",
+        traps: {
+          lockIn: { label: "Guaranteed 5-Yr Integrated", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "All 5 Yrs Campus Hostel", level: "good" },
+          fees: { label: "Public NLU Fee (NRI Slab 2.5x)", level: "good" }
+        },
+        quotas: {
+          "All-India General (CLAT)": { min: 1.95, max: 2.20 },
+          "MP State Domicile": { min: 1.55, max: 1.80 },
+          "NRI Sponsored Quota": { min: 4.60, max: 5.20 }
+        },
+        housing: {
+          "Campus Residential Hostel": { y1: { min: 0.70, max: 0.85 }, yr: { min: 0.65, max: 0.80 } }
+        },
+        mess: {
+          "Student Mess Committee": { min: 0.45, max: 0.55 }
+        }
+      },
+      {
+        id: "jgu-law",
+        university: "Jindal Global (JGLS)",
+        program: "B.A. LL.B / BBA LL.B (5-Yr Law)",
+        country: "India",
+        stream: "arts",
+        degreeIds: ["ballb"],
+        years: 5,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 32.5,
+        cautionDepositLakh: 0.50,
+        stipendLakh: 1.0,
+        medianCTCLakh: 14.0,
+        nextStep: "Corporate Law Firms / Global LL.M",
+        officialUrl: "https://jgu.edu.in/jgls/",
+        examInfo: "LNAT-UK / CLAT / JSAT",
+        traps: {
+          lockIn: { label: "Guaranteed 5-Yr Integrated", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "Mandatory AC Campus Residence", level: "neutral" },
+          fees: { label: "High Private Tuition + Annual Hike", level: "warn" }
+        },
+        quotas: {
+          "Standard Tuition Band": { min: 6.75, max: 7.40 },
+          "Merit-Cum-Means Aid Tier": { min: 4.50, max: 5.40 }
+        },
+        housing: {
+          "JGU Global AC Residence": { y1: { min: 2.95, max: 3.30 }, yr: { min: 2.95, max: 3.30 } }
+        },
+        mess: {
+          "Multi-Cuisine Dining Plan": { min: 0.78, max: 0.92 }
+        }
+      },
+      {
+        id: "ashoka-ba",
+        university: "Ashoka University",
+        program: "B.A. / B.Sc. (Hons) Liberal Arts (4-Yr)",
+        country: "India",
+        stream: "arts",
+        degreeIds: ["liberal", "psych"],
+        years: 4,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 36.8,
+        cautionDepositLakh: 0.25,
+        stipendLakh: 0.6,
+        medianCTCLakh: 11.8,
+        nextStep: "Consulting / Policy / Global Grad School",
+        officialUrl: "https://www.ashoka.edu.in/admissions",
+        examInfo: "Ashoka Aptitude Assessment + Essay + PI",
+        traps: {
+          lockIn: { label: "Declare Major in Semester 3", level: "good" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "All 4 Yrs AC Campus Residence", level: "good" },
+          fees: { label: "High Sticker (Generous Need Aid)", level: "warn" }
+        },
+        quotas: {
+          "Standard Tuition": { min: 9.20, max: 9.80 },
+          "Need-Based Partial Aid": { min: 4.50, max: 5.60 }
+        },
+        housing: {
+          "On-Campus AC Residence": { y1: { min: 2.50, max: 2.75 }, yr: { min: 2.45, max: 2.65 } }
+        },
+        mess: {
+          "Dining Hall + Flex Plan": { min: 0.75, max: 1.05 }
+        }
+      },
+      {
+        id: "nid-bdes",
+        university: "NID Ahmedabad",
+        program: "B.Des (Product / Communication / UI-UX)",
+        country: "India",
+        stream: "arts",
+        degreeIds: ["bdes"],
+        years: 4,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 14.5,
+        cautionDepositLakh: 0.15,
+        stipendLakh: 0.8,
+        medianCTCLakh: 12.5,
+        nextStep: "Direct Product Design / Studio Entry",
+        officialUrl: "https://admissions.nid.edu",
+        examInfo: "NID DAT Prelims + Mains Studio Test",
+        traps: {
+          lockIn: { label: "Foundation Yr -> Discipline Alloc", level: "neutral" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "Campus Hostel Priority", level: "good" },
+          fees: { label: "Studio Materials & Hardware Extra", level: "neutral" }
+        },
+        quotas: {
+          "Indian National Tuition": { min: 3.55, max: 3.85 }
+        },
+        housing: {
+          "NID Campus Hostel": { y1: { min: 0.55, max: 0.70 }, yr: { min: 0.55, max: 0.70 } }
+        },
+        mess: {
+          "Mess + Studio Materials / Prototyping": { min: 0.75, max: 1.05 }
+        }
+      },
+      {
+        id: "mitid-bdes",
+        university: "MIT Inst. of Design (Pune)",
+        program: "B.Des (UX / Industrial / Animation)",
+        country: "India",
+        stream: "arts",
+        degreeIds: ["bdes"],
+        years: 4,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 19.6,
+        cautionDepositLakh: 0.25,
+        stipendLakh: 0.6,
+        medianCTCLakh: 9.2,
+        nextStep: "Direct UI/UX & Industrial Design Entry",
+        officialUrl: "https://www.mitid.edu.in",
+        examInfo: "MITID DAT + Studio Test & Portfolio",
+        traps: {
+          lockIn: { label: "Foundation Yr -> Specialisation", level: "neutral" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "Loni Kalbhor Campus Hostel", level: "good" },
+          fees: { label: "Tuition + Studio Kit Overheads", level: "warn" }
+        },
+        quotas: {
+          "General Domestic B.Des Fee": { min: 4.80, max: 5.15 }
+        },
+        housing: {
+          "MITID Campus Hostel": { y1: { min: 1.45, max: 1.75 }, yr: { min: 1.45, max: 1.75 } }
+        },
+        mess: {
+          "Mess + Prototyping Materials": { min: 0.75, max: 1.00 }
+        }
+      },
+      {
+        id: "xaviers-ba",
+        university: "St. Xavier's (Mumbai)",
+        program: "B.A. Psychology / Economics (3-Yr Hons)",
+        country: "India",
+        stream: "arts",
+        degreeIds: ["psych"],
+        years: 3,
+        localCurrency: "INR",
+        localUnitRate: 1,
+        brochureBaseLakh: 0.45,
+        cautionDepositLakh: 0.02,
+        stipendLakh: 0.2,
+        medianCTCLakh: 6.5,
+        nextStep: "Often Followed by M.A. / M.Sc / MBA",
+        officialUrl: "https://xaviers.ac",
+        examInfo: "Class 12 Merit / XET (94%+ Cutoff)",
+        traps: {
+          lockIn: { label: "Subject Combination Choice", level: "neutral" },
+          postGrad: { label: "No Bond", level: "good" },
+          housing: { label: "No Hostel -> South Mumbai PG", level: "warn" },
+          fees: { label: "Govt-Aided Ultra-Low Tuition", level: "good" }
+        },
+        quotas: {
+          "Govt-Aided Merit Fee (~₹15k/yr)": { min: 0.14, max: 0.18 }
+        },
+        housing: {
+          "South Mumbai Shared PG": { y1: { min: 2.60, max: 3.40 }, yr: { min: 2.60, max: 3.40 } },
+          "Day Scholar (Local Mumbai)": { y1: { min: 0.0, max: 0.0 }, yr: { min: 0.0, max: 0.0 } }
+        },
+        mess: {
+          "Mumbai Food & Local Pass": { min: 0.70, max: 0.95 }
+        }
+      }
+    ];
+
+    const SCHOLARSHIPS_DIRECTORY = [
+      { name: "Singapore MOE Tuition Grant", scope: "NTU & NUS (Singapore)", waiver: "~48%–52% Tuition Reduction", criteria: "Open to international admits; requires signing a 3-year bond to work for a Singapore-registered entity upon graduation.", steps: "Select 'Apply for Tuition Grant' during NUS/NTU admission offer acceptance and sign the Deed online." },
+      { name: "HKU Entrance Scholarships", scope: "HKU (Hong Kong)", waiver: "50% to 100%+ Full Tuition", criteria: "96%+ in Class 12 Boards or IB 41+ points; evaluated automatically on academic merit.", steps: "No separate application needed; awarded alongside conditional/firm admission offers." },
+      { name: "KAIST International Scholarship", scope: "KAIST (South Korea)", waiver: "100% Tuition + Monthly Stipend", criteria: "All admitted international undergraduates receive full tuition waiver; renewal requires maintaining 2.7/4.3 GPA.", steps: "Automatically granted upon admission; reviewed each semester." },
+      { name: "BITS Pilani Merit & MCN Aid", scope: "BITS Pilani (India)", waiver: "25% to 100% Tuition Waiver", criteria: "Top-500 BITSAT or top 2% batch CGPA for Merit; family income <= ₹20L/yr for Merit-Cum-Need.", steps: "Upload ITR and income docs on BITS SWD portal after campus reporting." },
+      { name: "VIT GVSDP Merit Scheme", scope: "VIT Vellore (India)", waiver: "25% to 100% Tuition Waiver", criteria: "Board Toppers (100%), VITEEE Rank 1–50 (75%), Rank 51–100 (50%), Rank 101–1000 (25%). Renewal: 8.0+ CGPA.", steps: "Automatically credited during VITEEE online counseling fee generation." },
+      { name: "Ashoka Need-Based Financial Aid", scope: "Ashoka University (India)", waiver: "25% to 100% Tuition + Residence", criteria: "Evaluated on family income, assets, and liabilities after an offer of admission is made.", steps: "Complete the Financial Aid form within 7 days of receiving your admission offer." },
+      { name: "CFA Institute Access Scholarship", scope: "CFA Charter (Global)", waiver: "Reduces Exam Fee to $400", criteria: "Demonstrated financial need; open to candidates not yet registered for the next exam window.", steps: "Submit essay & financial statement on cfainstitute.org/programs/cfa/scholarships." }
+    ];
+
+    const EC_ACTIVITIES = [
+      { id: "ec1", title: "National / International STEM Olympiads (IOQM, NSEP, ZCO)", stream: "Science & Tech", xp: 350, tip: "Directly strengthens applications for IISc, IISER, NUS, NTU, and KAIST." },
+      { id: "ec2", title: "Public GitHub Portfolio (2+ Deployed Tools / Hardware Builds)", stream: "Science & Tech", xp: 300, tip: "Include live demos and problem-solving writeups for interviews and scholarships." },
+      { id: "ec3", title: "Wharton Global High School Investment Competition", stream: "Commerce & Mgmt", xp: 350, tip: "High-impact finance signal for HKU BBA, NTU Business, NMIMS, and Ashoka." },
+      { id: "ec4", title: "NISM / NSE Financial Markets Certification", stream: "Commerce & Mgmt", xp: 150, tip: "Demonstrates early domain commitment in Christ University and IPMAT interviews." },
+      { id: "ec5", title: "John Locke Essay Prize / Queen's Commonwealth Essay", stream: "Arts, Law & Design", xp: 350, tip: "Top academic writing credential for Law, Liberal Arts, and UTokyo PEAK." },
+      { id: "ec6", title: "High School Moot Court or WSDC Parliamentary Debate", stream: "Arts, Law & Design", xp: 250, tip: "Essential speaking and argumentation prep for JGLS, SLS Pune, and NLUs." },
+      { id: "ec7", title: "Sustained 6-Month Community Impact / Teaching Initiative", stream: "All Streams", xp: 250, tip: "Document measurable outcomes (hours taught, funds raised) rather than 1-day drives." }
+    ];
+
+    // ==================== STATE ====================
+    let currentStep = 1;
+    let selectedStream = 'science';
+    let selectedDegree = DEGREE_CATALOG.science[0];
+    let selectedCountries = ['India', 'Singapore', 'Hong Kong'];
+    let selectedProgramIds = [];
+    let chartMode = 'cumulative';
+    let currencyMode = 'INR';
+    let blindMode = false;
+    let chartInstance = null;
+    let configs = {};
+    let pendingAction = null; // 'save' or 'download'
+    let currentUser = JSON.parse(localStorage.getItem('cc_user') || 'null');
+    let savedClashes = JSON.parse(localStorage.getItem('cc_saved_clashes') || '[]');
+    let completedECs = JSON.parse(localStorage.getItem('cc_ecs') || '[]');
+    const PALETTE = ['#38BDF8', '#34D399', '#F472B6'];
+
+    // ==================== NAVIGATION ====================
+    function goToStep(stepNumber) {
+      currentStep = stepNumber;
+      [1, 2, 3, 4, 5].forEach(n => {
+        const el = document.getElementById(`screen-${n}`);
+        if (el) el.classList.toggle('hidden', n !== stepNumber);
+      });
+
+      const indicator = document.getElementById('progress-indicator');
+      const stepName = document.getElementById('step-name');
+      if (stepNumber === 1) {
+        indicator.classList.add('hidden');
+      } else {
+        indicator.classList.remove('hidden');
+        indicator.classList.add('flex');
+        const names = { 2: "Step 2: Track", 3: "Step 3: Countries", 4: "Step 4: Draft", 5: "Step 5: Arena" };
+        stepName.innerText = names[stepNumber] || "";
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (stepNumber === 5) renderArenaScreen();
+      lucide.createIcons();
+    }
+
+    function goBack() {
+      if (currentStep > 1) goToStep(currentStep - 1);
+    }
+
+    // ==================== STEP 1 -> 2 ====================
+    function selectStream(streamKey) {
+      selectedStream = streamKey;
+      const titles = {
+        science: "ARENA 01 • SCIENCE & TECH",
+        commerce: "ARENA 02 • COMMERCE & MANAGEMENT",
+        arts: "ARENA 03 • ARTS, LAW & DESIGN"
+      };
+      document.getElementById('degree-stream-subtitle').innerText = titles[streamKey];
+      renderDegreeCards();
+      goToStep(2);
+    }
+
+    function renderDegreeCards() {
+      const grid = document.getElementById('degrees-grid');
+      grid.innerHTML = '';
+      (DEGREE_CATALOG[selectedStream] || []).forEach(deg => {
+        const count = PROGRAMS_DB.filter(p => p.degreeIds.includes(deg.id)).length;
+        const btn = document.createElement('button');
+        btn.className = "text-left p-6 rounded-2xl bg-slate-900/40 hover:bg-slate-900 border border-slate-800 hover:border-sky-500/70 transition duration-200 flex flex-col justify-between group transform hover:-translate-y-0.5";
+        btn.onclick = () => selectDegree(deg);
+        btn.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="h-10 w-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-sky-400 group-hover:bg-sky-500 group-hover:text-slate-950 transition">
+                <i data-lucide="${deg.icon}" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold text-slate-300 bg-slate-800 px-2.5 py-1 rounded-md">${count} Tracks</span>
+                <span class="text-[11px] font-bold text-sky-400 bg-sky-950/60 px-2.5 py-1 rounded-md border border-sky-800/40">${deg.years} Yrs</span>
+              </div>
+            </div>
+            <h3 class="font-bold text-lg text-white group-hover:text-sky-300 transition">${deg.title}</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${deg.desc}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-800/80 flex items-center text-xs font-bold text-sky-400 gap-1">
+            <span>Select Countries</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition"></i>
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
+      lucide.createIcons();
+    }
+
+    // ==================== STEP 2 -> 3 (COUNTRY SELECTOR) ====================
+    function selectDegree(deg) {
+      selectedDegree = deg;
+      selectedProgramIds = [];
+      document.getElementById('country-degree-subtitle').innerText = `${selectedStream.toUpperCase()} • ${deg.title}`;
+
+      // Default select all countries that have at least 1 matching program for this degree
+      const availableCountries = COUNTRIES_META
+        .map(c => c.id)
+        .filter(cid => PROGRAMS_DB.some(p => p.degreeIds.includes(deg.id) && p.country === cid));
+
+      selectedCountries = availableCountries.length > 0 ? [...availableCountries] : ['India'];
+      renderCountriesGrid();
+      goToStep(3);
+    }
+
+    function renderCountriesGrid() {
+      const grid = document.getElementById('countries-grid');
+      grid.innerHTML = '';
+
+      COUNTRIES_META.forEach(c => {
+        const matchingPrograms = PROGRAMS_DB.filter(p => p.degreeIds.includes(selectedDegree.id) && p.country === c.id);
+        const count = matchingPrograms.length;
+        const isDisabled = count === 0;
+        const isSelected = selectedCountries.includes(c.id) && !isDisabled;
+
+        const card = document.createElement('div');
+        card.className = `p-6 rounded-3xl border transition duration-200 flex flex-col justify-between ${
+          isDisabled
+            ? 'opacity-40 bg-slate-900/20 border-slate-800/70 cursor-not-allowed'
+            : isSelected
+            ? 'bg-slate-900 border-sky-500 shadow-lg shadow-sky-500/10 cursor-pointer'
+            : 'bg-slate-900/40 border-slate-800 hover:border-slate-700 cursor-pointer'
+        }`;
+
+        card.onclick = () => {
+          if (isDisabled) return;
+          if (selectedCountries.includes(c.id)) {
+            if (selectedCountries.length > 1) {
+              selectedCountries = selectedCountries.filter(item => item !== c.id);
+            } else {
+              showToast("Keep at least one country selected");
+            }
+          } else {
+            selectedCountries.push(c.id);
+          }
+          renderCountriesGrid();
+        };
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">${c.flag}</span>
+                <h3 class="font-extrabold text-lg text-white">${c.name}</h3>
+              </div>
+              <div class="h-6 w-6 rounded-full flex items-center justify-center border ${
+                isSelected ? 'bg-sky-500 border-sky-400 text-slate-950' : 'border-slate-700 text-transparent'
+              }">
+                <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">${c.desc}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+            <span class="${count > 0 ? 'text-emerald-400 font-bold' : 'text-slate-500'}">
+              ${count > 0 ? `${count} Program Track${count > 1 ? 's' : ''} Available` : 'Not in this track yet'}
+            </span>
+            <span class="text-[11px] text-slate-400">${isSelected ? 'Selected' : isDisabled ? 'Unavailable' : 'Click to include'}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      const totalMatched = PROGRAMS_DB.filter(p => p.degreeIds.includes(selectedDegree.id) && selectedCountries.includes(p.country)).length;
+      document.getElementById('step3-country-cta-text').innerText = `Draft from ${totalMatched} Contender Track${totalMatched === 1 ? '' : 's'}`;
+      lucide.createIcons();
+    }
+
+    function proceedToRoster() {
+      selectedProgramIds = [];
+      renderRosterScreen();
+      goToStep(4);
+    }
+
+    // ==================== STEP 4: CONTENDER ROSTER ====================
+    function renderBadgePill(text, level) {
+      const styles = {
+        good: "bg-emerald-950/50 text-emerald-300 border-emerald-800/50",
+        warn: "bg-amber-950/50 text-amber-300 border-amber-800/50",
+        neutral: "bg-slate-900 text-slate-300 border-slate-700/80"
+      };
+      return `<span class="text-[10px] font-semibold px-2 py-1 rounded-lg border ${styles[level] || styles.neutral} leading-tight">${text}</span>`;
+    }
+
+    function renderRosterScreen() {
+      document.getElementById('colleges-degree-subtitle').innerText = `${selectedDegree.title.toUpperCase()} • ${selectedCountries.join(' + ').toUpperCase()}`;
+
+      // Render country strip
+      const strip = document.getElementById('active-countries-strip');
+      strip.innerHTML = selectedCountries.map(cid => {
+        const meta = COUNTRIES_META.find(m => m.id === cid);
+        return `<span class="text-xs font-bold bg-slate-900 border border-slate-800 text-slate-200 px-3 py-1 rounded-full">${meta ? meta.flag : ''} ${cid}</span>`;
+      }).join('');
+
+      const grid = document.getElementById('colleges-list-grid');
+      grid.innerHTML = '';
+
+      const matched = PROGRAMS_DB.filter(p => p.degreeIds.includes(selectedDegree.id) && selectedCountries.includes(p.country));
+
+      matched.forEach(prog => {
+        const isSelected = selectedProgramIds.includes(prog.id);
+        const reachedMax = selectedProgramIds.length >= 3 && !isSelected;
+        const calc = calculateProgram(prog);
+        const annualMid = calc.totalMid / prog.years;
+        const meta = COUNTRIES_META.find(m => m.id === prog.country);
+
+        const card = document.createElement('div');
+        card.className = `p-5 rounded-3xl border transition duration-200 flex flex-col justify-between ${
+          isSelected
+            ? 'bg-slate-900 border-sky-500 shadow-xl shadow-sky-500/10 cursor-pointer transform -translate-y-1'
+            : reachedMax
+            ? 'opacity-40 bg-slate-900/20 border-slate-800 cursor-not-allowed'
+            : 'bg-slate-900/40 border-slate-800 hover:border-slate-700 cursor-pointer'
+        }`;
+
+        card.onclick = () => {
+          if (!reachedMax) toggleSelectProgram(prog.id);
+        };
+
+        card.innerHTML = `
+          <div>
+            <!-- Top Row: Country + Verified 2026-27 + Checkbox -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-bold bg-slate-950 text-slate-200 border border-slate-800 px-2 py-0.5 rounded-full">
+                  ${meta ? meta.flag : ''} ${prog.country}
+                </span>
+                <span class="text-[10px] font-bold text-emerald-400 bg-emerald-950/40 border border-emerald-800/40 px-2 py-0.5 rounded-full">
+                  Verified 2026–27
+                </span>
+              </div>
+              <div class="h-6 w-6 shrink-0 rounded-full flex items-center justify-center border ${isSelected ? 'bg-sky-500 border-sky-400 text-slate-950' : 'border-slate-700 text-transparent'}">
+                <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+              </div>
+            </div>
+
+            <!-- University & Specific Track Title -->
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-400">${prog.university}</div>
+            <h3 class="font-bold text-base text-white mt-0.5 leading-snug">${prog.program}</h3>
+            <div class="text-[11px] text-slate-400 mt-1">${prog.years} Years • ${prog.examInfo}</div>
+
+            <!-- Apples-to-Oranges Fix: Total vs Annualized Cost + Next Step -->
+            <div class="mt-3.5 p-3 bg-slate-950/80 rounded-2xl border border-slate-800/90 space-y-1.5">
+              <div class="flex justify-between text-[11px]">
+                <span class="text-slate-400">Est. ${prog.years}-Yr Total:</span>
+                <span class="text-white font-bold font-mono">₹${calc.totalMin.toFixed(1)}L – ₹${calc.totalMax.toFixed(1)}L</span>
+              </div>
+              <div class="flex justify-between text-[11px]">
+                <span class="text-slate-400">Annualized Cost / Yr:</span>
+                <span class="text-sky-400 font-bold font-mono">~₹${annualMid.toFixed(1)}L / yr</span>
+              </div>
+              <div class="flex justify-between text-[11px] pt-1 border-t border-slate-900">
+                <span class="text-slate-400">Median Starting CTC:</span>
+                <span class="text-emerald-400 font-bold font-mono">₹${prog.medianCTCLakh.toFixed(1)} LPA</span>
+              </div>
+            </div>
+
+            <!-- Standardized 4-Badge "What You're Walking Into" -->
+            <div class="mt-3">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">What You're Walking Into</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                ${renderBadgePill(prog.traps.lockIn.label, prog.traps.lockIn.level)}
+                ${renderBadgePill(prog.traps.postGrad.label, prog.traps.postGrad.level)}
+                ${renderBadgePill(prog.traps.housing.label, prog.traps.housing.level)}
+                ${renderBadgePill(prog.traps.fees.label, prog.traps.fees.level)}
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+            <span class="text-slate-400 truncate max-w-[65%]" title="${prog.nextStep}">Next: ${prog.nextStep}</span>
+            <a href="${prog.officialUrl}" target="_blank" onclick="event.stopPropagation()" class="text-sky-400 hover:text-sky-300 flex items-center gap-1 font-bold shrink-0">
+              <span>Fee Circular</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('college-count-badge').innerText = `${selectedProgramIds.length} of 3 Selected`;
+      updateStep4CTA();
+      lucide.createIcons();
+    }
+
+    function toggleSelectProgram(id) {
+      if (selectedProgramIds.includes(id)) {
+        selectedProgramIds = selectedProgramIds.filter(item => item !== id);
+      } else if (selectedProgramIds.length < 3) {
+        selectedProgramIds.push(id);
+      }
+      renderRosterScreen();
+    }
+
+    function updateStep4CTA() {
+      const bar = document.getElementById('step4-cta-bar');
+      const text = document.getElementById('step4-cta-text');
+      if (selectedProgramIds.length >= 2) {
+        bar.classList.remove('hidden');
+        text.innerText = `Clash ${selectedProgramIds.length} Programs in Arena ⚔️`;
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    // ==================== CALCULATION ENGINE ====================
+    function calculateProgram(prog) {
+      const duration = prog.years;
+      const cfg = configs[prog.id] || {
+        quota: Object.keys(prog.quotas)[0],
+        housing: Object.keys(prog.housing)[0],
+        mess: Object.keys(prog.mess)[0],
+        waiver: 0,
+        includeStipend: true
+      };
+
+      const baseTuition = prog.quotas[cfg.quota] || { min: 0, max: 0 };
+      const waiverFactor = (100 - Number(cfg.waiver || 0)) / 100;
+      const tuition = {
+        min: baseTuition.min * waiverFactor,
+        max: baseTuition.max * waiverFactor
+      };
+
+      const housing = prog.housing[cfg.housing] || { y1: { min: 0, max: 0 }, yr: { min: 0, max: 0 } };
+      const mess = prog.mess[cfg.mess] || { min: 0, max: 0 };
+      const stipendOffset = cfg.includeStipend !== false ? (prog.stipendLakh || 0) : 0;
+
+      const wholeYears = Math.ceil(duration);
+      const years = Array.from({ length: wholeYears }, (_, i) => i + 1).map(yr => {
+        const isLastPartial = yr === wholeYears && duration % 1 !== 0;
+        const yearWeight = isLastPartial ? (duration % 1) : 1;
+        const isY1 = yr === 1;
+        const rent = isY1 ? housing.y1 : housing.yr;
+        const deposit = isY1 ? (prog.cautionDepositLakh || 0) : 0;
+        const annualStipend = stipendOffset / wholeYears;
+
+        const min = Math.max(0, (tuition.min + rent.min + mess.min) * yearWeight + deposit - annualStipend);
+        const max = Math.max(0, (tuition.max + rent.max + mess.max) * yearWeight + deposit - annualStipend);
+        return { min, max, mid: (min + max) / 2 };
+      });
+
+      let cumMin = 0, cumMax = 0;
+      const cumYears = years.map(yr => {
+        cumMin += yr.min;
+        cumMax += yr.max;
+        return { min: cumMin, max: cumMax, mid: (cumMin + cumMax) / 2 };
+      });
+
+      const totalMid = (cumMin + cumMax) / 2;
+      const annualizedMid = totalMid / duration;
+      const brochureGap = totalMid - prog.brochureBaseLakh;
+      const paybackYears = totalMid / prog.medianCTCLakh;
+
+      return {
+        years,
+        cumYears,
+        totalMin: cumMin,
+        totalMax: cumMax,
+        totalMid,
+        annualizedMid,
+        brochureGap,
+        paybackYears,
+        stipendOffset,
+        cfg
+      };
+    }
+
+    function formatMoney(lakhVal, prog) {
+      if (currencyMode === 'LOCAL' && prog && prog.localCurrency !== 'INR') {
+        const localAmount = lakhVal * prog.localUnitRate;
+        if (localAmount >= 1000) {
+          return `${prog.localCurrency} ${(localAmount / 1000).toFixed(1)}k`;
+        }
+        return `${prog.localCurrency} ${Math.round(localAmount)}`;
+      }
+      return `₹${lakhVal.toFixed(1)}L`;
+    }
+
+    function getDisplayTitle(prog, idx) {
+      if (blindMode) {
+        const letters = ['Contender A', 'Contender B', 'Contender C'];
+        return `${letters[idx]} (${prog.years}-Yr Track)`;
+      }
+      return `${prog.university} • ${prog.program}`;
+    }
+
+    function getShortLabel(prog, idx) {
+      if (blindMode) {
+        return ['Contender A', 'Contender B', 'Contender C'][idx];
+      }
+      return `${prog.university} (${prog.program.split('(')[0].trim()})`;
+    }
+
+    // ==================== STEP 5: CLASH ARENA RENDERING ====================
+    function renderArenaScreen() {
+      const activeProgs = PROGRAMS_DB.filter(p => selectedProgramIds.includes(p.id));
+      document.getElementById('sim-college-names').innerText = activeProgs.map((p, i) => getShortLabel(p, i)).join('  vs  ');
+      document.getElementById('chart-duration-badge').innerText = `${selectedDegree.title}`;
+
+      renderVerdictCrowns(activeProgs);
+      renderConfigCards(activeProgs);
+      renderRealityMatrix(activeProgs);
+      renderRoiAnalysis(activeProgs);
+      renderSummaryBox(activeProgs);
+      renderChart(activeProgs);
+      lucide.createIcons();
+    }
+
+    function renderVerdictCrowns(activeProgs) {
+      const grid = document.getElementById('verdict-crowns-grid');
+      grid.innerHTML = '';
+      if (activeProgs.length < 2) return;
+
+      const evaluated = activeProgs.map((p, idx) => ({ prog: p, idx, calc: calculateProgram(p) }));
+      const fastestPayback = [...evaluated].sort((a, b) => a.calc.paybackYears - b.calc.paybackYears)[0];
+      const biggestTrap = [...evaluated].sort((a, b) => b.calc.brochureGap - a.calc.brochureGap)[0];
+
+      grid.innerHTML = `
+        <div class="p-4 rounded-2xl bg-emerald-950/30 border border-emerald-700/40 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">🏆 Fastest Salary Payback Leader</div>
+            <div class="text-sm font-extrabold text-white mt-0.5">${getDisplayTitle(fastestPayback.prog, fastestPayback.idx)}</div>
+            <div class="text-xs text-slate-300 mt-0.5">Payback in <span class="font-mono font-bold text-emerald-400">${fastestPayback.calc.paybackYears.toFixed(1)} yrs</span> • Annualized: <span class="font-mono">${formatMoney(fastestPayback.calc.annualizedMid, fastestPayback.prog)}/yr</span></div>
+          </div>
+          <i data-lucide="trophy" class="w-7 h-7 text-emerald-400 shrink-0"></i>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-950/30 border border-amber-700/40 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">⚠️ Largest Brochure-to-Reality Gap</div>
+            <div class="text-sm font-extrabold text-white mt-0.5">${getDisplayTitle(biggestTrap.prog, biggestTrap.idx)}</div>
+            <div class="text-xs text-slate-300 mt-0.5">Adds <span class="font-mono font-bold text-amber-400">${biggestTrap.calc.brochureGap >= 0 ? '+' : ''}${formatMoney(biggestTrap.calc.brochureGap, biggestTrap.prog)}</span> beyond headline tuition</div>
+          </div>
+          <i data-lucide="alert-triangle" class="w-7 h-7 text-amber-400 shrink-0"></i>
+        </div>
+      `;
+    }
+
+    function renderConfigCards(activeProgs) {
+      const container = document.getElementById('sim-cards-grid');
+      container.innerHTML = '';
+
+      activeProgs.forEach((prog, idx) => {
+        const calc = calculateProgram(prog);
+        const accent = PALETTE[idx % PALETTE.length];
+
+        const quotaOpts = Object.keys(prog.quotas).map(q =>
+          `<option value="${q}" ${calc.cfg.quota === q ? 'selected' : ''}>${q}</option>`
+        ).join('');
+
+        const housingOpts = Object.keys(prog.housing).map(h =>
+          `<option value="${h}" ${calc.cfg.housing === h ? 'selected' : ''}>${h}</option>`
+        ).join('');
+
+        const messOpts = Object.keys(prog.mess).map(m =>
+          `<option value="${m}" ${calc.cfg.mess === m ? 'selected' : ''}>${m}</option>`
+        ).join('');
+
+        const waiverOpts = [0, 25, 50, 75, 100].map(w =>
+          `<option value="${w}" ${Number(calc.cfg.waiver || 0) === w ? 'selected' : ''}>${w === 0 ? 'No Scholarship Waiver (0%)' : `${w}% Tuition Waiver Shield`}</option>`
+        ).join('');
+
+        const stipendAvailable = prog.stipendLakh > 0;
+        const stipendChecked = calc.cfg.includeStipend !== false;
+
+        const card = document.createElement('div');
+        card.className = "bg-slate-900/65 border border-slate-800 rounded-3xl p-5 space-y-3.5 backdrop-blur-md shadow-lg flex flex-col justify-between";
+
+        card.innerHTML = `
+          <div class="space-y-3.5">
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-800">
+              <div class="flex items-start gap-2.5">
+                <div class="w-3.5 h-3.5 rounded-full mt-1 shrink-0" style="background-color: ${accent}"></div>
+                <div>
+                  <h4 class="font-extrabold text-sm text-white leading-snug">${getDisplayTitle(prog, idx)}</h4>
+                  <span class="text-[10px] font-bold text-emerald-400">Verified 2026–27 Cycle • ${prog.years} Yrs</span>
+                </div>
+              </div>
+              ${blindMode ? '' : `<a href="${prog.officialUrl}" target="_blank" title="Official Fee Circular" class="text-slate-400 hover:text-sky-400 transition shrink-0"><i data-lucide="external-link" class="w-4 h-4"></i></a>`}
+            </div>
+
+            <div>
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Quota / Fee Slab</label>
+              <select onchange="updateSetting('${prog.id}', 'quota', this.value)" class="w-full bg-slate-950 border border-slate-800 text-xs rounded-xl p-2.5 text-slate-200 outline-none focus:border-sky-500">
+                ${quotaOpts}
+              </select>
+            </div>
+
+            <div>
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Housing Setup</label>
+              <select onchange="updateSetting('${prog.id}', 'housing', this.value)" class="w-full bg-slate-950 border border-slate-800 text-xs rounded-xl p-2.5 text-slate-200 outline-none focus:border-sky-500">
+                ${housingOpts}
+              </select>
+            </div>
+
+            <div>
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Dining & Living</label>
+              <select onchange="updateSetting('${prog.id}', 'mess', this.value)" class="w-full bg-slate-950 border border-slate-800 text-xs rounded-xl p-2.5 text-slate-200 outline-none focus:border-sky-500">
+                ${messOpts}
+              </select>
+            </div>
+
+            <div>
+              <label class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block mb-1">Scholarship Waiver Shield</label>
+              <select onchange="updateSetting('${prog.id}', 'waiver', Number(this.value))" class="w-full bg-slate-950 border border-emerald-800/50 text-xs rounded-xl p-2.5 text-emerald-300 font-semibold outline-none focus:border-emerald-500">
+                ${waiverOpts}
+              </select>
+            </div>
+
+            <!-- Suggestion #3: Internship / Stipend Offset -->
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800/90 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-bold text-slate-200">Stipend / Co-op Offset</div>
+                <div class="text-[10px] text-slate-400">${stipendAvailable ? `Est. -${formatMoney(prog.stipendLakh, prog)} earned during degree` : 'No fixed stipend baseline'}</div>
+              </div>
+              <input type="checkbox" ${stipendChecked ? 'checked' : ''} ${!stipendAvailable ? 'disabled' : ''} onchange="updateSetting('${prog.id}', 'includeStipend', this.checked)" class="h-4 w-4 accent-sky-400 rounded cursor-pointer">
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800/80 space-y-2">
+            <div class="flex justify-between items-baseline">
+              <span class="text-[11px] font-semibold text-slate-400">Net ${prog.years}-Yr Outflow:</span>
+              <span class="text-base font-extrabold text-white font-mono">${formatMoney(calc.totalMin, prog)} – ${formatMoney(calc.totalMax, prog)}</span>
+            </div>
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="text-slate-400">Annualized Cost/Yr:</span>
+              <span class="font-mono font-bold text-sky-400">~${formatMoney(calc.annualizedMid, prog)} / yr</span>
+            </div>
+            ${blindMode ? '' : `
+              <div class="pt-1 flex justify-end">
+                <button onclick="openFlagModal('${prog.id}')" class="text-[10px] text-slate-500 hover:text-amber-400 flex items-center gap-1 transition">
+                  <i data-lucide="flag" class="w-3 h-3"></i> Flag Outdated Fee
+                </button>
+              </div>
+            `}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderRealityMatrix(activeProgs) {
+      const grid = document.getElementById('reality-matrix-grid');
+      grid.innerHTML = '';
+
+      activeProgs.forEach((prog, idx) => {
+        const card = document.createElement('div');
+        card.className = "p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3";
+        card.innerHTML = `
+          <div class="font-bold text-xs text-white truncate">${getDisplayTitle(prog, idx)}</div>
+          <div class="space-y-2 text-[11px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-400">Major Lock-In:</span>
+              ${renderBadgePill(prog.traps.lockIn.label, prog.traps.lockIn.level)}
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-400">Post-Grad Bond:</span>
+              ${renderBadgePill(prog.traps.postGrad.label, prog.traps.postGrad.level)}
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-400">Housing Rule:</span>
+              ${renderBadgePill(prog.traps.housing.label, prog.traps.housing.level)}
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-400">Fee Structure:</span>
+              ${renderBadgePill(prog.traps.fees.label, prog.traps.fees.level)}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderRoiAnalysis(activeProgs) {
+      const container = document.getElementById('roi-grid');
+      container.innerHTML = '';
+
+      activeProgs.forEach((prog, idx) => {
+        const calc = calculateProgram(prog);
+        const card = document.createElement('div');
+        card.className = "p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2";
+        card.innerHTML = `
+          <div class="font-bold text-xs text-white truncate">${getDisplayTitle(prog, idx)}</div>
+          <div class="flex justify-between text-xs text-slate-400">
+            <span>Annualized Cost (${prog.years} Yrs):</span>
+            <span class="font-mono text-sky-400 font-bold">~${formatMoney(calc.annualizedMid, prog)}/yr</span>
+          </div>
+          <div class="flex justify-between text-xs text-slate-400">
+            <span>Median Starting CTC:</span>
+            <span class="font-mono text-emerald-400 font-bold">${formatMoney(prog.medianCTCLakh, prog)}/yr</span>
+          </div>
+          <div class="flex justify-between text-xs text-slate-400">
+            <span>Typical Next Step:</span>
+            <span class="text-slate-200 font-semibold text-right max-w-[58%]">${prog.nextStep}</span>
+          </div>
+          <div class="pt-2 border-t border-slate-900 flex justify-between text-xs font-extrabold">
+            <span class="text-amber-400">Salary Payback Horizon:</span>
+            <span class="text-amber-400 font-mono">${calc.paybackYears.toFixed(1)} Years</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function updateSetting(id, key, val) {
+      if (!configs[id]) configs[id] = {};
+      configs[id][key] = val;
+      renderArenaScreen();
+    }
+
+    function setChartMode(mode) {
+      chartMode = mode;
+      document.getElementById('btn-mode-cum').className = mode === 'cumulative'
+        ? "text-xs px-3.5 py-1.5 rounded-lg font-bold transition bg-sky-500 text-slate-950"
+        : "text-xs px-3.5 py-1.5 rounded-lg font-bold transition text-slate-400 hover:text-white";
+      document.getElementById('btn-mode-yr').className = mode === 'annual'
+        ? "text-xs px-3.5 py-1.5 rounded-lg font-bold transition bg-sky-500 text-slate-950"
+        : "text-xs px-3.5 py-1.5 rounded-lg font-bold transition text-slate-400 hover:text-white";
+      document.getElementById('chart-heading').innerText = mode === 'cumulative'
+        ? "Full Program Cumulative Net Outflow (₹ in Lakhs)"
+        : "Annual Net Out-of-Pocket Expenditure (₹ in Lakhs)";
+      renderArenaScreen();
+    }
+
+    function setCurrencyMode(mode) {
+      currencyMode = mode;
+      document.getElementById('btn-curr-inr').className = mode === 'INR'
+        ? "text-xs px-3 py-1.5 rounded-lg font-bold transition bg-sky-500 text-slate-950"
+        : "text-xs px-3 py-1.5 rounded-lg font-bold transition text-slate-400 hover:text-white";
+      document.getElementById('btn-curr-local').className = mode === 'LOCAL'
+        ? "text-xs px-3 py-1.5 rounded-lg font-bold transition bg-sky-500 text-slate-950"
+        : "text-xs px-3 py-1.5 rounded-lg font-bold transition text-slate-400 hover:text-white";
+      renderArenaScreen();
+    }
+
+    function toggleBlindMode() {
+      blindMode = !blindMode;
+      const btn = document.getElementById('blind-mode-btn');
+      const label = document.getElementById('blind-mode-label');
+      if (blindMode) {
+        btn.className = "text-xs px-3.5 py-2 rounded-xl font-extrabold border transition flex items-center gap-1.5 bg-purple-600 border-purple-400 text-white shadow-lg shadow-purple-500/20";
+        label.innerText = "Blind Mode: ON (Click to Reveal)";
+      } else {
+        btn.className = "text-xs px-3.5 py-2 rounded-xl font-bold border transition flex items-center gap-1.5 bg-slate-950 border-slate-700 text-slate-300 hover:border-purple-500";
+        label.innerText = "Blind Mode: OFF";
+      }
+      renderArenaScreen();
+    }
+
+    function renderChart(activeProgs) {
+      const ctx = document.getElementById('mainCostChart').getContext('2d');
+      const maxYears = Math.max(...activeProgs.map(p => Math.ceil(p.years)));
+      const labels = Array.from({ length: maxYears }, (_, i) => `Year ${i + 1}`);
+
+      const datasets = activeProgs.map((prog, idx) => {
+        const calc = calculateProgram(prog);
+        const sourceArr = chartMode === 'cumulative' ? calc.cumYears : calc.years;
+        const dataArr = labels.map((_, yIdx) => yIdx < sourceArr.length ? Number(sourceArr[yIdx].mid.toFixed(2)) : null);
+        const color = PALETTE[idx % PALETTE.length];
+
+        return {
+          label: getShortLabel(prog, idx),
+          data: dataArr,
+          borderColor: color,
+          backgroundColor: color,
+          borderWidth: 3.5,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          pointBackgroundColor: '#07090E',
+          pointBorderWidth: 2.5,
+          tension: 0.3,
+          spanGaps: false
+        };
+      });
+
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#CBD5E1', font: { size: 12, family: 'Plus Jakarta Sans', weight: '600' } } },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              borderColor: '#334155',
+              borderWidth: 1,
+              padding: 12,
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ₹${ctx.raw} Lakhs`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { color: '#1E293B' }, ticks: { color: '#94A3B8' } },
+            y: {
+              grid: { color: '#1E293B' },
+              ticks: { color: '#94A3B8', callback: (v) => `₹${v}L` }
+            }
+          }
+        }
+      });
+    }
+
+    function generateSummaryText(activeProgs) {
+      let text = `CollegeClash | ${selectedDegree.title} Comparison (2026–27 Verified)\n`;
+      text += `==========================================================\n\n`;
+
+      activeProgs.forEach((prog, idx) => {
+        const calc = calculateProgram(prog);
+        text += `${idx + 1}. ${getDisplayTitle(prog, idx)} [${prog.country}]\n`;
+        text += `   • Quota & Waiver: ${calc.cfg.quota} (${calc.cfg.waiver || 0}% Waiver)\n`;
+        text += `   • Net ${prog.years}-Yr Outflow: ₹${calc.totalMin.toFixed(1)}L – ₹${calc.totalMax.toFixed(1)}L (~₹${calc.annualizedMid.toFixed(1)}L/yr)\n`;
+        text += `   • Median Starting CTC: ₹${prog.medianCTCLakh.toFixed(1)} LPA (Payback: ${calc.paybackYears.toFixed(1)} Yrs)\n`;
+        text += `   • Fine Print: ${prog.traps.lockIn.label} | ${prog.traps.postGrad.label} | ${prog.traps.housing.label}\n`;
+        if (!blindMode) text += `   • Official Circular: ${prog.officialUrl}\n`;
+        text += `\n`;
+      });
+
+      text += `Generated via CollegeClash (Built by Vivann Jain).`;
+      return text;
+    }
+
+    function renderSummaryBox(activeProgs) {
+      document.getElementById('summary-content').innerText = generateSummaryText(activeProgs);
+    }
+
+    function copySummaryToClipboard() {
+      const activeProgs = PROGRAMS_DB.filter(p => selectedProgramIds.includes(p.id));
+      navigator.clipboard.writeText(generateSummaryText(activeProgs)).then(() => {
+        document.getElementById('copy-btn-text').innerText = "Copied!";
+        setTimeout(() => { document.getElementById('copy-btn-text').innerText = "Copy Text Summary"; }, 2000);
+      });
+    }
+
+    // ==================== DEFERRED SIGN-IN & PNG CLASH CARD ====================
+    function handleProtectedAction(actionType) {
+      if (!currentUser) {
+        pendingAction = actionType;
+        document.getElementById('signin-modal-title').innerText =
+          actionType === 'save' ? "Sign In to Save This Clash" : "Sign In to Download Clash Card";
+        document.getElementById('signin-modal').classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+      executeProtectedAction(actionType);
+    }
+
+    function submitSignin(e) {
+      e.preventDefault();
+      currentUser = {
+        name: document.getElementById('signin-name').value.trim(),
+        contact: document.getElementById('signin-contact').value.trim(),
+        year: document.getElementById('signin-year').value
+      };
+      localStorage.setItem('cc_user', JSON.stringify(currentUser));
+      document.getElementById('signin-modal').classList.add('hidden');
+      showToast(`Signed in as ${currentUser.name}`);
+      if (pendingAction) {
+        const act = pendingAction;
+        pendingAction = null;
+        executeProtectedAction(act);
+      }
+    }
+
+    function closeSigninModal() {
+      document.getElementById('signin-modal').classList.add('hidden');
+    }
+
+    function executeProtectedAction(actionType) {
+      if (actionType === 'save') {
+        const activeProgs = PROGRAMS_DB.filter(p => selectedProgramIds.includes(p.id));
+        const entry = {
+          id: Date.now(),
+          title: activeProgs.map(p => `${p.university} (${p.program.split('(')[0].trim()})`).join(' vs '),
+          degree: selectedDegree.title,
+          programIds: [...selectedProgramIds],
+          configs: JSON.parse(JSON.stringify(configs)),
+          date: new Date().toLocaleDateString()
+        };
+        savedClashes.unshift(entry);
+        localStorage.setItem('cc_saved_clashes', JSON.stringify(savedClashes));
+        updateSavedPill();
+        showToast("Clash saved to your Saved Clashes list!");
+      } else if (actionType === 'download') {
+        downloadClashCardPNG();
+      }
+    }
+
+    function downloadClashCardPNG() {
+      const activeProgs = PROGRAMS_DB.filter(p => selectedProgramIds.includes(p.id));
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1260;
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#07090E';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Header Accent Bar
+      const grad = ctx.createLinearGradient(0, 0, 1080, 0);
+      grad.addColorStop(0, '#38BDF8');
+      grad.addColorStop(1, '#818CF8');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 14);
+
+      // Brand Header
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.fillText('CollegeClash', 60, 88);
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText(`OFFICIAL ARENA SCORECARD • ${selectedDegree.title.toUpperCase()}`, 60, 124);
+
+      // Contender Rows
+      let y = 175;
+      const evaluated = activeProgs.map((p, idx) => ({ prog: p, idx, calc: calculateProgram(p) }));
+      const winnerId = [...evaluated].sort((a, b) => a.calc.paybackYears - b.calc.paybackYears)[0]?.prog.id;
+
+      evaluated.forEach(({ prog, idx, calc }) => {
+        const isWinner = prog.id === winnerId;
+        ctx.fillStyle = '#0F172A';
+        ctx.strokeStyle = isWinner ? '#34D399' : '#1E293B';
+        ctx.lineWidth = isWinner ? 4 : 2;
+        ctx.beginPath();
+        ctx.roundRect(60, y, 960, 290, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        // Title
+        ctx.fillStyle = PALETTE[idx % PALETTE.length];
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText(`${prog.country.toUpperCase()} ${isWinner ? '• 🏆 FASTEST PAYBACK LEADER' : ''}`, 92, y + 44);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 30px sans-serif';
+        ctx.fillText(`${prog.university} — ${prog.program}`, 92, y + 86);
+
+        // Key Metrics
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '20px sans-serif';
+        ctx.fillText(`Net ${prog.years}-Yr Outflow: ₹${calc.totalMin.toFixed(1)}L – ₹${calc.totalMax.toFixed(1)}L   |   Annualized: ~₹${calc.annualizedMid.toFixed(1)}L/yr`, 92, y + 135);
+
+        ctx.fillStyle = '#34D399';
+        ctx.font = 'bold 22px sans-serif';
+        ctx.fillText(`Median Starting CTC: ₹${prog.medianCTCLakh.toFixed(1)} LPA   •   Payback: ${calc.paybackYears.toFixed(1)} Yrs`, 92, y + 178);
+
+        // Traps Line
+        ctx.fillStyle = '#FBBF24';
+        ctx.font = '19px sans-serif';
+        ctx.fillText(`Rules: ${prog.traps.lockIn.label}  •  ${prog.traps.postGrad.label}  •  ${prog.traps.housing.label}`, 92, y + 225);
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = '17px sans-serif';
+        ctx.fillText(`Quota: ${calc.cfg.quota} (${calc.cfg.waiver || 0}% Waiver) | Verified 2026–27 Cycle`, 92, y + 262);
+
+        y += 315;
+      });
+
+      // Footer
+      ctx.fillStyle = '#64748B';
+      ctx.font = '19px sans-serif';
+      ctx.fillText('Generated on CollegeClash (Built by Vivann Jain) • 2026–27 Fee Baseline', 60, 1205);
+
+      const link = document.createElement('a');
+      link.download = 'CollegeClash-Scorecard.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast("Clash Card PNG downloaded!");
+    }
+
+    // ==================== FLAG OUTDATED FEE MODAL ====================
+    function openFlagModal(progId) {
+      const prog = PROGRAMS_DB.find(p => p.id === progId);
+      document.getElementById('flag-college-name').innerText = `${prog.university} — ${prog.program}`;
+      document.getElementById('flag-note').value = '';
+      document.getElementById('flag-url').value = '';
+      document.getElementById('flag-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeFlagModal() {
+      document.getElementById('flag-modal').classList.add('hidden');
+    }
+
+    function submitFeeFlag(e) {
+      e.preventDefault();
+      closeFlagModal();
+      showToast("Thank you! Fee verification note logged for review.");
+    }
+
+    // ==================== DRAWERS & MODALS ====================
+    function openStoryModal() {
+      document.getElementById('story-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeStoryModal() {
+      document.getElementById('story-modal').classList.add('hidden');
+    }
+
+    function openDrawer(type) {
+      const drawer = document.getElementById('utility-drawer');
+      const tag = document.getElementById('drawer-tag');
+      const title = document.getElementById('drawer-title');
+      const body = document.getElementById('drawer-body');
+      body.innerHTML = '';
+
+      if (type === 'scholarships') {
+        tag.innerText = "2026–27 Aid & Grants";
+        title.innerText = "Scholarships & Tuition Waivers";
+        SCHOLARSHIPS_DIRECTORY.forEach(s => {
+          body.innerHTML += `
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-white">${s.name}</span>
+                <span class="text-[10px] font-bold bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 px-2 py-0.5 rounded-full">${s.waiver}</span>
+              </div>
+              <div class="text-[11px] font-semibold text-sky-400">${s.scope}</div>
+              <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-slate-200">Criteria:</strong> ${s.criteria}</p>
+              <p class="text-xs text-slate-400 leading-relaxed"><strong class="text-slate-300">How to Apply:</strong> ${s.steps}</p>
+            </div>
+          `;
+        });
+      } else if (type === 'profile') {
+        tag.innerText = "Admissions Readiness";
+        title.innerText = "Extracurricular Profile Builder";
+        const totalXP = EC_ACTIVITIES.filter(a => completedECs.includes(a.id)).reduce((sum, a) => sum + a.xp, 0);
+        const pct = Math.min(100, Math.round((totalXP / 1400) * 100));
+
+        body.innerHTML += `
+          <div class="p-4 rounded-2xl bg-slate-950 border border-purple-800/40 space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-purple-300">Profile Readiness XP</span>
+              <span class="text-white font-mono">${totalXP} XP</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-sky-400 to-purple-500 transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+            <p class="text-[11px] text-slate-400">Check off activities you have completed or plan to target for holistic admissions & scholarships.</p>
+          </div>
+        `;
+
+        EC_ACTIVITIES.forEach(ec => {
+          const checked = completedECs.includes(ec.id);
+          body.innerHTML += `
+            <div onclick="toggleEC('${ec.id}')" class="p-4 rounded-2xl bg-slate-950 border ${checked ? 'border-purple-500/60' : 'border-slate-800'} cursor-pointer space-y-1 transition">
+              <div class="flex items-start justify-between gap-2">
+                <span class="font-bold text-xs text-white">${ec.title}</span>
+                <span class="text-[10px] font-mono font-bold text-purple-400 shrink-0">+${ec.xp} XP</span>
+              </div>
+              <div class="text-[10px] font-semibold text-slate-500">${ec.stream}</div>
+              <p class="text-[11px] text-slate-400">${ec.tip}</p>
+            </div>
+          `;
+        });
+      }
+
+      drawer.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function toggleEC(id) {
+      if (completedECs.includes(id)) completedECs = completedECs.filter(x => x !== id);
+      else completedECs.push(id);
+      localStorage.setItem('cc_ecs', JSON.stringify(completedECs));
+      openDrawer('profile');
+    }
+
+    function openSavedClashes() {
+      const drawer = document.getElementById('utility-drawer');
+      document.getElementById('drawer-tag').innerText = currentUser ? `Signed in: ${currentUser.name}` : "Your Bookmarks";
+      document.getElementById('drawer-title').innerText = "Saved Clashes";
+      const body = document.getElementById('drawer-body');
+      body.innerHTML = '';
+
+      if (savedClashes.length === 0) {
+        body.innerHTML = `<div class="p-6 rounded-2xl bg-slate-950 border border-slate-800 text-center text-xs text-slate-400">No saved clashes yet. Enter any Clash Arena and click <strong>Save Clash</strong> to bookmark it here.</div>`;
+      } else {
+        savedClashes.forEach(sc => {
+          body.innerHTML += `
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="text-[10px] font-bold text-sky-400">${sc.degree} • ${sc.date}</div>
+              <div class="font-bold text-sm text-white">${sc.title}</div>
+              <button onclick="loadSavedClash(${sc.id})" class="text-xs font-bold text-emerald-400 hover:text-emerald-300">Open in Arena →</button>
+            </div>
+          `;
+        });
+      }
+      drawer.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function loadSavedClash(id) {
+      const item = savedClashes.find(s => s.id === id);
+      if (!item) return;
+      selectedProgramIds = [...item.programIds];
+      configs = JSON.parse(JSON.stringify(item.configs || {}));
+      closeDrawer();
+      goToStep(5);
+    }
+
+    function closeDrawer() {
+      document.getElementById('utility-drawer').classList.add('hidden');
+    }
+
+    function updateSavedPill() {
+      document.getElementById('saved-count-pill').innerText = savedClashes.length;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      document.getElementById('toast-text').innerText = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      lucide.createIcons();
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Init
+    updateSavedPill();
+    goToStep(1);
+  </script>
+</body>
+</html>
