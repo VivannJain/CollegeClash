@@ -30,7 +30,9 @@
   <div class="fixed top-0 left-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
   <div class="fixed bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
 
-  <!-- STICKY HEADER BAR -->
+  <!-- ========================================================================= -->
+  <!-- STICKY HEADER BAR (WITH LIVE CURRENCY EXCHANGE SELECTOR) -->
+  <!-- ========================================================================= -->
   <header class="w-full px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 z-40 border-b border-slate-900/80 bg-[#07090E]/85 backdrop-blur-md sticky top-0">
     <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="goToStep(1)">
       <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-2xl bg-gradient-to-tr from-sky-400 to-indigo-600 flex items-center justify-center font-black text-slate-950 text-lg shadow-lg shadow-sky-500/20">
@@ -45,7 +47,8 @@
     </div>
 
     <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-      <div class="flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 rounded-full px-2.5 py-1.5 shrink-0">
+      <!-- Currency Exchange Selector -->
+      <div class="flex items-center gap-1.5 bg-slate-900/90 border border-amber-500/40 rounded-full px-2.5 py-1.5 shrink-0" title="Switch currency (auto-syncs daily)">
         <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-400"></i>
         <select id="global-currency-select" onchange="setDisplayCurrency(this.value)" aria-label="Display currency" class="bg-transparent text-xs font-bold text-slate-200 outline-none cursor-pointer pr-1">
           <option value="LOCAL" class="bg-slate-900">Local (Native)</option>
@@ -81,12 +84,14 @@
     </div>
   </header>
 
+  <!-- ========================================================================= -->
   <!-- SCREEN 1: ARENA GATEWAY -->
+  <!-- ========================================================================= -->
   <section id="screen-1" class="flex-1 flex flex-col items-center justify-center px-4 py-10 max-w-6xl mx-auto w-full screen-animate">
     <div class="text-center max-w-3xl mb-10">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300 mb-5 shadow-sm">
         <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        India, Singapore, Hong Kong, Japan &amp; South Korea • Auto-Syncing FX
+        India, Singapore, Hong Kong, Japan &amp; South Korea • Live FX Exchange
       </div>
       <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
         Brochures show tuition.<br/>
@@ -159,7 +164,9 @@
     </div>
   </section>
 
+  <!-- ========================================================================= -->
   <!-- SCREEN 2: DEGREE TRACK SELECTION -->
+  <!-- ========================================================================= -->
   <section id="screen-2" class="hidden flex-1 px-4 py-8 max-w-5xl mx-auto w-full screen-animate">
     <div class="mb-7">
       <div class="text-xs uppercase font-bold tracking-widest text-sky-400 mb-1" id="degree-stream-subtitle">SCIENCE &amp; TECH</div>
@@ -169,7 +176,9 @@
     <div id="degrees-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   </section>
 
+  <!-- ========================================================================= -->
   <!-- SCREEN 3: MULTI-SELECT COUNTRY FILTER -->
+  <!-- ========================================================================= -->
   <section id="screen-3" class="hidden flex-1 px-4 py-10 max-w-4xl mx-auto w-full screen-animate flex flex-col justify-center">
     <div class="mb-8 text-center">
       <div class="text-xs uppercase font-bold tracking-widest text-sky-400 mb-1" id="country-subtitle">B.TECH / B.ENG</div>
@@ -190,7 +199,9 @@
     </div>
   </section>
 
+  <!-- ========================================================================= -->
   <!-- SCREEN 4: CONTENDER ROSTER -->
+  <!-- ========================================================================= -->
   <section id="screen-4" class="hidden flex-1 px-4 py-8 max-w-6xl mx-auto w-full screen-animate">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
       <div>
@@ -198,90 +209,4 @@
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Draft 2 or 3 Programs to Clash</h2>
         <p class="text-sm text-slate-400 mt-1">Each card is a specific program track—you can even clash two tracks inside the same university.</p>
       </div>
-      <div class="flex items-center gap-2 self-start sm:self-auto">
-        <button onclick="goToStep(3)" class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 hover:border-slate-600 text-xs font-semibold text-slate-300 transition flex items-center gap-1">
-          <i data-lucide="globe" class="w-3.5 h-3.5"></i> Edit Countries
-        </button>
-        <div id="college-count-badge" class="px-4 py-1.5 rounded-full bg-slate-900 border border-sky-700/50 text-xs font-bold text-sky-300">
-          0 of 3 Selected
-        </div>
-      </div>
-    </div>
-
-    <div id="colleges-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pb-28"></div>
-
-    <div id="step4-cta-bar" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-full max-w-md px-4 z-30 hidden">
-      <button onclick="launchArena()" class="w-full bg-gradient-to-r from-sky-400 via-indigo-500 to-purple-500 hover:opacity-95 text-slate-950 font-extrabold py-4 px-6 rounded-2xl shadow-2xl shadow-sky-500/30 flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5">
-        <span id="step4-cta-text">Enter Clash Arena</span>
-        <i data-lucide="swords" class="w-4 h-4"></i>
-      </button>
-    </div>
-  </section>
-
-  <!-- SCREEN 5: THE CLASH ARENA -->
-  <section id="screen-5" class="hidden flex-1 px-4 py-7 max-w-6xl mx-auto w-full screen-animate space-y-6 pb-20">
-    <div class="p-5 sm:p-6 bg-slate-900/80 border border-slate-800 rounded-3xl space-y-4 backdrop-blur-md">
-      <div class="flex items-start justify-between flex-wrap gap-4">
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-            <i data-lucide="swords" class="w-3.5 h-3.5"></i> Live Head-to-Head Arena
-          </div>
-          <h3 id="sim-college-names" class="text-xl sm:text-2xl font-extrabold text-white mt-1">Matchup</h3>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="blind-mode-btn" onclick="toggleBlindMode()" class="text-xs px-3.5 py-2 rounded-xl font-bold border border-slate-700 bg-slate-950 text-slate-300 hover:text-white flex items-center gap-1.5 transition">
-            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
-            <span id="blind-mode-label">Blind Mode</span>
-          </button>
-          <button onclick="attemptProtectedAction('save')" class="text-xs px-3.5 py-2 rounded-xl font-bold border border-sky-700/60 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 flex items-center gap-1.5 transition">
-            <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Save Clash
-          </button>
-          <button onclick="attemptProtectedAction('download')" class="text-xs px-3.5 py-2 rounded-xl font-bold bg-gradient-to-r from-sky-400 to-indigo-500 hover:opacity-95 text-slate-950 flex items-center gap-1.5 transition">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i> Clash Card PNG
-          </button>
-        </div>
-      </div>
-
-      <div id="verdict-strip" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-800/80"></div>
-    </div>
-
-    <div class="bg-slate-900/45 border border-slate-800 p-5 sm:p-7 rounded-3xl shadow-2xl">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-        <div>
-          <h4 id="chart-heading" class="text-base font-bold text-white">Cumulative Cost Trajectory</h4>
-          <p id="chart-subnote" class="text-xs text-slate-400 mt-0.5">Tuition + housing + food + deposits, adjusted live for scholarships.</p>
-        </div>
-        <div class="flex items-center gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800 self-start">
-          <button id="btn-mode-cum" onclick="setChartMode('cumulative')" class="text-xs px-3.5 py-1.5 rounded-lg font-bold transition bg-sky-500 text-slate-950">
-            Cumulative
-          </button>
-          <button id="btn-mode-yr" onclick="setChartMode('annual')" class="text-xs px-3.5 py-1.5 rounded-lg font-bold transition text-slate-400 hover:text-white">
-            Annual Outflow
-          </button>
-        </div>
-      </div>
-      <div class="relative h-72 sm:h-80 w-full">
-        <canvas id="mainCostChart"></canvas>
-      </div>
-      <p id="fx-chart-note" class="hidden text-[11px] text-amber-300/90 mt-3 flex items-center gap-1.5">
-        <i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>
-        <span>Cross-currency clash detected while on Local mode — chart normalized to INR (₹ Lakhs) for accurate comparison. Cards &amp; summary remain in each program's local currency.</span>
-      </p>
-    </div>
-
-    <div class="bg-slate-900/45 border border-slate-800 p-5 sm:p-6 rounded-3xl">
-      <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
-        <div class="flex items-center gap-2">
-          <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i>
-          <h4 class="text-sm font-bold uppercase tracking-wider text-slate-200">Hidden Shock Index &amp; Apples-to-Apples View</h4>
-        </div>
-        <span class="text-[11px] text-slate-500">Shows annualized cost/yr alongside total duration</span>
-      </div>
-      <div id="shock-index-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </div>
-
-    <div>
-      <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
-        <h4 class="text-sm uppercase tracking-wider font-bold text-slate-300">Configure Quotas, Living, Scholarship Shields &amp; Traps</h4>
-        <button onclick="swapContendersPrompt()" class="text-xs text-sky-400 hover:text-sky-300 font-semibold flex items-center gap-1">
-          <i data-lucide="repeat" class="w-3.5 h-3.5"></i> Change Programs
+      <div class="flex items-
