@@ -6,51 +6,47 @@
   <title>CollegeClash | Real College Cost Arena</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     @keyframes screenFadeIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.992); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .screen-animate { animation: screenFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .card-glow-sky:hover { box-shadow: 0 0 38px -6px rgba(56, 189, 248, 0.25); }
-    .card-glow-emerald:hover { box-shadow: 0 0 38px -6px rgba(52, 211, 153, 0.25); }
-    .card-glow-purple:hover { box-shadow: 0 0 38px -6px rgba(168, 85, 247, 0.25); }
+    .screen-animate { animation: screenFadeIn 0.25s ease-out forwards; }
+    .card-glow-sky:hover { box-shadow: 0 0 36px -8px rgba(56, 189, 248, 0.28); }
+    .card-glow-emerald:hover { box-shadow: 0 0 36px -8px rgba(52, 211, 153, 0.28); }
+    .card-glow-purple:hover { box-shadow: 0 0 36px -8px rgba(168, 85, 247, 0.28); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-[#07090E] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-slate-950 overflow-x-hidden">
+<body class="bg-[#07090E] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-sky-400 selection:text-slate-950 overflow-x-hidden">
 
-  <!-- Ambient Background Accents -->
-  <div class="fixed top-0 left-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
-  <div class="fixed bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+  <!-- Ambient Glows -->
+  <div class="fixed -top-24 left-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+  <div class="fixed -bottom-24 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
 
-  <!-- ========================================================================= -->
-  <!-- STICKY HEADER BAR (WITH LIVE CURRENCY EXCHANGE SELECTOR) -->
-  <!-- ========================================================================= -->
-  <header class="w-full px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 z-40 border-b border-slate-900/80 bg-[#07090E]/85 backdrop-blur-md sticky top-0">
+  <!-- Header -->
+  <header class="w-full px-4 sm:px-6 py-3 flex items-center justify-between gap-2 z-40 border-b border-slate-900/90 bg-[#07090E]/90 backdrop-blur-md sticky top-0">
     <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="goToStep(1)">
-      <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-2xl bg-gradient-to-tr from-sky-400 to-indigo-600 flex items-center justify-center font-black text-slate-950 text-lg shadow-lg shadow-sky-500/20">
+      <div class="h-9 w-9 rounded-xl bg-gradient-to-tr from-sky-400 to-indigo-600 flex items-center justify-center font-black text-slate-950 text-base shadow-md shadow-sky-500/20">
         C
       </div>
-      <div>
-        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">College<span class="text-sky-400">Clash</span></span>
-        <span class="hidden sm:inline-block ml-1.5 text-[10px] uppercase font-bold tracking-widest bg-sky-950/80 text-sky-400 px-2 py-0.5 rounded-full border border-sky-800/40">
+      <div class="leading-none">
+        <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">College<span class="text-sky-400">Clash</span></span>
+        <span class="hidden md:inline-block ml-1.5 text-[10px] uppercase font-bold tracking-widest bg-sky-950/80 text-sky-400 px-2 py-0.5 rounded-full border border-sky-800/40">
           Asia Edition
         </span>
       </div>
     </div>
 
-    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-      <!-- Currency Exchange Selector -->
-      <div class="flex items-center gap-1.5 bg-slate-900/90 border border-amber-500/40 rounded-full px-2.5 py-1.5 shrink-0" title="Switch currency (auto-syncs daily)">
-        <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-400"></i>
-        <select id="global-currency-select" onchange="setDisplayCurrency(this.value)" aria-label="Display currency" class="bg-transparent text-xs font-bold text-slate-200 outline-none cursor-pointer pr-1">
+    <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1 bg-slate-900 border border-slate-800 rounded-full px-2.5 py-1 shrink-0">
+        <select id="global-currency-select" onchange="setDisplayCurrency(this.value)" aria-label="Display currency" class="bg-transparent text-xs font-bold text-slate-200 outline-none cursor-pointer">
           <option value="LOCAL" class="bg-slate-900">Local (Native)</option>
           <option value="INR" class="bg-slate-900">INR (₹)</option>
           <option value="SGD" class="bg-slate-900">SGD (S$)</option>
@@ -61,152 +57,232 @@
         </select>
       </div>
 
-      <button onclick="openDrawer('scholarships')" class="text-xs text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 rounded-full transition flex items-center gap-1.5 font-medium shrink-0">
-        <i data-lucide="award" class="w-3.5 h-3.5 text-emerald-400"></i>
-        <span class="hidden md:inline">Scholarships</span>
+      <button onclick="openDrawer('scholarships')" class="text-xs text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800 px-2.5 py-1.5 rounded-full transition shrink-0">
+        Scholarships
       </button>
-      <button onclick="openDrawer('profile')" class="text-xs text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 rounded-full transition flex items-center gap-1.5 font-medium shrink-0">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-400"></i>
-        <span class="hidden md:inline">Profile XP</span>
+      <button onclick="openDrawer('profile')" class="text-xs text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800 px-2.5 py-1.5 rounded-full transition shrink-0">
+        Profile XP
       </button>
-      <button onclick="openDrawer('saved')" class="text-xs text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 rounded-full transition flex items-center gap-1.5 font-medium shrink-0">
-        <i data-lucide="bookmark" class="w-3.5 h-3.5 text-sky-400"></i>
-        <span class="hidden sm:inline">Saved</span>
+      <button onclick="openDrawer('saved')" class="text-xs text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800 px-2.5 py-1.5 rounded-full transition flex items-center gap-1 shrink-0">
+        <span>Saved</span>
         <span id="saved-count-pill" class="text-[10px] font-bold bg-sky-500/20 text-sky-300 px-1.5 rounded-full">0</span>
       </button>
 
-      <div id="progress-indicator" class="hidden items-center gap-2 bg-slate-900/90 border border-slate-700 px-3 py-1.5 rounded-full text-xs text-slate-400 font-medium shrink-0">
-        <span id="step-name" class="hidden lg:inline">Step 2</span>
-        <button onclick="goBack()" class="text-sky-400 hover:text-sky-300 font-semibold flex items-center gap-1 transition">
-          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back
-        </button>
+      <div id="progress-indicator" class="hidden items-center gap-1.5 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-full text-xs text-slate-300 shrink-0">
+        <button onclick="goBack()" class="text-sky-400 hover:text-sky-300 font-semibold">← Back</button>
       </div>
     </div>
   </header>
 
-  <!-- ========================================================================= -->
-  <!-- SCREEN 1: ARENA GATEWAY -->
-  <!-- ========================================================================= -->
-  <section id="screen-1" class="flex-1 flex flex-col items-center justify-center px-4 py-10 max-w-6xl mx-auto w-full screen-animate">
-    <div class="text-center max-w-3xl mb-10">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300 mb-5 shadow-sm">
+  <!-- SCREEN 1: GATEWAY -->
+  <section id="screen-1" class="flex-1 flex flex-col items-center justify-center px-4 py-6 sm:py-8 max-w-6xl mx-auto w-full screen-animate">
+    <div class="text-center max-w-3xl mb-7">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300 mb-4">
         <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
         India, Singapore, Hong Kong, Japan &amp; South Korea • Live FX Exchange
       </div>
-      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-white">
         Brochures show tuition.<br/>
         <span class="bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">Clash the real bill.</span>
       </h1>
-      <p class="text-slate-400 mt-4 text-sm sm:text-lg max-w-2xl mx-auto">
+      <p class="text-slate-400 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
         Pit universities or sub-programs head-to-head. Compare native tuition, hostels, food, scholarships, and fine-print traps in one arena.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full max-w-5xl mb-10">
-      <button onclick="selectStream('science')" class="group text-left p-7 rounded-3xl bg-slate-900/45 hover:bg-slate-900/90 border border-slate-800 hover:border-sky-500/80 transition-all duration-300 transform hover:-translate-y-1.5 card-glow-sky flex flex-col justify-between h-64 relative overflow-hidden">
-        <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-sky-500/10 rounded-full blur-2xl group-hover:bg-sky-500/25 transition duration-500"></div>
+    <!-- 3 Stream Cards with Guaranteed Inline SVG Icons -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 w-full max-w-5xl mb-7">
+      <button onclick="selectStream('science')" class="group text-left p-6 rounded-3xl bg-slate-900/50 hover:bg-slate-900 border border-slate-800 hover:border-sky-500/80 transition-all duration-200 transform hover:-translate-y-1 card-glow-sky flex flex-col justify-between min-h-[215px]">
         <div>
-          <div class="h-12 w-12 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 group-hover:scale-105 group-hover:bg-sky-500 group-hover:text-slate-950 transition mb-4">
-            <i data-lucide="cpu" class="w-6 h-6"></i>
+          <div class="h-11 w-11 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
           </div>
-          <span class="text-[11px] uppercase font-extrabold tracking-wider text-sky-400">Arena 01</span>
-          <h2 class="text-2xl font-bold text-white mt-0.5 group-hover:text-sky-300 transition">Science &amp; Tech</h2>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">B.Tech, B.Eng, Computing, Architecture &amp; STEM across Asia.</p>
+          <span class="text-[10px] uppercase font-extrabold tracking-widest text-sky-400">Arena 01</span>
+          <h2 class="text-xl font-bold text-white mt-0.5 group-hover:text-sky-300 transition">Science &amp; Tech</h2>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">B.Tech, MBBS, Research, Design, Computing &amp; STEM.</p>
         </div>
-        <div class="flex items-center text-xs font-semibold text-slate-300 group-hover:text-white gap-1.5">
-          <span>Choose Degree &amp; Country</span>
-          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
-        </div>
+        <div class="text-xs font-semibold text-sky-400 mt-4">Choose Degree &amp; Country →</div>
       </button>
 
-      <button onclick="selectStream('commerce')" class="group text-left p-7 rounded-3xl bg-slate-900/45 hover:bg-slate-900/90 border border-slate-800 hover:border-emerald-500/80 transition-all duration-300 transform hover:-translate-y-1.5 card-glow-emerald flex flex-col justify-between h-64 relative overflow-hidden">
-        <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/25 transition duration-500"></div>
+      <button onclick="selectStream('commerce')" class="group text-left p-6 rounded-3xl bg-slate-900/50 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/80 transition-all duration-200 transform hover:-translate-y-1 card-glow-emerald flex flex-col justify-between min-h-[215px]">
         <div>
-          <div class="h-12 w-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 group-hover:bg-emerald-500 group-hover:text-slate-950 transition mb-4">
-            <i data-lucide="trending-up" class="w-6 h-6"></i>
+          <div class="h-11 w-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
           </div>
-          <span class="text-[11px] uppercase font-extrabold tracking-wider text-emerald-400">Arena 02</span>
-          <h2 class="text-2xl font-bold text-white mt-0.5 group-hover:text-emerald-300 transition">Commerce &amp; Mgmt</h2>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">BBA, Business, Economics, CA, CS, CFA &amp; 5-Yr IPM Tracks.</p>
+          <span class="text-[10px] uppercase font-extrabold tracking-widest text-emerald-400">Arena 02</span>
+          <h2 class="text-xl font-bold text-white mt-0.5 group-hover:text-emerald-300 transition">Commerce &amp; Mgmt</h2>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">BBA, B.Com, Econ, CA, CS, CFA, IPM &amp; 2-Yr MBA.</p>
         </div>
-        <div class="flex items-center text-xs font-semibold text-slate-300 group-hover:text-white gap-1.5">
-          <span>Choose Degree &amp; Country</span>
-          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
-        </div>
+        <div class="text-xs font-semibold text-emerald-400 mt-4">Choose Degree &amp; Country →</div>
       </button>
 
-      <button onclick="selectStream('arts')" class="group text-left p-7 rounded-3xl bg-slate-900/45 hover:bg-slate-900/90 border border-slate-800 hover:border-purple-500/80 transition-all duration-300 transform hover:-translate-y-1.5 card-glow-purple flex flex-col justify-between h-64 relative overflow-hidden">
-        <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl group-hover:bg-purple-500/25 transition duration-500"></div>
+      <button onclick="selectStream('arts')" class="group text-left p-6 rounded-3xl bg-slate-900/50 hover:bg-slate-900 border border-slate-800 hover:border-purple-500/80 transition-all duration-200 transform hover:-translate-y-1 card-glow-purple flex flex-col justify-between min-h-[215px]">
         <div>
-          <div class="h-12 w-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 group-hover:scale-105 group-hover:bg-purple-500 group-hover:text-slate-950 transition mb-4">
-            <i data-lucide="scale" class="w-6 h-6"></i>
+          <div class="h-11 w-11 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7l-3 7h6l-3-7z"/><path d="M17 7l-3 7h6l-3-7z"/></svg>
           </div>
-          <span class="text-[11px] uppercase font-extrabold tracking-wider text-purple-400">Arena 03</span>
-          <h2 class="text-2xl font-bold text-white mt-0.5 group-hover:text-purple-300 transition">Arts, Humanities &amp; Law</h2>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Integrated Law (NLUs), Liberal Arts, Psychology &amp; Social Sciences.</p>
+          <span class="text-[10px] uppercase font-extrabold tracking-widest text-purple-400">Arena 03</span>
+          <h2 class="text-xl font-bold text-white mt-0.5 group-hover:text-purple-300 transition">Arts, Humanities &amp; Law</h2>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">NLUs, Liberal Arts, Design, Psychology &amp; Media.</p>
         </div>
-        <div class="flex items-center text-xs font-semibold text-slate-300 group-hover:text-white gap-1.5">
-          <span>Choose Degree &amp; Country</span>
-          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
-        </div>
+        <div class="text-xs font-semibold text-purple-400 mt-4">Choose Degree &amp; Country →</div>
       </button>
     </div>
 
+    <!-- 1-Click Featured Clashes -->
     <div class="w-full max-w-5xl">
-      <div class="flex items-center justify-between mb-3 px-1">
-        <div class="text-xs font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
-          <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i>
-          Jump Straight In — 1-Click Featured Clashes
-        </div>
+      <div class="flex items-center justify-between mb-2.5 px-1">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">⚡ Jump Straight In — 1-Click Featured Clashes</span>
         <span class="text-[11px] text-slate-500 hidden sm:inline">North America &amp; Europe coming next</span>
       </div>
-      <div id="featured-clashes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      <div id="featured-clashes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
     </div>
   </section>
 
-  <!-- ========================================================================= -->
-  <!-- SCREEN 2: DEGREE TRACK SELECTION -->
-  <!-- ========================================================================= -->
+  <!-- SCREEN 2: DEGREE TRACK -->
   <section id="screen-2" class="hidden flex-1 px-4 py-8 max-w-5xl mx-auto w-full screen-animate">
-    <div class="mb-7">
-      <div class="text-xs uppercase font-bold tracking-widest text-sky-400 mb-1" id="degree-stream-subtitle">SCIENCE &amp; TECH</div>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Select Your Target Track</h2>
-      <p class="text-sm text-slate-400 mt-1">Each program keeps its real duration (3, 4, or 5 years) so cross-track comparisons stay transparent.</p>
+    <div class="mb-6">
+      <div id="degree-stream-subtitle" class="text-xs uppercase font-bold tracking-widest text-sky-400 mb-1">SCIENCE &amp; TECH</div>
+      <h2 class="text-3xl font-extrabold text-white">Select Your Target Track</h2>
+      <p class="text-sm text-slate-400 mt-1">Each program keeps its real duration so cross-track clashes stay honest.</p>
     </div>
     <div id="degrees-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   </section>
 
-  <!-- ========================================================================= -->
-  <!-- SCREEN 3: MULTI-SELECT COUNTRY FILTER -->
-  <!-- ========================================================================= -->
+  <!-- SCREEN 3: COUNTRY SELECT -->
   <section id="screen-3" class="hidden flex-1 px-4 py-10 max-w-4xl mx-auto w-full screen-animate flex flex-col justify-center">
-    <div class="mb-8 text-center">
-      <div class="text-xs uppercase font-bold tracking-widest text-sky-400 mb-1" id="country-subtitle">B.TECH / B.ENG</div>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Choose Country or Countries</h2>
-      <p class="text-sm text-slate-400 mt-2">Select one country—or tick multiple (e.g., Hong Kong + Singapore) to clash cross-border admits.</p>
+    <div class="mb-7 text-center">
+      <div id="country-subtitle" class="text-xs uppercase font-bold tracking-widest text-sky-400 mb-1">B.TECH</div>
+      <h2 class="text-3xl font-extrabold text-white">Choose Country or Countries</h2>
+      <p class="text-sm text-slate-400 mt-1.5">Pick one country or tick multiple (e.g., India + Singapore + Hong Kong).</p>
     </div>
-
-    <div id="countries-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8"></div>
-
+    <div id="countries-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-7"></div>
     <div class="flex flex-wrap items-center justify-center gap-3">
       <button onclick="selectAllMatchingCountries()" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition">
         Select All Available
       </button>
-      <button id="btn-to-contenders" onclick="proceedToContenders()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:opacity-95 text-slate-950 font-bold text-sm flex items-center gap-2 transition shadow-lg shadow-sky-500/20 disabled:opacity-40 disabled:cursor-not-allowed">
-        <span>View Contender Programs</span>
-        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      <button id="btn-to-contenders" onclick="proceedToContenders()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-bold text-sm transition disabled:opacity-40">
+        View Contender Programs →
       </button>
     </div>
   </section>
 
-  <!-- ========================================================================= -->
-  <!-- SCREEN 4: CONTENDER ROSTER -->
-  <!-- ========================================================================= -->
+  <!-- SCREEN 4: ROSTER WITH SEARCH & SECTOR FILTER -->
   <section id="screen-4" class="hidden flex-1 px-4 py-8 max-w-6xl mx-auto w-full screen-animate">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
       <div>
-        <div class="text-xs uppercase font-bold tracking-widest text-sky-400 mb-1" id="contenders-subtitle">ROSTER</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Draft 2 or 3 Programs to Clash</h2>
-        <p class="text-sm text-slate-400 mt-1">Each card is a specific program track—you can even clash two tracks inside the same university.</p>
+        <div id="contenders-subtitle" class="text-xs uppercase font-bold tracking-widest text-sky-400 mb-1">ROSTER</div>
+        <h2 class="text-3xl font-extrabold text-white">Draft 2 or 3 Programs to Clash</h2>
       </div>
-      <div class="flex items-
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="roster-search" oninput="renderContenders()" type="text" placeholder="Search college, city, or track..." class="bg-slate-900 border border-slate-800 focus:border-sky-500 outline-none rounded-full px-3.5 py-1.5 text-xs text-white w-52" />
+        <select id="roster-sector" onchange="renderContenders()" class="bg-slate-900 border border-slate-800 rounded-full px-3 py-1.5 text-xs text-slate-200 outline-none">
+          <option value="ALL">All Types</option>
+          <option value="Public">Public / Govt</option>
+          <option value="Private">Private / Deemed</option>
+          <option value="Charter">Charter / Exam</option>
+          <option value="Global">Global / Foreign</option>
+        </select>
+        <button onclick="goToStep(3)" class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300">Countries</button>
+        <span id="college-count-badge" class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-sky-700/50 text-xs font-bold text-sky-300">0 of 3</span>
+      </div>
+    </div>
+
+    <div id="colleges-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pb-28"></div>
+
+    <div id="step4-cta-bar" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-full max-w-md px-4 z-30 hidden">
+      <button onclick="launchArena()" class="w-full bg-gradient-to-r from-sky-400 via-indigo-500 to-purple-500 text-slate-950 font-extrabold py-4 px-6 rounded-2xl shadow-2xl">
+        <span id="step4-cta-text">Enter Clash Arena</span> ⚔️
+      </button>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: ARENA -->
+  <section id="screen-5" class="hidden flex-1 px-4 py-7 max-w-6xl mx-auto w-full screen-animate space-y-6 pb-20">
+    <div class="p-5 sm:p-6 bg-slate-900/80 border border-slate-800 rounded-3xl space-y-4">
+      <div class="flex items-start justify-between flex-wrap gap-3">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">⚔️ Live Head-to-Head Arena</div>
+          <h3 id="sim-college-names" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Matchup</h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="blind-mode-btn" onclick="toggleBlindMode()" class="text-xs px-3.5 py-2 rounded-xl font-bold border border-slate-700 bg-slate-950 text-slate-300">Blind Mode</button>
+          <button onclick="attemptProtectedAction('save')" class="text-xs px-3.5 py-2 rounded-xl font-bold border border-sky-700/60 bg-sky-500/10 text-sky-300">Save Clash</button>
+          <button onclick="attemptProtectedAction('download')" class="text-xs px-3.5 py-2 rounded-xl font-bold bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950">Clash Card PNG</button>
+        </div>
+      </div>
+      <div id="verdict-strip" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-800/80"></div>
+    </div>
+
+    <div class="bg-slate-900/50 border border-slate-800 p-5 sm:p-7 rounded-3xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h4 id="chart-heading" class="text-base font-bold text-white">Cumulative Cost Curve</h4>
+          <p class="text-xs text-slate-400">Tuition + housing + food + deposits, adjusted for scholarships.</p>
+        </div>
+        <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 self-start">
+          <button id="btn-mode-cum" onclick="setChartMode('cumulative')" class="text-xs px-3.5 py-1.5 rounded-lg font-bold bg-sky-500 text-slate-950">Cumulative</button>
+          <button id="btn-mode-yr" onclick="setChartMode('annual')" class="text-xs px-3.5 py-1.5 rounded-lg font-bold text-slate-400">Annual Outflow</button>
+        </div>
+      </div>
+      <div class="relative h-72 sm:h-80 w-full"><canvas id="mainCostChart"></canvas></div>
+      <p id="fx-chart-note" class="hidden text-[11px] text-amber-300/90 mt-3">Cross-currency clash detected on Local mode — chart normalized to INR (₹ Lakhs) for comparison.</p>
+    </div>
+
+    <div class="bg-slate-900/50 border border-slate-800 p-5 sm:p-6 rounded-3xl">
+      <h4 class="text-sm font-bold uppercase tracking-wider text-slate-200 mb-4">Hidden Shock Index &amp; Annualized Reality</h4>
+      <div id="shock-index-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+
+    <div id="sim-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <div class="p-5 sm:p-7 bg-slate-900/70 border border-slate-800 rounded-3xl space-y-3">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h4 class="text-lg font-bold text-white">Summary</h4>
+        <button onclick="copySummaryToClipboard()" class="bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-bold py-2 px-4 rounded-xl">
+          <span id="copy-btn-text">Copy Summary</span>
+        </button>
+      </div>
+      <div id="summary-content" class="bg-slate-950 p-4 rounded-2xl border border-slate-900 font-mono text-xs text-slate-300 whitespace-pre-wrap"></div>
+    </div>
+  </section>
+
+  <!-- Drawer & Modals -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 hidden bg-black/75 flex justify-end" onclick="if(event.target===this) closeDrawer()">
+    <div class="w-full max-w-md bg-[#0B0F17] border-l border-slate-800 h-full overflow-y-auto p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <h3 id="drawer-title" class="text-lg font-extrabold text-white">Drawer</h3>
+        <button onclick="closeDrawer()" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div id="drawer-body" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <div id="signin-modal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-[#0B0F17] border border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-4 relative">
+      <button onclick="closeSigninModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white">✕</button>
+      <h3 class="text-xl font-extrabold text-white">Quick sign-in to save or export</h3>
+      <form onsubmit="handleSignIn(event)" class="space-y-3">
+        <input id="si-name" required type="text" placeholder="Full Name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        <input id="si-contact" required type="text" placeholder="Email or Phone" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        <select id="si-intake" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white">
+          <option value="2027">2027 Intake</option>
+          <option value="2028">2028 Intake</option>
+          <option value="2029">2029 Intake</option>
+        </select>
+        <button type="submit" class="w-full py-3 rounded-xl bg-sky-400 text-slate-950 font-extrabold text-sm">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-sky-500/60 text-xs font-semibold text-white shadow-xl"></div>
+
+  <footer class="mt-auto py-5 border-t border-slate-900 text-center px-4 bg-[#07090E]">
+    <p class="text-[11px] text-slate-500 max-w-4xl mx-auto">
+      *Indicative estimates from official schedules &amp; regional benchmarks. FX auto-syncs daily via Frankfurter with static fallback. Verify final fees on official portals.
+    </p>
+  </footer>
+
+  <script>
+    const FX_TO_INR = { INR: 1, SGD: 70.98, HKD: 11.80, USD: 92.39, JPY: 0.571, KRW: 0.0692 };
+    cons
