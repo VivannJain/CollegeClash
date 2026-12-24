@@ -22,12 +22,12 @@
     :root {
       color-scheme: light;
       --page: #ffffff; --soft: #f9fafb; --ink: #111827; --muted: #6b7280; --hair: #e5e7eb; --edge: #d1d5db;
-      --blue: #2563eb; --blue-ink: #1d4ed8; --tint: #eff4ff; --bad: #b42318; --focus: #2563eb; --brochure: #c3cad5;
+      --blue: #5b3df5; --blue-ink: #4527d9; --tint: #f4f1ff; --bad: #b42318; --focus: #5b3df5; --brochure: #c3cad5;
     }
     :root[data-theme=dark] {
       color-scheme: dark;
       --page: #0f1115; --soft: #161a21; --ink: #eef0f4; --muted: #9aa3b2; --hair: #262b35; --edge: #3a4150;
-      --blue: #2f6bea; --blue-ink: #8ab4ff; --tint: #172238; --bad: #ff8f85; --focus: #8ab4ff; --brochure: #4b5466;
+      --blue: #6d55f7; --blue-ink: #b3a5ff; --tint: #1e1a36; --bad: #ff8f85; --focus: #b3a5ff; --brochure: #4b5466;
     }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; }
@@ -48,7 +48,7 @@
     .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 20px; border: 1px solid var(--edge); border-radius: 10px; background: var(--page); font-weight: 600; font-size: .95rem; text-decoration: none; }
     .button:hover { background: var(--soft); }
     .button--go { background: var(--blue); border-color: var(--blue); color: #fff; }
-    .button--go:hover { background: #1d4ed8; }
+    .button--go:hover { background: #4527d9; }
     .button:disabled { opacity: .45; cursor: not-allowed; }
     .link { padding: 6px 0; border: 0; background: none; color: var(--blue-ink); font-size: .9rem; font-weight: 500; }
     .link:hover { text-decoration: underline; }
@@ -173,22 +173,22 @@
     .site-head { background: #fff; }
     :root[data-theme=dark] .site-head { background: var(--page); }
     #screen-1 { padding-top: 0; }
-    .hero { background: radial-gradient(120% 140% at 85% 0%, #3b82f6 0%, #2563eb 38%, #173a9c 100%); color: #fff; padding: 52px 0 128px; }
+    .hero { background: radial-gradient(120% 140% at 85% 0%, #8b6cff 0%, #5b3df5 38%, #1b1240 100%); color: #fff; padding: 52px 0 128px; }
     .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.7rem); font-weight: 800; max-width: 17ch; }
-    .hero h1 em { font-style: normal; color: #bfdbfe; }
-    .hero p { margin-top: 14px; font-size: 1.1rem; color: #dbeafe; max-width: 54ch; }
+    .hero h1 em { font-style: normal; color: #ffb4a8; }
+    .hero p { margin-top: 14px; font-size: 1.1rem; color: #e4defc; max-width: 54ch; }
     .hero-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
     .hero-facts li { padding: 7px 14px; border: 1px solid #ffffff40; border-radius: 30px; background: #ffffff14; font-size: .88rem; font-weight: 600; }
-    .lift { position: relative; margin-top: -84px; padding: 22px; border: 1px solid var(--hair); border-radius: 20px; background: var(--page); box-shadow: 0 24px 60px -28px #172a6e73; }
+    .lift { position: relative; margin-top: -84px; padding: 22px; border: 1px solid var(--hair); border-radius: 20px; background: var(--page); box-shadow: 0 24px 60px -28px #2a176973; }
     .lift .cmp-head { margin-bottom: 16px; }
-    .answer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: #173a9c; color: #fff; }
+    .answer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: #1b1240; color: #fff; }
     .answer p { font-size: clamp(1.1rem, 2.2vw, 1.35rem); font-weight: 700; letter-spacing: -.015em; }
-    .answer .button { border-color: #fff; background: #fff; color: #173a9c; }
+    .answer .button { border-color: #fff; background: #fff; color: #1b1240; }
 
     .avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--c); color: #fff; font-size: .82rem; font-weight: 700; letter-spacing: .02em; }
     .who { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; min-width: 0; }
     .who b { line-height: 1.25; }
-    .col-0 { --c: #2563eb; } .col-1 { --c: #0e7490; } .col-2 { --c: #6d28d9; }
+    .col-0 { --c: #5b3df5; } .col-1 { --c: #e0523f; } .col-2 { --c: #6d28d9; }
     .amount { display: block; }
     .meter { display: flex; height: 8px; margin-top: 7px; border-radius: 4px; overflow: hidden; background: var(--hair); }
     .meter i { background: var(--c); } .meter i + i { opacity: .42; }
@@ -208,17 +208,17 @@
     .card .pair > span { flex-wrap: wrap; gap: 2px 12px; }
     .card .pair .meter { flex-basis: 100%; margin: 0 0 6px; }
     .entry h1 { font-weight: 800; }
-    .verdict-banner { padding: clamp(22px, 4vw, 34px); border-radius: 20px; background: radial-gradient(120% 160% at 90% 0%, #3b82f6 0%, #2563eb 36%, #173a9c 100%); color: #fff; margin-bottom: 26px; }
-    .verdict-banner .lede { color: #dbeafe; }
+    .verdict-banner { padding: clamp(22px, 4vw, 34px); border-radius: 20px; background: radial-gradient(120% 160% at 90% 0%, #8b6cff 0%, #5b3df5 36%, #1b1240 100%); color: #fff; margin-bottom: 26px; }
+    .verdict-banner .lede { color: #e4defc; }
     .verdict-banner .button { background: transparent; border-color: #ffffff80; color: #fff; }
     .verdict-banner .button:hover { background: #ffffff1f; }
-    .verdict-banner .button--go { background: #fff; border-color: #fff; color: #173a9c; }
-    .verdict-banner .button--go:hover { background: #dbeafe; }
+    .verdict-banner .button--go { background: #fff; border-color: #fff; color: #1b1240; }
+    .verdict-banner .button--go:hover { background: #e4defc; }
     .verdict-banner .link { color: #fff; }
     .verdict-banner :focus-visible { outline-color: #fff; }
     .cmp .name { height: 100%; display: flex; align-items: center; gap: 10px; border-top: 4px solid var(--c); }
-    .rows, .cmp-body, .card { box-shadow: 0 8px 24px -20px #172a6e59; }
-    .button--go { box-shadow: 0 8px 18px -10px #2563ebcc; }
+    .rows, .cmp-body, .card { box-shadow: 0 8px 24px -20px #2a176959; }
+    .button--go { box-shadow: 0 8px 18px -10px #5b3df5cc; }
     #sim-cards-grid .cmp-head { align-items: stretch; }
     @media (max-width: 700px) {
       .hero { padding: 32px 0 108px; }
@@ -229,7 +229,7 @@
     }
     @media (prefers-reduced-motion: no-preference) {
       .card, .subject { transition: transform .18s, border-color .18s, box-shadow .18s; }
-      button.card:hover, .subject:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -22px #172a6e8c; }
+      button.card:hover, .subject:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -22px #2a17698c; }
       .meter i { animation: grow .5s ease-out both; transform-origin: left; }
       @keyframes grow { from { transform: scaleX(0); } }
     }
@@ -250,19 +250,19 @@
     }
 
     /* The stacking bills */
-    .story { height: 420vh; margin-top: 56px; background: radial-gradient(90% 60% at 65% 45%, #1e40af 0%, #0b1740 75%); color: #fff; }
+    .story { height: 420vh; margin-top: 56px; background: radial-gradient(90% 60% at 65% 45%, #3a2483 0%, #140e2e 75%); color: #fff; }
     .story-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px 40px; width: min(1140px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0; }
     .story-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
     .story-head h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2.2rem); }
-    .story-head span { color: #bfdbfe; font-size: .9rem; }
+    .story-head span { color: #ffb4a8; font-size: .9rem; }
     .story-text { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
     .story-steps { display: grid; }
     .story-card { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .35s, transform .35s, visibility .35s; }
     .story-card.on { opacity: 1; visibility: visible; transform: none; }
     .story-card h3 { font-size: 1.5rem; color: #fff; }
-    .story-card p { margin-top: 6px; color: #dbeafe; }
+    .story-card p { margin-top: 6px; color: #e4defc; }
     .story-card:last-child p { font-size: 1.5rem; font-weight: 700; line-height: 1.35; color: #fff; }
-    .story-card .button { margin-top: 20px; background: #fff; color: #173a9c; }
+    .story-card .button { margin-top: 20px; background: #fff; color: #1b1240; }
     .story-room svg { display: block; width: 100%; max-height: min(230px, 28vh); }
     .story-card dl { margin: 0; }
     .story-card dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #ffffff26; }
@@ -273,11 +273,11 @@
     .story-keys button { display: flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1px solid #ffffff40; border-radius: 20px; background: none; color: #fff; font-size: .85rem; font-weight: 600; }
     .story-keys i { width: 10px; height: 10px; border-radius: 3px; }
     .story-keys button:last-child i { display: none; }
-    .story-keys button[aria-current="true"] { background: #fff; color: #0b1740; }
-    .story-keys button[aria-current="true"] i { box-shadow: 0 0 0 1px #0b1740; }
+    .story-keys button[aria-current="true"] { background: #fff; color: #140e2e; }
+    .story-keys button[aria-current="true"] i { box-shadow: 0 0 0 1px #140e2e; }
     .story-stage { display: flex; flex-direction: column; min-height: 0; }
     .story-totals { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: center; }
-    .story-totals span { display: block; color: #bfdbfe; font-size: .9rem; }
+    .story-totals span { display: block; color: #ffb4a8; font-size: .9rem; }
     .story-totals strong { display: block; font-size: clamp(1.9rem, 4.6vw, 3.4rem); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
     #story-towers { flex: 1; min-height: 0; }
     #story-towers svg { display: block; width: 100%; height: 100%; }
@@ -296,6 +296,39 @@
       .story-keys button { gap: 5px; padding: 5px 8px; font-size: .72rem; }
     }
     @media (prefers-reduced-motion: reduce) { .slab, .story-card { transition: none; } }
+
+    /* Streams first, in a violet and coral look */
+    .hero { background: radial-gradient(55% 75% at 92% 0%, #ff6b5766, transparent 65%), radial-gradient(80% 120% at 62% 8%, #5b3df5, transparent 72%), #140e2e; padding: 12px 0 100px; }
+    .campus { max-width: 470px; width: 100%; justify-self: end; }
+    .streams { position: relative; margin-top: -70px; padding: 22px; border: 1px solid var(--hair); border-radius: 24px; background: var(--page); box-shadow: 0 24px 60px -30px #2a176999; }
+    .streams h2 { margin-bottom: 14px; }
+    .stream-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .stream { --s: #5b3df5; display: flex; flex-direction: column; overflow: hidden; padding: 0; border: 1px solid var(--hair); border-radius: 18px; background: var(--page); text-align: left; }
+    .stream-commerce { --s: #0c8576; }
+    .stream-arts { --s: #d9482f; }
+    .stream-art { display: block; padding: 6px 0 0; background: color-mix(in srgb, var(--s) 13%, var(--page)); }
+    .stream-art svg { display: block; width: 100%; height: 130px; }
+    .stream-body { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 14px 16px 16px; border-top: 3px solid var(--s); }
+    .stream-body strong { font-size: 1.15rem; letter-spacing: -.015em; }
+    .stream-body > span { color: var(--muted); font-size: .9rem; }
+    .stream-body .stream-meta { color: var(--ink); font-weight: 600; }
+    .stream-body b { margin-top: auto; padding-top: 8px; color: var(--s); font-size: .9rem; }
+    :root[data-theme=dark] .stream-body b { color: color-mix(in srgb, var(--s) 45%, #fff); }
+    .stream:hover { border-color: var(--s); }
+    @media (prefers-reduced-motion: no-preference) { .stream { transition: transform .18s, box-shadow .18s; } .stream:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -22px var(--s); } }
+    .pair-head { margin: 48px 0 14px; }
+    .wrap > .lift { margin-top: 0; }
+    @media (max-width: 800px) {
+      .hero .hero-facts { display: none; }
+      .campus { max-width: 270px; justify-self: center; }
+      .streams { padding: 12px; }
+      .stream-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .stream { flex-direction: row; }
+      .stream-art { display: flex; align-items: center; flex: 0 0 108px; padding: 0; }
+      .stream-art svg { height: auto; }
+      .stream-body { border-top: 0; border-left: 3px solid var(--s); padding: 11px 12px; }
+      .stream-body b { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -335,6 +368,25 @@
       </div>
     </section>
     <div class="wrap">
+      <section id="subjects" class="streams">
+        <h2>Pick your stream</h2>
+        <div class="stream-grid">
+          <button onclick="selectStream('science')" class="stream stream-science">
+            <span class="stream-art" id="art-science"></span>
+            <span class="stream-body"><strong>Science &amp; Tech</strong><span>B.Tech, B.Eng, computing and architecture</span><span class="stream-meta" id="meta-science"></span><b>See degrees →</b></span>
+          </button>
+          <button onclick="selectStream('commerce')" class="stream stream-commerce">
+            <span class="stream-art" id="art-commerce"></span>
+            <span class="stream-body"><strong>Commerce &amp; Management</strong><span>BBA, economics, CA, CS, CFA and five-year MBA</span><span class="stream-meta" id="meta-commerce"></span><b>See degrees →</b></span>
+          </button>
+          <button onclick="selectStream('arts')" class="stream stream-arts">
+            <span class="stream-art" id="art-arts"></span>
+            <span class="stream-body"><strong>Arts, Humanities &amp; Law</strong><span>Law, liberal arts, psychology and media</span><span class="stream-meta" id="meta-arts"></span><b>See degrees →</b></span>
+          </button>
+        </div>
+      </section>
+
+      <div class="section-head pair-head"><h2>Or compare any two colleges</h2></div>
       <div class="lift">
         <div class="cmp">
           <div class="cmp-row cmp-head">
@@ -359,7 +411,7 @@
         <div class="story-head"><h2>What the whole course costs</h2><span id="story-unit"></span></div>
         <div class="story-text">
           <div id="story-steps" class="story-steps"></div>
-          <div class="story-keys"><button type="button" onclick="goStory(0)"><i style="background:#ffffff"></i>Tuition</button><button type="button" onclick="goStory(1)"><i style="background:#93c5fd"></i>Hostel</button><button type="button" onclick="goStory(2)"><i style="background:#3b82f6"></i>Food</button><button type="button" onclick="goStory(3)"><i style="background:#fbbf24"></i>Deposits</button><button type="button" onclick="goStory(4)"><i style="background:transparent"></i>Total</button></div>
+          <div class="story-keys"><button type="button" onclick="goStory(0)"><i style="background:#ffffff"></i>Tuition</button><button type="button" onclick="goStory(1)"><i style="background:#ff9e8f"></i>Hostel</button><button type="button" onclick="goStory(2)"><i style="background:#8b6cff"></i>Food</button><button type="button" onclick="goStory(3)"><i style="background:#fbbf24"></i>Deposits</button><button type="button" onclick="goStory(4)"><i style="background:transparent"></i>Total</button></div>
         </div>
         <div class="story-stage">
           <div class="story-totals">
@@ -372,24 +424,6 @@
     </section>
 
     <div class="wrap">
-      <section class="section" id="subjects">
-        <div class="section-head"><h2>Browse by subject</h2></div>
-        <div class="subjects">
-          <button onclick="selectStream('science')" class="subject">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>
-            <strong>Science &amp; Tech</strong><span>B.Tech, B.Eng, computing and architecture</span><b>See degrees →</b>
-          </button>
-          <button onclick="selectStream('commerce')" class="subject">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-4 3 3 5-6"/></svg>
-            <strong>Commerce &amp; Management</strong><span>BBA, economics, CA, CS, CFA and five-year MBA</span><b>See degrees →</b>
-          </button>
-          <button onclick="selectStream('arts')" class="subject">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 006 0zM19 7l-3 6a3 3 0 006 0z"/></svg>
-            <strong>Arts, Humanities &amp; Law</strong><span>Law, liberal arts, psychology and media</span><b>See degrees →</b>
-          </button>
-        </div>
-      </section>
-
       <section class="section">
         <div class="section-head"><h2>Popular comparisons</h2><p class="fine">North America and Europe are coming next.</p></div>
         <div id="featured-clashes-grid" class="cards"></div>
@@ -1079,7 +1113,7 @@
     let activeFlagProgId = null;
 
     // Chart line colours, one per program.
-    const SERIES = { light: ['#2563eb', '#0e7490', '#6d28d9'], dark: ['#8ab4ff', '#22d3ee', '#c4b5fd'] };
+    const SERIES = { light: ['#5b3df5', '#e0523f', '#6d28d9'], dark: ['#b3a5ff', '#22d3ee', '#c4b5fd'] };
     const seriesColor = (idx, theme = document.documentElement.dataset.theme) => SERIES[theme === 'dark' ? 'dark' : 'light'][idx % 3];
     const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1222,7 +1256,7 @@
       // Panels painted on the two faces the viewer can see.
       const front = (x, y, z, w, h, c) => poly([[x, y, z], [x + w, y, z], [x + w, y, z + h], [x, y, z + h]], c);
       const side = (x, y, z, d, h, c) => poly([[x, y, z], [x, y + d, z], [x, y + d, z + h], [x, y, z + h]], c);
-      const lit = n => (Math.sin(n * 91.7) * 4375.5 % 1 + 1) % 1 > 0.42 ? '#ffd98a' : '#35508f';
+      const lit = n => (Math.sin(n * 91.7) * 4375.5 % 1 + 1) % 1 > 0.42 ? '#ffd98a' : '#4b3c8f';
       const windows = (x, y, z, w, d, cols, sideCols, rows, seed) => {
         let out = '';
         for (let r = 0; r < rows; r++) {
@@ -1234,45 +1268,45 @@
       const ball = (x, y, z, r, c) => { const [cx, cy] = pt(x, y, z); return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${c}"/>`; };
       const tree = (x, y, s = 1) => box(x - 0.08, y - 0.08, 0, 0.16, 0.16, 0.6 * s, '#8a6a52') + ball(x, y, 1.05 * s, 11 * s, '#2f9e79') + ball(x + 0.1, y - 0.15, 1.45 * s, 7.5 * s, '#4cc79a');
       const person = (x, y, z, shirt, cls = '') => `<g class="${cls}">${box(x - 0.13, y - 0.13, z, 0.26, 0.26, 0.5, shirt)}${ball(x, y, z + 0.72, 3.8, '#f2bd94')}${ball(x - 0.02, y - 0.02, z + 0.83, 3, '#2b2440')}</g>`;
-      const lamp = (x, y) => box(x - 0.04, y - 0.04, 0, 0.08, 0.08, 1.2, '#1c2b5e') + ball(x, y, 1.3, 11, '#ffd98a33') + ball(x, y, 1.3, 3.5, '#ffe9b0');
+      const lamp = (x, y) => box(x - 0.04, y - 0.04, 0, 0.08, 0.08, 1.2, '#221a4a') + ball(x, y, 1.3, 11, '#ffd98a33') + ball(x, y, 1.3, 3.5, '#ffe9b0');
       return { pt, poly, box, front, side, windows, ball, tree, person, lamp };
     })();
 
     function campusSVG() {
       const { poly, box, front, side, windows, ball, tree, person, lamp, pt } = Iso;
       const flat = (x, y, w, d, c, z = 0) => poly([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], c);
-      let s = box(0, 0, -0.7, 16, 13, 0.7, '#3a67c9');
-      s += flat(0.4, 0.4, 15.2, 12.2, '#4a7bdc') + flat(7.2, 4.6, 1.8, 8.4, '#cfdcf7') + flat(0, 7.6, 16, 1.5, '#cfdcf7') + flat(5.6, 4.6, 5, 3, '#dbe6fb');
-      for (let i = 0; i < 9; i++) s += flat(0.5 + i * 1.8, 8.28, 0.8, 0.14, '#8fa9e0');
+      let s = box(0, 0, -0.7, 16, 13, 0.7, '#5642ad');
+      s += flat(0.4, 0.4, 15.2, 12.2, '#6a55c9') + flat(7.2, 4.6, 1.8, 8.4, '#ddd5fa') + flat(0, 7.6, 16, 1.5, '#ddd5fa') + flat(5.6, 4.6, 5, 3, '#e7e1fc');
+      for (let i = 0; i < 9; i++) s += flat(0.5 + i * 1.8, 8.28, 0.8, 0.14, '#a99be0');
 
       // Lecture block at the back, with columns, a pediment and a clock tower
       s += tree(4.4, 1.2, 1.2) + tree(11.7, 1.1, 1.1);
       s += box(5, 1, 0, 6.2, 2.8, 3, '#f4f7ff') + windows(5, 1, 0.5, 6.2, 2.8, 6, 3, 3, 3);
-      s += box(7, 1.6, 3, 2.2, 1.6, 2.2, '#e6edff') + box(6.85, 1.45, 5.2, 2.5, 1.9, 0.3, '#2746a8') + box(7.5, 2, 5.5, 1.2, .8, .7, '#2746a8');
+      s += box(7, 1.6, 3, 2.2, 1.6, 2.2, '#e6edff') + box(6.85, 1.45, 5.2, 2.5, 1.9, 0.3, '#3d2a8c') + box(7.5, 2, 5.5, 1.2, .8, .7, '#3d2a8c');
       s += ball(8.1, 3.2, 4.3, 9, '#ffd23f') + box(8.08, 2.2, 6.2, .06, .06, 1, '#e6edff') + poly([[8.1, 2.2, 7.2], [9.1, 2.2, 7], [8.1, 2.2, 6.75]], '#ff7a70');
       s += box(5.4, 3.8, 0, 5.4, 0.9, 0.3, '#c5d4f5');
       for (let i = 0; i < 6; i++) s += box(5.65 + i * 0.95, 4.15, 0.3, 0.28, 0.28, 2.2, '#ffffff');
-      s += box(5.4, 3.8, 2.5, 5.4, 0.85, 0.35, '#dfe7fb') + poly([[5.4, 4.65, 2.85], [10.8, 4.65, 2.85], [8.1, 4.65, 3.85]], '#2746a8') + front(7.6, 3.81, 0.3, 1, 1.5, '#1c2b5e');
+      s += box(5.4, 3.8, 2.5, 5.4, 0.85, 0.35, '#dfe7fb') + poly([[5.4, 4.65, 2.85], [10.8, 4.65, 2.85], [8.1, 4.65, 3.85]], '#3d2a8c') + front(7.6, 3.81, 0.3, 1, 1.5, '#221a4a');
 
       // Hostel tower on the left
-      s += box(1, 2.2, 0, 3, 3.2, 5.6, '#ffc9a8') + windows(1, 2.2, 0.3, 3, 3.2, 3, 3, 6, 11) + box(0.85, 2.05, 5.6, 3.3, 3.5, 0.3, '#e2735a') + box(1.5, 2.7, 5.9, .9, .9, .7, '#e9eefc') + box(2.7, 4, 5.9, .7, .7, .45, '#8fa9e0');
-      s += front(2, 5.4, 0, 1, 1.1, '#1c2b5e') + box(1.8, 5.4, 1.15, 1.4, 0.5, 0.15, '#e2735a');
+      s += box(1, 2.2, 0, 3, 3.2, 5.6, '#ffc9a8') + windows(1, 2.2, 0.3, 3, 3.2, 3, 3, 6, 11) + box(0.85, 2.05, 5.6, 3.3, 3.5, 0.3, '#e2735a') + box(1.5, 2.7, 5.9, .9, .9, .7, '#e9eefc') + box(2.7, 4, 5.9, .7, .7, .45, '#a99be0');
+      s += front(2, 5.4, 0, 1, 1.1, '#221a4a') + box(1.8, 5.4, 1.15, 1.4, 0.5, 0.15, '#e2735a');
 
       // Canteen on the right with a striped awning and outdoor tables
       s += box(11.6, 2.6, 0, 3.4, 3.4, 1.9, '#bfeedd') + front(11.9, 6, 0.3, 2.8, 1.05, '#ffd98a') + side(15, 2.9, 0.3, 2.8, 1.05, '#ffd98a') + box(11.45, 2.45, 1.9, 3.7, 3.7, 0.3, '#2f9e79');
       for (let i = 0; i < 8; i++) s += poly([[11.6 + i * .425, 6, 1.55], [12.025 + i * .425, 6, 1.55], [12.025 + i * .425, 6.8, 1.2], [11.6 + i * .425, 6.8, 1.2]], i % 2 ? '#fff' : '#ff7a70');
       s += box(13, 3.4, 2.2, .8, .8, .5, '#e9eefc') + ball(13.4, 3.8, 3.1, 7, '#ffffff55') + ball(13.6, 3.6, 3.6, 9, '#ffffff33');
       [[10.6, 6.4], [12.4, 7.1], [14.3, 7.1]].forEach(([x, y], i) => {
-        s += box(x - .05, y - .05, 0, .1, .1, .5, '#1c2b5e') + box(x - .4, y - .4, .5, .8, .8, .08, '#fff') + person(x - .6, y, 0, ['#ff7a70', '#ffd23f', '#7c5cff'][i]) + person(x + .55, y + .1, 0, '#2746a8');
+        s += box(x - .05, y - .05, 0, .1, .1, .5, '#221a4a') + box(x - .4, y - .4, .5, .8, .8, .08, '#fff') + person(x - .6, y, 0, ['#ff7a70', '#ffd23f', '#7c5cff'][i]) + person(x + .55, y + .1, 0, '#3d2a8c');
       });
 
       // Fees office and gate at the front
       s += tree(1.2, 7) + tree(3, 6.7, .8) + lamp(6.6, 7.3) + lamp(9.6, 7.3);
       s += box(1.6, 9.8, 0, 3.6, 2, 1.7, '#e6dcff') + windows(1.6, 9.8, 0, 3.6, 2, 4, 2, 2, 21) + box(1.45, 9.65, 1.7, 3.9, 2.3, 0.28, '#7c5cff') + box(2.8, 10.5, 1.98, 1.2, .7, .4, '#ffd23f');
-      s += box(6.5, 12.3, 0, .5, .5, 1.8, '#f4f7ff') + box(9.2, 12.3, 0, .5, .5, 1.8, '#f4f7ff') + box(6.5, 12.4, 1.8, 3.2, .3, .45, '#2746a8') + ball(6.75, 12.55, 2.1, 4, '#ffe9b0') + ball(9.45, 12.55, 2.1, 4, '#ffe9b0');
+      s += box(6.5, 12.3, 0, .5, .5, 1.8, '#f4f7ff') + box(9.2, 12.3, 0, .5, .5, 1.8, '#f4f7ff') + box(6.5, 12.4, 1.8, 3.2, .3, .45, '#3d2a8c') + ball(6.75, 12.55, 2.1, 4, '#ffe9b0') + ball(9.45, 12.55, 2.1, 4, '#ffe9b0');
 
       // Bus, lawn and people
-      s += box(10.6, 8, .25, 2.8, .95, 1, '#ffd23f') + [0, 1, 2, 3].map(i => front(10.8 + i * .6, 8.95, .7, .42, .4, '#35508f')).join('') + [11, 12.9].map(x => ball(x, 8.98, .22, 4.5, '#1c2b5e')).join('');
+      s += box(10.6, 8, .25, 2.8, .95, 1, '#ffd23f') + [0, 1, 2, 3].map(i => front(10.8 + i * .6, 8.95, .7, .42, .4, '#4b3c8f')).join('') + [11, 12.9].map(x => ball(x, 8.98, .22, 4.5, '#221a4a')).join('');
       s += tree(11, 10.4) + tree(12.6, 11.3, 1.15) + tree(14.6, 10, .9) + tree(14.4, 12.2) + tree(.8, 12.2, .9) + lamp(11.6, 9.4) + lamp(5.6, 9.4);
       s += person(7.7, 5.6, 0, '#ff7a70', 'walk') + person(8.4, 6.6, 0, '#fff', 'walk late') + person(7.9, 9.9, 0, '#ffd23f', 'walk') + person(8.3, 11.2, 0, '#7c5cff', 'walk late') + person(4.6, 8.2, 0, '#2f9e79', 'walk') + person(10, 8.5, 0, '#ff7a70');
       return `<svg viewBox="-240 -100 530 400" role="img" aria-label="An illustrated campus with a lecture hall, hostel, canteen and fees office">${s}</svg>`;
@@ -1287,37 +1321,37 @@
         for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) if ((i + j) % 2) s += flat(i, j, 1, 1, tile);
         return s;
       };
-      const window_ = (x, z) => front(x, 0, z, 1.5, 1.4, '#fff') + front(x + .1, 0, z + .1, 1.3, 1.2, '#1b3a8f') + front(x + .7, 0, z + .1, .08, 1.2, '#fff') + ball(x + 1.05, 0, z + .95, 4, '#ffe9b0');
+      const window_ = (x, z) => front(x, 0, z, 1.5, 1.4, '#fff') + front(x + .1, 0, z + .1, 1.3, 1.2, '#3b2a85') + front(x + .7, 0, z + .1, .08, 1.2, '#fff') + ball(x + 1.05, 0, z + .95, 4, '#ffe9b0');
       let s = '';
       if (kind === 'class') {
         s = room('#d9a978', '#dfe8ff', '#eef3ff', '#cf9a68');
-        s += front(1, 0, 1.2, 3.4, 1.7, '#8a6a52') + front(1.1, 0, 1.3, 3.2, 1.5, '#1f6f5c') + front(1.4, 0, 2.3, 1.6, .07, '#fff') + front(1.4, 0, 1.95, 2.3, .07, '#fff') + front(1.4, 0, 1.6, 1.1, .07, '#ffd23f') + ball(5.2, 0, 2.9, 8, '#fff') + ball(5.2, 0, 2.9, 2, '#1c2b5e');
+        s += front(1, 0, 1.2, 3.4, 1.7, '#8a6a52') + front(1.1, 0, 1.3, 3.2, 1.5, '#1f6f5c') + front(1.4, 0, 2.3, 1.6, .07, '#fff') + front(1.4, 0, 1.95, 2.3, .07, '#fff') + front(1.4, 0, 1.6, 1.1, .07, '#ffd23f') + ball(5.2, 0, 2.9, 8, '#fff') + ball(5.2, 0, 2.9, 2, '#221a4a');
         s += person(4.9, 1.1, 0, '#7c5cff') + box(3.6, .9, 0, 1, .6, .9, '#8a6a52');
         for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
           const x = .6 + c * 1.8, y = 2.6 + r * 1.7;
-          s += box(x, y, 0, 1.2, .6, .7, '#f1c28f') + box(x + .25, y + .1, .7, .5, .35, .05, '#fff') + person(x + .6, y + .95, 0, ['#2563eb', '#ff7a70', '#2f9e79', '#ffd23f', '#2746a8', '#7c5cff'][r * 3 + c]);
+          s += box(x, y, 0, 1.2, .6, .7, '#f1c28f') + box(x + .25, y + .1, .7, .5, .35, .05, '#fff') + person(x + .6, y + .95, 0, ['#5b3df5', '#ff7a70', '#2f9e79', '#ffd23f', '#3d2a8c', '#7c5cff'][r * 3 + c]);
         }
       } else if (kind === 'hostel') {
         s = room('#c99a73', '#ffd9c4', '#ffe7da', '#bf8e66') + window_(2.3, 1.4);
-        s += side(0, 3.4, 1.7, 1.3, 1, '#fff') + side(0, 3.5, 1.8, 1.1, .8, '#ff7a70') + box(.1, .5, 2.4, .5, 1.6, .12, '#8a6a52') + [0, 1, 2, 3].map(i => box(.15, .6 + i * .32, 2.52, .35, .2, .55, ['#2563eb', '#2f9e79', '#ffd23f', '#7c5cff'][i])).join('');
-        s += box(.3, .4, 0, 1.8, 3.2, .5, '#8a6a52') + box(.35, .45, .5, 1.7, 3.1, .25, '#fff') + box(.35, 1.5, .75, 1.7, 2.05, .12, '#2563eb') + box(.6, .6, .75, 1.1, .65, .22, '#dfe8ff');
-        s += box(3.9, .4, 0, 1.8, .9, 1, '#e0b186') + box(4.4, .55, 1, .8, .1, .6, '#1c2b5e') + box(3.95, .6, 1, .12, .12, .8, '#1c2b5e') + ball(4, .7, 1.9, 6, '#ffd98a') + box(4.3, 1.6, 0, .8, .8, .55, '#2746a8') + person(4.7, 2, .55, '#ff7a70');
+        s += side(0, 3.4, 1.7, 1.3, 1, '#fff') + side(0, 3.5, 1.8, 1.1, .8, '#ff7a70') + box(.1, .5, 2.4, .5, 1.6, .12, '#8a6a52') + [0, 1, 2, 3].map(i => box(.15, .6 + i * .32, 2.52, .35, .2, .55, ['#5b3df5', '#2f9e79', '#ffd23f', '#7c5cff'][i])).join('');
+        s += box(.3, .4, 0, 1.8, 3.2, .5, '#8a6a52') + box(.35, .45, .5, 1.7, 3.1, .25, '#fff') + box(.35, 1.5, .75, 1.7, 2.05, .12, '#5b3df5') + box(.6, .6, .75, 1.1, .65, .22, '#dfe8ff');
+        s += box(3.9, .4, 0, 1.8, .9, 1, '#e0b186') + box(4.4, .55, 1, .8, .1, .6, '#221a4a') + box(3.95, .6, 1, .12, .12, .8, '#221a4a') + ball(4, .7, 1.9, 6, '#ffd98a') + box(4.3, 1.6, 0, .8, .8, .55, '#3d2a8c') + person(4.7, 2, .55, '#ff7a70');
         s += flat(2.4, 3.2, 2.4, 1.8, '#ff7a70', .02) + flat(2.65, 3.45, 1.9, 1.3, '#ffd9c4', .03) + box(5.1, 4.6, 0, .5, .5, .5, '#e2735a') + ball(5.35, 4.85, 1, 10, '#2f9e79') + box(2.9, 5, 0, .9, .55, .45, '#7c5cff');
       } else if (kind === 'food') {
         s = room('#b9d8cf', '#d3f3e7', '#e4f9f1', '#a9ccc2');
-        s += front(.6, 0, 2.3, 4.6, .8, '#1c2b5e') + [0, 1, 2, 3].map(i => front(.9 + i * 1.1, 0, 2.55, .7, .1, '#ffd98a') + front(.9 + i * 1.1, 0, 2.8, .5, .08, '#fff')).join('');
+        s += front(.6, 0, 2.3, 4.6, .8, '#221a4a') + [0, 1, 2, 3].map(i => front(.9 + i * 1.1, 0, 2.55, .7, .1, '#ffd98a') + front(.9 + i * 1.1, 0, 2.8, .5, .08, '#fff')).join('');
         s += person(1.6, .7, 0, '#fff') + person(3.8, .7, 0, '#fff') + box(.5, 1.1, 0, 4.8, .8, 1, '#2f9e79') + box(.5, 1.1, 1, 4.8, .8, .1, '#eef7f4');
         s += [0, 1, 2, 3].map(i => box(.85 + i * 1.15, 1.25, 1.1, .7, .45, .18, ['#ffb347', '#ff7a70', '#ffe27a', '#8fd07a'][i])).join('') + ball(1.2, 1.4, 1.9, 6, '#ffffff66') + ball(3.5, 1.4, 2.1, 7, '#ffffff55');
         s += person(5.3, 2.4, 0, '#7c5cff');
         [[1.2, 3.4], [3.8, 3.8]].forEach(([x, y]) => {
-          s += person(x + .5, y - .35, 0, '#2563eb') + box(x, y, .6, 1.3, 1, .12, '#fff') + box(x + .55, y + .4, 0, .2, .2, .6, '#6d8f86') + box(x + .2, y + .2, .72, .4, .35, .08, '#ffb347') + box(x + .8, y + .45, .72, .18, .18, .25, '#2563eb') + person(x - .35, y + .5, 0, '#ff7a70') + person(x + .7, y + 1.35, 0, '#ffd23f');
+          s += person(x + .5, y - .35, 0, '#5b3df5') + box(x, y, .6, 1.3, 1, .12, '#fff') + box(x + .55, y + .4, 0, .2, .2, .6, '#6d8f86') + box(x + .2, y + .2, .72, .4, .35, .08, '#ffb347') + box(x + .8, y + .45, .72, .18, .18, .25, '#5b3df5') + person(x - .35, y + .5, 0, '#ff7a70') + person(x + .7, y + 1.35, 0, '#ffd23f');
         });
       } else {
         s = room('#c7c2e8', '#e6dcff', '#f1ebff', '#b9b3de') + window_(.5, 1.4);
         s += front(3, 0, 1.6, 2.4, 1.2, '#fff') + [0, 1, 2, 3].map(i => front(3.25, 0, 1.85 + i * .22, 1.9 - i * .25, .07, '#7c5cff')).join('');
-        s += box(.2, 3.4, 0, .9, 2, 2.2, '#8fa9e0') + [0, 1, 2].map(i => side(1.1, 3.55, .25 + i * .65, 1.7, .5, '#dfe8ff') + side(1.1, 4.2, .45 + i * .65, .4, .09, '#35508f')).join('');
-        s += person(3.6, 1.4, 0, '#2746a8') + box(2, 2, 0, 3.2, 1, 1.1, '#7c5cff') + box(2, 2, 1.1, 3.2, 1, .1, '#f7f5ff');
-        s += box(2.4, 2.3, 1.2, .9, .5, .12, '#fff') + box(4.2, 2.2, 1.2, .5, .4, .55, '#1c2b5e') + [0, 1, 2, 3, 4].map(i => box(3.55, 2.35, 1.2 + i * .1, .42, .42, .08, '#ffd23f')).join('');
+        s += box(.2, 3.4, 0, .9, 2, 2.2, '#a99be0') + [0, 1, 2].map(i => side(1.1, 3.55, .25 + i * .65, 1.7, .5, '#dfe8ff') + side(1.1, 4.2, .45 + i * .65, .4, .09, '#4b3c8f')).join('');
+        s += person(3.6, 1.4, 0, '#3d2a8c') + box(2, 2, 0, 3.2, 1, 1.1, '#7c5cff') + box(2, 2, 1.1, 3.2, 1, .1, '#f7f5ff');
+        s += box(2.4, 2.3, 1.2, .9, .5, .12, '#fff') + box(4.2, 2.2, 1.2, .5, .4, .55, '#221a4a') + [0, 1, 2, 3, 4].map(i => box(3.55, 2.35, 1.2 + i * .1, .42, .42, .08, '#ffd23f')).join('');
         s += person(2.9, 4, 0, '#ff7a70') + person(3.7, 4.9, 0, '#2f9e79') + box(5, 4.8, 0, .55, .55, .5, '#e2735a') + ball(5.28, 5.08, 1.05, 11, '#2f9e79');
       }
       return `<svg viewBox="-112 -82 224 210" aria-hidden="true">${s}</svg>`;
@@ -1328,8 +1362,8 @@
        ------------------------------------------------------------------ */
     const STACK = [
       { key: 'class', title: 'First, the tuition', blurb: 'The number most brochures lead with.', color: '#ffffff', lines: ['Brochure tuition', 'Tuition changes', 'Scholarship', 'Stipend'] },
-      { key: 'hostel', title: 'Then a place to sleep', blurb: 'Hostel or rent for every year of the course.', color: '#93c5fd', lines: ['Hostel or rent'] },
-      { key: 'food', title: 'Then every meal', blurb: 'Mess, food and day-to-day spending.', color: '#3b82f6', lines: ['Food and living'] },
+      { key: 'hostel', title: 'Then a place to sleep', blurb: 'Hostel or rent for every year of the course.', color: '#ff9e8f', lines: ['Hostel or rent'] },
+      { key: 'food', title: 'Then every meal', blurb: 'Mess, food and day-to-day spending.', color: '#8b6cff', lines: ['Food and living'] },
       { key: 'office', title: 'And the deposits', blurb: 'Paid up front. Ask how much comes back.', color: '#fbbf24', lines: ['Deposits'] },
       { title: 'This is the real bill', blurb: '' }
     ];
@@ -1353,7 +1387,7 @@
       const xs = [[0, 7.4], [6.2, 1.2]];
       let s = '';
       xs.forEach(([x, y], i) => {
-        s += box(x - .5, y - .5, -.35, 4, 4, .35, i ? '#1d5f86' : '#2746a8');
+        s += box(x - .5, y - .5, -.35, 4, 4, .35, i ? '#a33f38' : '#3d2a8c');
         let level = 0;
         data.parts[i].forEach((amount, part) => {
           let left = amount / data.block > .03 ? amount / data.block : 0;
@@ -1432,6 +1466,42 @@
       scrollTo({ top, behavior: motionOK() ? 'smooth' : 'auto' });
     }
 
+    // A small desk scene for each stream, in that stream's colour.
+    function streamSVG(kind) {
+      const { box, front, side, ball, person, poly } = Iso;
+      const c = { science: '#6d55f7', commerce: '#0f9f8c', arts: '#ff6b57' }[kind];
+      let s = box(0, 0, -.35, 6, 6, .35, '#ffffff');
+      if (kind === 'science') {
+        s += box(.5, .5, 0, 2.6, 1.1, 1, c) + box(1, .7, 1, 1.5, .15, 1.2, '#221a4a') + front(1.1, .85, 1.1, 1.3, .95, '#9ff0e0') + front(1.25, .85, 1.75, .8, .09, '#221a4a') + front(1.25, .85, 1.45, .55, .09, '#221a4a');
+        s += box(4.2, .7, 0, 1.1, 1.1, 1.4, '#cfc6ff') + box(4.35, .85, 1.4, .8, .8, .7, c) + front(4.5, 1.65, 1.65, .18, .18, '#fff') + front(4.85, 1.65, 1.65, .18, .18, '#fff') + ball(4.75, 1.25, 2.55, 4, '#ff6b57');
+        s += person(1.8, 2.4, 0, '#221a4a') + box(3.4, 3.4, 0, 1.6, 1.6, .25, '#e7e1fc') + box(3.8, 3.8, .25, .8, .8, .8, '#ffb347') + person(2.9, 4.6, 0, c) + ball(5.2, 3.1, 1.9, 9, '#ffd98a');
+      } else if (kind === 'commerce') {
+        [.9, 1.5, 2.2, 3].forEach((h, i) => { s += box(.5 + i * 1.3, .6, 0, .9, .9, h, i === 3 ? c : '#9fded3'); });
+        for (let i = 0; i < 5; i++) s += box(1, 3.6, i * .22, 1, 1, .16, '#fbbf24');
+        for (let i = 0; i < 3; i++) s += box(2.3, 4.2, i * .22, 1, 1, .16, '#fbbf24');
+        s += person(4.2, 3.2, 0, '#221a4a') + person(5, 4.2, 0, c);
+      } else {
+        s += box(.6, .6, 0, 4.2, 1.6, .3, '#ffd9d3');
+        for (let i = 0; i < 4; i++) s += box(.9 + i * 1.05, 1, .3, .4, .4, 1.9, '#ffffff');
+        s += box(.6, .6, 2.2, 4.2, 1.6, .35, c) + poly([[.6, 2.2, 2.55], [4.8, 2.2, 2.55], [2.7, 2.2, 3.6]], '#e0523f');
+        ['#221a4a', c, '#fbbf24'].forEach((col, i) => { s += box(1 + i * .08, 3.8, i * .3, 1.4, 1, .28, col); });
+        s += person(3.4, 3.6, 0, '#6d55f7') + person(4.3, 4.3, 0, c) + ball(5.1, 2.6, 1.3, 11, '#0f9f8c') + box(5, 2.5, 0, .2, .2, 1, '#8a6a52');
+      }
+      return `<svg viewBox="-112 -82 224 210" aria-hidden="true">${s}</svg>`;
+    }
+
+    function renderStreams() {
+      const target = displayCurrency === 'LOCAL' ? 'INR' : displayCurrency;
+      ['science', 'commerce', 'arts'].forEach(kind => {
+        const art = document.getElementById(`art-${kind}`);
+        if (!art.firstChild) art.innerHTML = streamSVG(kind);
+        const list = PROGRAMS_DB.filter(p => p.stream === kind);
+        // Before stipends, so a paid traineeship never reads as free.
+        const lowest = Math.min(...list.map(p => convertAmount(calculateProgram(p).grossMid, p.currency, 'INR')));
+        document.getElementById(`meta-${kind}`).textContent = list.length ? `${list.length} program${list.length === 1 ? '' : 's'}, full course from ${formatValue(convertAmount(lowest, 'INR', target), target, true)}` : '';
+      });
+    }
+
     function renderHome() {
       document.getElementById('program-list').innerHTML = PROGRAMS_DB.map(p => `<option value="${searchLabel(p)}">${COUNTRIES[p.country].label}</option>`).join('');
       blindMode = false;
@@ -1441,6 +1511,7 @@
       const campus = document.getElementById('campus');
       if (!campus.firstChild) campus.innerHTML = campusSVG();
       renderStory(calcs);
+      renderStreams();
       const count = new Set(PROGRAMS_DB.map(p => p.country)).size;
       document.getElementById('hero-facts').innerHTML = [`${PROGRAMS_DB.length} programs`, `${count} countries`, 'Official fee links on every comparison'].map(f => `<li>${f}</li>`).join('');
       calcs.forEach(({ p }, i) => {
@@ -2101,7 +2172,7 @@
       const canvas = document.createElement('canvas');
       canvas.width = 1080;
       const ctx = canvas.getContext('2d');
-      const ink = '#111827', grey = '#6b7280', blue = '#1d4ed8';
+      const ink = '#111827', grey = '#6b7280', blue = '#4527d9';
       const font = (size, weight = 400) => `${weight} ${size}px Inter, system-ui, sans-serif`;
       await Promise.all([400, 700].map(w => document.fonts?.load(font(20, w)))).catch(() => {});
       const bills = calcs.map(({ p, c }) => itemize(p, c));
@@ -2142,7 +2213,7 @@
         y += 70;
         rule(y);
       });
-      ctx.fillStyle = '#eff4ff'; ctx.fillRect(60, y + 2, 960, 110);
+      ctx.fillStyle = '#f4f1ff'; ctx.fillRect(60, y + 2, 960, 110);
       write('You pay', 76, y + 70, 28, ink, 700);
       calcs.forEach(({ p, c }, i) => write(formatForProg(c.netMid, p.currency, true), col(i), y + 74, 46, blue, 700, colW - 20));
       write('collegeclashh.vercel.app. Estimates, so check the official fee pages.', 60, height - 50, 22, grey, 400, 960);
