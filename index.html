@@ -1516,6 +1516,7 @@
         id: 'clash-' + Date.now(),
         title: progs.map(p => p.uni).join(' vs '),
         ids: [...selectedPrograms],
+        configs: Object.fromEntries(progs.map(p => [p.id, { ...getProgConfig(p) }])),
         stream: selectedStream,
         degreeId: selectedDegree.id,
         countries: [...selectedCountries],
@@ -1531,6 +1532,17 @@
       document.getElementById('saved-count-pill').textContent = savedClashes.length;
     }
 
+    // Older saves have no configs, and fee options can be renamed between visits: both fall back to defaults.
+    function restoreProgConfig(prog, saved) {
+      delete configs[prog.id];
+      const cfg = getProgConfig(prog);
+      if (!saved) return;
+      if (saved.quota in prog.quotas) cfg.quota = saved.quota;
+      if (saved.housing in prog.housing) cfg.housing = saved.housing;
+      if (saved.mess in prog.mess) cfg.mess = saved.mess;
+      cfg.waiver = Number(saved.waiver) || 0;
+    }
+
     function loadSavedClash(id) {
       const item = savedClashes.find(x => x.id === id);
       if (!item) return;
@@ -1538,6 +1550,7 @@
       selectedDegree = DEGREE_CATALOG[item.stream]?.find(d => d.id === item.degreeId) || DEGREE_CATALOG[item.stream][0];
       selectedCountries = [...item.countries];
       selectedPrograms = [...item.ids];
+      getActivePrograms().forEach(p => restoreProgConfig(p, item.configs?.[p.id]));
       closeDrawer();
       goToStep(5);
     }
