@@ -5,239 +5,277 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CollegeClash · What a degree really costs</title>
   <meta name="description" content="Compare what universities advertise with what you would actually pay: tuition, hostel, food, deposits and scholarships across India, Singapore, Hong Kong, Japan and South Korea." />
-  <meta name="theme-color" content="#f6f3eb" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23203d30'/%3E%3Cpath d='M5 20v-7h6v7zM13 20v-9h6v9z' fill='%23fffdf7'/%3E%3Cpath d='M5 12V9h6v3zM13 10V4h6v6z' fill='%23d9774f'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 19V9h5v10zM13 19V5h5v14z' fill='%23fff'/%3E%3C/svg%3E" />
   <script>
     // Set the theme before first paint so the page never flashes the wrong colours.
     try {
       const saved = localStorage.getItem('cc_theme');
-      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved
-        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
     } catch { document.documentElement.dataset.theme = 'light'; }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      --paper: #f6f3eb; --white: #fffdf7; --ink: #202b23; --muted: #545d51; --line: #d8d9cc;
-      --green: #203d30; --brand: #466846; --lime: #dfedaa; --hover: #f8faeb; --hover-line: #668261;
-      --chip: #f0f3e3; --chip-line: #d2dabe; --input-line: #9fa491; --focus: #946000;
-      --sky: #e8eff6; --sky-ink: #24405a; --rust: #a8492a; --rust-fill: #c9683f; --brochure: #7f9a7c;
-      --serif: Georgia, 'Times New Roman', serif; --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --page: #ffffff; --soft: #f9fafb; --ink: #111827; --muted: #6b7280; --hair: #e5e7eb; --edge: #d1d5db;
+      --blue: #2563eb; --blue-ink: #1d4ed8; --tint: #eff4ff; --bad: #b42318; --focus: #2563eb; --brochure: #c3cad5;
     }
     :root[data-theme=dark] {
       color-scheme: dark;
-      --paper: #171e19; --white: #202a22; --ink: #f0f2e8; --muted: #c0cbbd; --line: #46554a;
-      --green: #264635; --brand: #a7ce9c; --hover: #29382b; --hover-line: #86a881;
-      --chip: #27372a; --chip-line: #526956; --input-line: #788a7b; --focus: #efc86c;
-      --sky: #22303b; --sky-ink: #cfe0ef; --rust: #f3a07c; --rust-fill: #d9774f; --brochure: #86a881;
+      --page: #0f1115; --soft: #161a21; --ink: #eef0f4; --muted: #9aa3b2; --hair: #262b35; --edge: #3a4150;
+      --blue: #2f6bea; --blue-ink: #8ab4ff; --tint: #172238; --bad: #ff8f85; --focus: #8ab4ff; --brochure: #4b5466;
     }
-
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; }
     h1, h2, h3, p { margin: 0; }
-    h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.08; text-wrap: balance; }
-    h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); letter-spacing: -.055em; }
-    h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: -.04em; }
-    h3 { font-size: 1.1rem; line-height: 1.25; }
-    a { color: inherit; text-underline-offset: 4px; }
+    h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+    h1 { font-size: clamp(2rem, 4.4vw, 2.85rem); }
+    h2 { font-size: clamp(1.4rem, 2.4vw, 1.7rem); }
+    h3 { font-size: 1.08rem; letter-spacing: -.01em; }
+    a { color: var(--blue-ink); text-underline-offset: 3px; }
     button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; }
-    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
     .hidden { display: none !important; }
-    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .wrap { width: min(960px, calc(100% - 48px)); margin-inline: auto; }
     .num { font-variant-numeric: tabular-nums; }
-    .fine { color: var(--muted); font-size: .88rem; }
-    .gap { color: var(--rust); }
-    .kicker { display: block; margin-bottom: 10px; font-size: .95rem; font-weight: 600; color: var(--brand); }
+    .fine { color: var(--muted); font-size: .9rem; }
 
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 19px; border: 1px solid currentColor; border-radius: 30px; background: none; font-size: .92rem; font-weight: 600; text-decoration: none; }
-    .button:hover { background: var(--hover); }
-    .button--go { background: var(--green); border-color: var(--green); color: #f3f1e6; }
-    .button--go:hover { background: #315a46; }
-    .button--lime { background: var(--lime); border-color: var(--lime); color: #14261b; }
-    .button--lime:hover { background: #ecf6c4; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 20px; border: 1px solid var(--edge); border-radius: 10px; background: var(--page); font-weight: 600; font-size: .95rem; text-decoration: none; }
+    .button:hover { background: var(--soft); }
+    .button--go { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .button--go:hover { background: #1d4ed8; }
     .button:disabled { opacity: .45; cursor: not-allowed; }
-    .link { padding: 6px 0; border: 0; background: none; color: var(--muted); font-size: .88rem; text-decoration: underline; text-underline-offset: 4px; }
-    .link:hover { color: var(--ink); }
+    .link { padding: 6px 0; border: 0; background: none; color: var(--blue-ink); font-size: .9rem; font-weight: 500; }
+    .link:hover { text-decoration: underline; }
 
-    .site-head { border-bottom: 1px solid var(--line); }
-    .top { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; min-height: 76px; }
-    .brand { display: flex; align-items: center; gap: 9px; padding: 0; border: 0; background: none; font: 1.9rem/1 var(--serif); letter-spacing: -.075em; }
+    .site-head { border-bottom: 1px solid var(--hair); }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; min-height: 64px; }
+    .site-head .wrap { width: min(1100px, calc(100% - 48px)); }
+    .brand { padding: 0; border: 0; background: none; font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; }
+    .brand b { color: var(--blue-ink); }
     .nav { display: flex; align-items: center; gap: 22px; }
-    .nav-link { padding: 5px 0; border: 0; background: none; color: var(--muted); font-size: .91rem; white-space: nowrap; }
-    .nav-link:hover { color: var(--ink); box-shadow: 0 1px var(--ink); }
-    .nav-box { min-height: 34px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); font-size: .82rem; white-space: nowrap; }
-    .nav-box:hover { border-color: var(--hover-line); }
+    .nav-link { padding: 5px 0; border: 0; background: none; font-size: .9rem; white-space: nowrap; }
+    .nav-link:hover { color: var(--blue-ink); }
+    .nav-box { min-height: 34px; padding: 4px 9px; border: 1px solid var(--edge); border-radius: 8px; background: var(--page); font-size: .86rem; white-space: nowrap; }
 
-    /* The city: every programme as a building, to scale */
-    .city { position: relative; overflow: hidden; background: #1b3025; color: #fcfaef; min-height: max(600px, min(820px, calc(100svh - 77px))); display: flex; }
-    .city canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
-    .city canvas.is-over { cursor: pointer; }
-    .city canvas.is-dragging { cursor: grabbing; }
-    .city-inner { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 40px 0 104px; pointer-events: none; }
-    .city-copy { max-width: 440px; }
-    .city-copy h1 { font-size: clamp(2.9rem, 5vw, 4.5rem); line-height: 1.02; }
-    .city-copy p { margin: 18px 0 24px; max-width: 38ch; color: #e1e8d9; }
-    .city-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .city-actions .button { pointer-events: auto; }
-    .city-actions .button:not(.button--lime):hover { background: #ffffff1c; }
-    .city-bar-wrap { position: absolute; inset: auto 0 24px; pointer-events: none; }
-    .city-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
-    .city-key { display: flex; flex-wrap: wrap; gap: 4px 18px; color: #e1e8d9; font-size: .85rem; }
-    .city-key i { display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 2px; background: #d6d6bf; }
-    .city-key i.is-gap { background: #d9774f; }
-    .switch { display: inline-flex; padding: 4px; border: 1px solid var(--line); border-radius: 30px; background: var(--white); color: var(--ink); pointer-events: auto; }
-    .switch button { min-height: 34px; padding: 4px 15px; border: 0; border-radius: 30px; background: none; font-size: .86rem; font-weight: 600; }
-    .switch button[aria-pressed=true] { background: var(--green); color: #f3f1e6; }
-    .city-tag { position: absolute; left: 0; top: 0; width: 236px; padding: 11px 13px 13px; border-radius: 6px; background: var(--lime); color: #14261b; font-size: .82rem; line-height: 1.4; box-shadow: 0 10px 24px -14px #000a; }
-    .city-tag strong { display: block; font: 1.12rem/1.2 var(--serif); }
-    .city-tag dl { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; margin: 8px 0 10px; }
-    .city-tag dd { margin: 0; font-weight: 650; text-align: right; }
-    .city-tag button { width: 100%; min-height: 36px; border: 0; border-radius: 30px; background: #14261b; color: #f4f6ee; font-size: .82rem; font-weight: 600; }
-    .city-tag button:hover { background: #2b4a38; }
-    .city-tag button:disabled { opacity: .6; cursor: not-allowed; }
-    .city-tag::after { content: ""; position: absolute; left: var(--stem, 50%); top: 100%; height: 16px; border-left: 1px solid var(--lime); }
-
-    .city-tag.is-beside::after { display: none; }
-
-    .tray { background: var(--sky); border-bottom: 1px solid var(--line); color: var(--sky-ink); }
-    .tray .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding: 12px 0; }
-    .tray p { font: 1.08rem/1.35 var(--serif); }
-    .tray-actions { display: flex; align-items: center; gap: 16px; }
-
-    .section { margin-top: 56px; }
-    .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
-    .section-head p { margin-top: 8px; color: var(--muted); max-width: 62ch; }
-    .screen { flex: 1; padding: 30px 0 80px; }
-    #screen-1 { padding: 0 0 80px; }
-    .entry { padding-bottom: 26px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
-    .entry .lede { margin-top: 14px; color: var(--muted); font-size: 1.04rem; max-width: 62ch; }
-    .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding-top: 26px; color: var(--muted); font-size: .86rem; }
-    .crumbs button { padding: 4px 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
-    .crumbs button:hover { color: var(--ink); }
-
-    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
-    .card { display: flex; flex-direction: column; gap: 9px; padding: 20px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); text-align: left; }
-    button.card:hover, .card.is-choice:hover { border-color: var(--hover-line); background: var(--hover); }
-    .card p { color: var(--muted); font-size: .92rem; }
-    .card .foot { margin-top: auto; padding-top: 8px; color: var(--brand); font-size: .88rem; font-weight: 650; }
-    .card--subject { border-top: 4px solid var(--accent); }
-    .card--subject h3 { font: 1.55rem/1.15 var(--serif); letter-spacing: -.03em; }
-    .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
-    .card-head span { flex: none; color: var(--muted); font-size: .82rem; }
-    .duel svg { display: block; width: 100%; height: 124px; margin-bottom: 6px; }
-    .duel svg text { fill: var(--muted); font: 11px var(--sans); }
-    .duel h3 { font: 1.35rem/1.2 var(--serif); letter-spacing: -.025em; }
-
-    .choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 12px; margin-bottom: 26px; }
-    .choice { position: relative; padding: 18px 20px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); text-align: left; }
-    .choice strong { display: block; font: 1.4rem/1.2 var(--serif); letter-spacing: -.03em; }
-    .choice:hover { border-color: var(--hover-line); background: var(--hover); }
-    .choice[aria-pressed=true], .card.is-on { background: var(--chip); border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+    .screen { flex: 1; padding: 36px 0 80px; }
+    .entry { margin-bottom: 28px; }
+    .entry .lede { margin-top: 10px; color: var(--muted); font-size: 1.02rem; max-width: 62ch; }
+    .crumbs { display: flex; flex-wrap: wrap; gap: 4px 8px; padding-top: 22px; font-size: .87rem; color: var(--muted); }
+    .crumbs button { padding: 2px 0; border: 0; background: none; color: inherit; }
+    .crumbs button:hover { color: var(--blue-ink); text-decoration: underline; }
+    .crumbs button::after { content: "/"; display: inline-block; margin-left: 8px; color: var(--edge); }
+    .crumbs span { padding: 2px 0; color: var(--ink); }
+    .section { margin-top: 60px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 24px; margin-bottom: 18px; }
+    .section-head p { margin-top: 4px; color: var(--muted); }
     .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 
-    .status { font-size: .8rem; color: var(--muted); }
-    .status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #c08a1e; }
-    .status.is-ok::before { background: #4d8a55; }
-    .program { min-height: 100%; }
-    .program h3 { font: 1.4rem/1.18 var(--serif); letter-spacing: -.03em; }
+    /* Side-by-side table: a label column, then one column per program */
+    .cmp { --n: 2; }
+    .cmp-row { display: grid; grid-template-columns: 170px repeat(var(--n), minmax(0, 1fr)); gap: 0 14px; align-items: center; padding: 0 18px; }
+    .cmp-head { align-items: end; margin-bottom: 14px; }
+    .cmp-body { border: 1px solid var(--hair); border-radius: 14px; overflow: hidden; }
+    .cmp-body .cmp-row { min-height: 52px; padding-block: 9px; border-top: 1px solid var(--hair); font-variant-numeric: tabular-nums; }
+    .cmp-body .cmp-row:first-child { border-top: 0; }
+    .cmp-label { color: var(--muted); font-size: .92rem; }
+    .cmp-body .is-total { padding-block: 14px; background: var(--tint); }
+    .is-total .cmp-label { color: var(--ink); font-weight: 600; }
+    .total { font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 700; color: var(--blue-ink); letter-spacing: -.02em; }
+    .sub { display: block; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+    .is-warn { color: var(--bad); font-weight: 600; }
+    .name { display: block; padding: 11px 13px; border: 1px solid var(--edge); border-radius: 10px; font-weight: 600; line-height: 1.3; }
+    .pick input, .cmp select { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--edge); border-radius: 8px; background: var(--page); font-size: .9rem; text-overflow: ellipsis; }
+    .pick input { min-height: 48px; border-radius: 10px; font-weight: 600; font-size: .95rem; }
+    .pick .sub { padding: 5px 2px 0; }
+
+    .rows { border: 1px solid var(--hair); border-radius: 14px; overflow: hidden; }
+    .rowitem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 4px 24px; align-items: center; width: 100%; padding: 17px 18px; border: 0; border-top: 1px solid var(--hair); background: none; text-align: left; }
+    .rowitem:first-child { border-top: 0; }
+    .rowitem strong { font-weight: 600; }
+    .rowitem span { color: var(--muted); font-size: .92rem; }
+    .rowitem b { color: var(--blue-ink); font-weight: 600; font-size: .9rem; white-space: nowrap; }
+    .rowitem:hover { background: var(--soft); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+    .card { display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid var(--hair); border-radius: 14px; background: var(--page); text-align: left; }
+    .card p { color: var(--muted); font-size: .92rem; }
+    button.card:hover { border-color: var(--blue); }
+    .card .pair { display: grid; gap: 4px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: .9rem; }
+    .card .pair > span { display: flex; justify-content: space-between; gap: 12px; }
+    .choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 12px; margin-bottom: 24px; }
+    .choice { padding: 14px 16px; border: 1px solid var(--edge); border-radius: 10px; background: var(--page); text-align: left; }
+    .choice strong { display: block; font-weight: 600; }
+    .choice[aria-pressed=true] { border-color: var(--blue); background: var(--tint); box-shadow: inset 0 0 0 1px var(--blue); }
+    .program.is-on { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); background: var(--tint); }
     .program.is-full { opacity: .5; }
-    .bar { display: flex; height: 12px; border-radius: 2px; overflow: hidden; background: var(--line); }
+    .status { font-size: .82rem; color: var(--muted); }
+    .bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--soft); }
     .bar i { display: block; background: var(--brochure); }
-    .bar i + i { background: var(--rust-fill); }
-    .facts { display: grid; grid-template-columns: 1fr auto; gap: 3px 14px; margin: 0; font-size: .9rem; }
+    .bar i + i { background: var(--blue); }
+    .facts { display: grid; grid-template-columns: 1fr auto; gap: 3px 14px; margin: 0; font-size: .92rem; }
     .facts dt { color: var(--muted); }
     .facts dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip { padding: 3px 10px; border: 1px solid var(--chip-line); border-radius: 30px; background: var(--chip); font-size: .78rem; }
-    .chip.is-warn { border-color: var(--rust); color: var(--rust); background: none; }
-    .program-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; font-size: .86rem; }
-    .dock { position: fixed; z-index: 20; inset: auto 0 22px; display: flex; justify-content: center; pointer-events: none; }
-    .dock .button { min-height: 52px; padding-inline: 30px; font-size: 1rem; pointer-events: auto; box-shadow: 0 12px 30px -10px #0009; }
+    .traps { margin: 0; padding: 0; list-style: none; font-size: .88rem; color: var(--muted); }
+    .traps li { padding: 2px 0; }
+    .program-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; font-size: .9rem; }
+    .dock { position: fixed; z-index: 20; inset: auto 0 20px; display: flex; justify-content: center; pointer-events: none; }
+    .dock .button { min-height: 50px; padding-inline: 30px; pointer-events: auto; box-shadow: 0 10px 26px -10px #0008; }
 
-    .verdict { display: grid; grid-template-columns: 1fr 1fr; border-radius: 8px; overflow: hidden; background: var(--green); color: #fcfaef; }
-    .verdict > div { padding: clamp(22px, 3.4vw, 38px); }
-    .verdict > div + div { border-left: 1px solid #ffffff2b; }
-    .verdict .kicker { color: var(--lime); margin-bottom: 8px; }
-    .verdict strong { display: block; font: clamp(2.2rem, 5vw, 3.7rem)/1.05 var(--serif); letter-spacing: -.05em; }
-    .verdict .is-gap strong { color: #f7b394; }
-    .verdict p { margin-top: 8px; color: #e1e8d9; }
-    .panel { padding: clamp(18px, 2.6vw, 28px); border: 1px solid var(--line); border-radius: 7px; background: var(--white); }
-    .chart-box { position: relative; height: 330px; }
-    .bill { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 3fr); gap: 4px 26px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
-    .bill:last-child { border-bottom: 1px solid var(--line); }
-    .bill h3 { font: 1.35rem/1.2 var(--serif); letter-spacing: -.03em; }
-    .bill .bar { height: 26px; background: none; }
-    .bill-nums { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 7px; font-size: .9rem; color: var(--muted); }
+    .bill { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--hair); }
+    .bill h3 { font-size: .95rem; }
+    .bill .bar { height: 18px; border-radius: 4px; background: none; }
+    .bill-nums { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 6px; font-size: .88rem; color: var(--muted); }
     .bill-nums b { color: var(--ink); font-variant-numeric: tabular-nums; }
-    .bill-nums .gap, .bill-nums .gap b { color: var(--rust); }
-    .setup { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
-    .setup .card { border-top: 4px solid var(--accent); gap: 14px; }
-    .setup .total { font: 1.55rem/1.2 var(--serif); letter-spacing: -.03em; }
-    .setup .divide { padding-top: 14px; border-top: 1px solid var(--line); margin-top: auto; }
-    .field label { display: block; margin-bottom: 4px; font-size: .85rem; font-weight: 650; }
-    .field input, .field select, .field textarea { display: block; width: 100%; min-height: 42px; padding: 8px 11px; border: 1px solid var(--input-line); border-radius: 6px; background: var(--white); }
+    .switch { display: inline-flex; padding: 3px; border: 1px solid var(--hair); border-radius: 10px; background: var(--soft); }
+    .switch button { min-height: 34px; padding: 3px 14px; border: 0; border-radius: 8px; background: none; font-size: .87rem; font-weight: 600; }
+    .switch button[aria-pressed=true] { background: var(--page); box-shadow: 0 1px 3px #0002; }
+    .chart-box { position: relative; height: 320px; }
+    .field label { display: block; margin-bottom: 4px; font-size: .87rem; font-weight: 600; }
+    .field input, .field select, .field textarea { display: block; width: 100%; min-height: 44px; padding: 8px 11px; border: 1px solid var(--edge); border-radius: 8px; background: var(--page); }
     .fields { display: grid; gap: 12px; }
-    .summary { margin: 0; padding: clamp(16px, 2.4vw, 24px); border: 1px solid var(--line); border-radius: 7px; background: var(--white); font: .88rem/1.65 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .summary { padding: clamp(16px, 2.4vw, 22px); border: 1px solid var(--hair); border-radius: 14px; background: var(--soft); font-size: .88rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-    .sheet { position: fixed; z-index: 50; inset: 0; display: flex; background: #0c150fb0; }
-    .drawer { width: min(440px, 100%); height: 100%; margin-left: auto; padding: 24px; overflow-y: auto; background: var(--paper); }
-    .modal { width: min(440px, calc(100% - 30px)); max-height: calc(100% - 30px); margin: auto; padding: 26px; overflow-y: auto; border-radius: 8px; background: var(--paper); }
-    .sheet-head { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
-    .sheet-head h2 { font-size: 1.8rem; }
+    .sheet { position: fixed; z-index: 50; inset: 0; display: flex; background: #0b1020a6; }
+    .drawer { width: min(440px, 100%); height: 100%; margin-left: auto; padding: 24px; overflow-y: auto; background: var(--page); }
+    .modal { width: min(430px, calc(100% - 30px)); max-height: calc(100% - 30px); margin: auto; padding: 24px; overflow-y: auto; border-radius: 16px; background: var(--page); }
+    .sheet-head { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .sheet-head h2 { font-size: 1.4rem; }
     .stack { display: grid; gap: 12px; }
-    .check { display: flex; align-items: center; gap: 12px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); font-size: .92rem; cursor: pointer; }
-    .check:hover { border-color: var(--hover-line); }
-    .check input { width: 18px; height: 18px; accent-color: var(--brand); }
-    .check span:last-child { margin-left: auto; color: var(--muted); font-size: .82rem; white-space: nowrap; }
-    .toast { position: fixed; z-index: 60; right: 24px; bottom: 24px; max-width: calc(100% - 48px); padding: 11px 17px; border-radius: 6px; background: #14261b; color: #f4f6ee; font-size: .9rem; }
-    .site-foot { padding: 22px 0 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+    .check { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--hair); cursor: pointer; }
+    .check input { width: 18px; height: 18px; accent-color: var(--blue); flex: none; }
+    .check span:last-child { margin-left: auto; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+    .toast { position: fixed; z-index: 60; right: 24px; bottom: 24px; max-width: calc(100% - 48px); padding: 11px 16px; border-radius: 10px; background: #111827; color: #fff; font-size: .9rem; border: 1px solid #374151; }
+    .site-foot { padding: 20px 0 28px; border-top: 1px solid var(--hair); color: var(--muted); font-size: .84rem; }
 
-    @media (max-width: 860px) {
-      .wrap { width: calc(100% - 30px); }
+    @media (max-width: 700px) {
+      .wrap, .site-head .wrap { width: calc(100% - 30px); }
       .top { flex-wrap: wrap; padding: 12px 0; }
       .nav { width: 100%; flex-wrap: wrap; gap: 8px 16px; }
-      .city { flex-direction: column; min-height: 0; }
-      .city-inner { order: -1; padding: 34px 0 0; }
-      .city canvas { position: static; display: block; height: 490px; }
-      .city-bar-wrap { position: static; padding-bottom: 20px; }
-    }
-    @media (max-width: 640px) {
-      .toast { inset: 14px 15px auto auto; }
-      .verdict { grid-template-columns: 1fr; }
-      .verdict > div + div { border-left: 0; border-top: 1px solid #ffffff2b; }
-      .bill { grid-template-columns: 1fr; gap: 10px; }
+      .cmp-row { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px 10px; padding: 0 12px; }
+      .cmp-row > :first-child { grid-column: 1 / -1; }
+      .cmp-head > :first-child { display: none; }
+      .cmp-head { padding: 0; }
+      .rowitem { grid-template-columns: 1fr; }
+      .bill { grid-template-columns: 1fr; gap: 8px; }
       .chart-box { height: 270px; }
-      .section { margin-top: 44px; }
+      .section { margin-top: 46px; }
+      .toast { inset: 14px 15px auto auto; }
+    }
+    @media (prefers-reduced-motion: no-preference) { .bar i { transition: width .3s ease-out; } }
+
+    /* Colour and depth */
+    .site-head { background: #fff; }
+    :root[data-theme=dark] .site-head { background: var(--page); }
+    #screen-1 { padding-top: 0; }
+    .hero { background: radial-gradient(120% 140% at 85% 0%, #3b82f6 0%, #2563eb 38%, #173a9c 100%); color: #fff; padding: 52px 0 128px; }
+    .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.7rem); font-weight: 800; max-width: 17ch; }
+    .hero h1 em { font-style: normal; color: #bfdbfe; }
+    .hero p { margin-top: 14px; font-size: 1.1rem; color: #dbeafe; max-width: 54ch; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+    .hero-facts li { padding: 7px 14px; border: 1px solid #ffffff40; border-radius: 30px; background: #ffffff14; font-size: .88rem; font-weight: 600; }
+    .lift { position: relative; margin-top: -84px; padding: 22px; border: 1px solid var(--hair); border-radius: 20px; background: var(--page); box-shadow: 0 24px 60px -28px #172a6e73; }
+    .lift .cmp-head { margin-bottom: 16px; }
+    .answer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: #173a9c; color: #fff; }
+    .answer p { font-size: clamp(1.1rem, 2.2vw, 1.35rem); font-weight: 700; letter-spacing: -.015em; }
+    .answer .button { border-color: #fff; background: #fff; color: #173a9c; }
+
+    .avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--c); color: #fff; font-size: .82rem; font-weight: 700; letter-spacing: .02em; }
+    .who { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; min-width: 0; }
+    .who b { line-height: 1.25; }
+    .col-0 { --c: #2563eb; } .col-1 { --c: #0e7490; } .col-2 { --c: #6d28d9; }
+    .amount { display: block; }
+    .meter { display: flex; height: 8px; margin-top: 7px; border-radius: 4px; overflow: hidden; background: var(--hair); }
+    .meter i { background: var(--c); } .meter i + i { opacity: .42; }
+    .best { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 20px; background: #dcfce7; color: #14532d; font-size: .76rem; font-weight: 700; }
+    .is-total .total { color: var(--ink); }
+    .key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; color: var(--muted); font-size: .82rem; }
+    .key i { display: inline-block; width: 14px; height: 8px; margin-right: 6px; border-radius: 4px; background: var(--blue); }
+    .key i + i { margin: 0; } .key i.soft { opacity: .42; }
+
+    .subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+    .subject { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 22px; border: 1px solid var(--hair); border-radius: 18px; background: var(--tint); text-align: left; }
+    .subject svg { width: 46px; height: 46px; padding: 10px; border-radius: 14px; background: var(--blue); color: #fff; }
+    .subject strong { font-size: 1.2rem; letter-spacing: -.015em; }
+    .subject span { color: var(--muted); font-size: .92rem; }
+    .subject b { margin-top: auto; padding-top: 8px; color: var(--blue-ink); font-size: .9rem; }
+    .subject:hover { border-color: var(--blue); }
+    .card .pair > span { flex-wrap: wrap; gap: 2px 12px; }
+    .card .pair .meter { flex-basis: 100%; margin: 0 0 6px; }
+    .entry h1 { font-weight: 800; }
+    .verdict-banner { padding: clamp(22px, 4vw, 34px); border-radius: 20px; background: radial-gradient(120% 160% at 90% 0%, #3b82f6 0%, #2563eb 36%, #173a9c 100%); color: #fff; margin-bottom: 26px; }
+    .verdict-banner .lede { color: #dbeafe; }
+    .verdict-banner .button { background: transparent; border-color: #ffffff80; color: #fff; }
+    .verdict-banner .button:hover { background: #ffffff1f; }
+    .verdict-banner .button--go { background: #fff; border-color: #fff; color: #173a9c; }
+    .verdict-banner .button--go:hover { background: #dbeafe; }
+    .verdict-banner .link { color: #fff; }
+    .verdict-banner :focus-visible { outline-color: #fff; }
+    .cmp .name { height: 100%; display: flex; align-items: center; gap: 10px; border-top: 4px solid var(--c); }
+    .rows, .cmp-body, .card { box-shadow: 0 8px 24px -20px #172a6e59; }
+    .button--go { box-shadow: 0 8px 18px -10px #2563ebcc; }
+    #sim-cards-grid .cmp-head { align-items: stretch; }
+    @media (max-width: 700px) {
+      .hero { padding: 32px 0 108px; }
+      .lift { padding: 12px; }
+      .lift .cmp-head > .pick { grid-column: 1 / -1; }
+      .who .avatar { width: 30px; height: 30px; border-radius: 9px; font-size: .7rem; }
+      .cmp .name { flex-direction: column; align-items: flex-start; gap: 6px; }
     }
     @media (prefers-reduced-motion: no-preference) {
-      .button, .card, .choice, .nav-box { transition: background-color .15s, border-color .15s; }
-      .bar i { transition: width .3s ease-out; }
+      .card, .subject { transition: transform .18s, border-color .18s, box-shadow .18s; }
+      button.card:hover, .subject:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -22px #172a6e8c; }
+      .meter i { animation: grow .5s ease-out both; transform-origin: left; }
+      @keyframes grow { from { transform: scaleX(0); } }
     }
-    .city-tag a { display: block; padding: 8px; border-radius: 30px; background: #14261b; color: #f4f6ee; font-weight: 600; text-align: center; text-decoration: none; }
-    .stream-pick[aria-expanded="true"] { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: var(--accent); }
-    #colleges { scroll-margin-top: 12px; }
-    .degree { margin: 34px 0 12px; font-size: 1.5rem; }
-    .blocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
-    .block { display: flex; flex-direction: column; gap: 2px; padding: 16px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-top: 4px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 7%, transparent); color: inherit; text-decoration: none; }
-    .block strong { font-size: 1.08rem; line-height: 1.3; }
-    .block .where { font-size: .85rem; opacity: .72; }
-    .block .fee { min-height: 2.1rem; margin-top: 8px; font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .block .go { margin-top: auto; font-size: .86rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-    .block:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
-    @media (max-width: 600px) { .blocks { grid-template-columns: 1fr 1fr; } .block { padding: 12px; } .block strong { font-size: .95rem; } .block .fee { font-size: 1.1rem; } }
+
+    /* Head to head, and a different shade for each part of the page */
+    .hero h1 { max-width: 20ch; }
+    .vs { display: grid; place-items: center; justify-self: center; align-self: center; width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #6d28d9); color: #fff; font-size: 1.5rem; font-weight: 800; font-style: italic; box-shadow: 0 0 0 8px var(--tint), 0 10px 24px -8px #4c1d9599; }
+    .lift .pick { padding: 14px; border-radius: 14px; border-top: 5px solid var(--c); background: color-mix(in srgb, var(--c) 9%, var(--page)); }
+    .stream-science { --s: #2563eb; } .stream-commerce { --s: #0f766e; } .stream-arts { --s: #6d28d9; }
+    .subject[data-stream] { border: 1px solid color-mix(in srgb, var(--s) 30%, var(--page)); border-top: 6px solid var(--s); background: color-mix(in srgb, var(--s) 10%, var(--page)); }
+    .subject[data-stream] svg { background: var(--s); }
+    .subject[data-stream] b { color: var(--s); }
+    .subject[data-stream][aria-expanded="true"] { background: color-mix(in srgb, var(--s) 20%, var(--page)); box-shadow: 0 0 0 2px var(--s); }
+    :root[data-theme=dark] .subject[data-stream] b { color: color-mix(in srgb, var(--s) 45%, #fff); }
+    .panel { margin-top: 18px; padding: 24px; border-radius: 20px; background: color-mix(in srgb, var(--s) 8%, var(--page)); scroll-margin-top: 12px; }
+    .degrees { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    .degrees button { display: flex; flex-direction: column; align-items: flex-start; padding: 10px 18px; border: 2px solid color-mix(in srgb, var(--s) 35%, var(--page)); border-radius: 12px; background: var(--page); font-weight: 700; text-align: left; }
+    .degrees button span { font-size: .78rem; font-weight: 500; color: var(--muted); }
+    .degrees button[aria-pressed="true"] { border-color: var(--s); background: var(--s); color: #fff; }
+    .degrees button[aria-pressed="true"] span { color: #fff; }
+    .colleges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; margin-top: 16px; }
+    .college { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--hair); border-top: 5px solid var(--s); border-radius: 14px; background: var(--page); }
+    .college-top { display: flex; align-items: center; gap: 12px; }
+    .college-top .avatar { --c: var(--s); }
+    .college h4 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+    .college-course { margin: 0; color: var(--muted); font-size: .9rem; }
+    .college-fee { margin: 0; font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; }
+    .college-fee span { display: block; color: var(--muted); font-size: .78rem; font-weight: 500; letter-spacing: 0; }
+    .college ul { margin: 0; padding-left: 18px; font-size: .86rem; line-height: 1.55; }
+    .college-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; }
+    .college-foot a { font-weight: 700; font-size: .9rem; }
+    @media (max-width: 700px) {
+      .lift .cmp-head > .vs { display: grid; width: 52px; height: 52px; font-size: 1.1rem; margin: 2px auto; grid-column: 1 / -1; order: 1; }
+      .lift .cmp-head > .pick.col-1 { order: 2; }
+      .panel { padding: 14px; }
+    }
   </style>
 </head>
 <body>
   <header class="site-head">
     <div class="wrap top">
-      <button class="brand" onclick="goToStep(1)" aria-label="CollegeClash home">
-        <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M3 21v-8h8v8zM13 21V11h8v10z" fill="var(--brand)"/><path d="M3 12V9h8v3zM13 10V3h8v7z" fill="var(--rust-fill)"/></svg>
-        CollegeClash
-      </button>
+      <button class="brand" onclick="goToStep(1)" aria-label="CollegeClash home">College<b>Clash</b></button>
       <nav class="nav" aria-label="Tools">
+        <button class="nav-link" onclick="openDrawer('scholarships')">Scholarships</button>
         <button class="nav-link" onclick="openDrawer('profile')">Profile</button>
+        <button class="nav-link" onclick="openDrawer('saved')">Saved <span id="saved-count-pill" class="num">0</span></button>
         <select id="global-currency-select" class="nav-box" onchange="setDisplayCurrency(this.value)" aria-label="Display currency">
           <option value="INR">INR (₹)</option>
           <option value="LOCAL">Local currency</option>
@@ -256,44 +294,53 @@
 
   <!-- STEP 1: HOME -->
   <main id="screen-1" class="screen">
-    <section class="city" aria-label="What each degree costs, drawn as a city">
-      <canvas id="city-canvas" role="img" aria-label="A city where every building is a degree programme. Pale floors are the tuition in the brochure. Orange floors are the costs it leaves out."></canvas>
-      <div class="wrap city-inner">
-        <div class="city-copy">
-          <h1>The brochure is not the bill.</h1>
-          <p>Each building is a real degree. Taller costs more.</p>
-        </div>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Put two colleges <em>head to head</em></h1>
+        <p>CollegeClash adds up tuition, hostel, food and deposits, so you can see which college really costs less.</p>
+        <ul id="hero-facts" class="hero-facts"></ul>
       </div>
-      <div class="city-bar-wrap">
-        <div class="wrap city-bar">
-          <div class="city-key"><span><i></i>Brochure tuition</span><span><i class="is-gap"></i>Left out</span><span>Drag to turn, tap a building</span></div>
-          <div class="switch" role="group" aria-label="Which price the buildings show">
-            <button id="city-brochure" aria-pressed="false" onclick="setCityView(0)">Brochure price</button>
-            <button id="city-real" aria-pressed="true" onclick="setCityView(1)">Real bill</button>
-          </div>
-        </div>
-      </div>
-      <div id="city-tag" class="city-tag hidden"></div>
     </section>
-
     <div class="wrap">
+      <div class="lift">
+        <div class="cmp">
+          <div class="cmp-row cmp-head">
+            <span class="vs" aria-hidden="true">VS</span>
+            <div class="pick col-0"><div class="who"><span id="home-a-avatar" class="avatar"></span><b>First college</b></div><input id="home-a" list="program-list" type="text" autocomplete="off" aria-label="First program, type to search" onfocus="openHomeSearch(0)" onblur="closeHomeSearch(0)" oninput="setHomePick(0, this.value)" /><span id="home-a-sub" class="sub"></span></div>
+            <div class="pick col-1"><div class="who"><span id="home-b-avatar" class="avatar"></span><b>Second college</b></div><input id="home-b" list="program-list" type="text" autocomplete="off" aria-label="Second program, type to search" onfocus="openHomeSearch(1)" onblur="closeHomeSearch(1)" oninput="setHomePick(1, this.value)" /><span id="home-b-sub" class="sub"></span></div>
+            <datalist id="program-list"></datalist>
+          </div>
+          <div id="home-table" class="cmp-body" role="table" aria-live="polite"></div>
+        </div>
+        <p class="key"><span><i></i>Brochure tuition</span><span><i class="soft"></i>What comes on top</span></p>
+        <div class="answer">
+          <p id="home-answer" aria-live="polite"></p>
+          <button class="button" onclick="launchFromHome()">See full comparison</button>
+        </div>
+      </div>
+
       <section class="section" id="subjects">
-        <div class="section-head"><h2>What do you want to study?</h2></div>
-        <div class="cards">
-          <button onclick="showStream('science')" class="card card--subject stream-pick" data-stream="science" aria-expanded="false" style="--accent:#56798c">
-            <h3>Science &amp; Tech</h3>
-            <p>B.Tech · BCA · B.Arch</p>
+        <div class="section-head"><h2>Pick your stream</h2></div>
+        <div class="subjects">
+          <button onclick="showStream('science')" class="subject stream-science" data-stream="science" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>
+            <strong>Science &amp; Tech</strong><span>Engineering, computing and architecture, from India to Korea. Watch for hostel places and yearly fee rises.</span><b>Choose a degree →</b>
           </button>
-          <button onclick="showStream('commerce')" class="card card--subject stream-pick" data-stream="commerce" aria-expanded="false" style="--accent:#7b9650">
-            <h3>Commerce &amp; Management</h3>
-            <p>BBA · B.Com · CA · IPM</p>
+          <button onclick="showStream('commerce')" class="subject stream-commerce" data-stream="commerce" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-4 3 3 5-6"/></svg>
+            <strong>Commerce &amp; Management</strong><span>Business, economics and five-year MBA courses, plus CA, CS and CFA, which you can study without a campus.</span><b>Choose a degree →</b>
           </button>
-          <button onclick="showStream('arts')" class="card card--subject stream-pick" data-stream="arts" aria-expanded="false" style="--accent:#86689a">
-            <h3>Arts, Humanities &amp; Law</h3>
-            <p>Law · Liberal arts · Psychology</p>
+          <button onclick="showStream('arts')" class="subject stream-arts" data-stream="arts" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 006 0zM19 7l-3 6a3 3 0 006 0z"/></svg>
+            <strong>Arts, Humanities &amp; Law</strong><span>Five-year law degrees and broad liberal arts courses, where you often choose your major later.</span><b>Choose a degree →</b>
           </button>
         </div>
-        <div id="colleges" aria-live="polite"></div>
+        <div id="colleges"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>Popular clashes</h2><p class="fine">More countries to come.</p></div>
+        <div id="featured-clashes-grid" class="cards"></div>
       </section>
     </div>
   </main>
@@ -301,19 +348,17 @@
   <!-- STEP 2: DEGREE -->
   <main id="screen-2" class="screen wrap hidden">
     <div class="entry">
-      <span class="kicker" id="degree-stream-subtitle"></span>
-      <h1>Pick a degree</h1>
+      <h1>Which degree in <span id="degree-stream-subtitle"></span>?</h1>
       <p class="lede">Each one keeps its real length, so a three-year degree and a five-year one are never compared as if they were the same.</p>
     </div>
-    <div id="degrees-grid" class="cards"></div>
+    <div id="degrees-grid" class="rows"></div>
   </main>
 
   <!-- STEP 3: COUNTRIES -->
   <main id="screen-3" class="screen wrap hidden">
     <div class="entry">
-      <span class="kicker" id="country-subtitle"></span>
       <h1>Where would you go?</h1>
-      <p class="lede">Choose one country, or several to compare offers across borders.</p>
+      <p class="lede"><span id="country-subtitle"></span> is taught in these countries. Pick one, or several to compare across borders.</p>
     </div>
     <div id="countries-grid" class="choices"></div>
     <div class="row">
@@ -325,24 +370,25 @@
   <!-- STEP 4: PROGRAMS -->
   <main id="screen-4" class="screen wrap hidden">
     <div class="entry">
-      <span class="kicker" id="contenders-subtitle"></span>
-      <h1>Choose two or three</h1>
-      <p class="lede">Each card is one program, so you can also compare two from the same university.</p>
+      <h1>Pick two or three to clash</h1>
+      <p id="contenders-subtitle" class="lede"></p>
       <div class="row" style="margin-top:18px">
-        <span id="college-count-badge" class="chip" aria-live="polite">0 of 3 selected</span>
+        <span id="college-count-badge" class="fine" aria-live="polite">0 of 3 selected</span>
         <button onclick="goToStep(3)" class="link">Edit countries</button>
       </div>
+      <div class="field" style="margin-top:16px;max-width:460px"><label for="program-search">Search these programs</label><input id="program-search" type="search" autocomplete="off" oninput="renderContenders()" placeholder="College, degree or city" /></div>
     </div>
     <div id="colleges-list-grid" class="cards" style="padding-bottom:70px"></div>
     <div id="step4-cta-bar" class="dock hidden">
-      <button onclick="launchArena()" class="button button--lime"><span id="step4-cta-text">Clash them</span> →</button>
+      <button onclick="launchArena()" class="button"><span id="step4-cta-text">Clash them</span></button>
     </div>
   </main>
 
   <!-- STEP 5: THE CLASH -->
   <main id="screen-5" class="screen wrap hidden">
-    <div class="entry" style="border:0;margin-bottom:0">
-      <h1 id="sim-college-names"></h1>
+    <div class="verdict-banner">
+      <h1 id="verdict"></h1>
+      <p id="sim-college-names" class="lede"></p>
       <div class="row" style="margin-top:22px">
         <button onclick="attemptProtectedAction('save')" class="button button--go">Save clash</button>
         <button onclick="attemptProtectedAction('download')" class="button">Download as image</button>
@@ -351,22 +397,14 @@
       </div>
     </div>
 
-    <div id="verdict-strip" class="verdict"></div>
+    <div id="sim-cards-grid" class="cmp"></div>
 
     <section class="section">
       <div class="section-head"><div>
-        <h2>What the brochure leaves out</h2>
-        <p>Bars share one scale. Green is brochure tuition, orange is everything on top of it.</p>
+        <h2>Brochure price vs what you pay</h2>
+        <p>Grey is brochure tuition. Blue is what comes on top.</p>
       </div></div>
       <div id="shock-index-grid"></div>
-    </section>
-
-    <section class="section">
-      <div class="section-head"><div>
-        <h2>Change the details</h2>
-        <p>Every number on this page updates as you choose.</p>
-      </div></div>
-      <div id="sim-cards-grid" class="setup"></div>
     </section>
 
     <section class="section">
@@ -380,16 +418,14 @@
           <button id="btn-mode-yr" onclick="setChartMode('annual')" aria-pressed="false">Each year</button>
         </div>
       </div>
-      <div class="panel">
-        <div class="chart-box"><canvas id="mainCostChart" role="img" aria-label="Line chart of cost by year for each program"></canvas></div>
-        <p id="fx-chart-note" class="fine hidden" style="margin-top:12px">These programs charge in different currencies, so the chart converts them all to rupees. The rest of the page stays in local currency.</p>
-      </div>
+      <div class="chart-box"><canvas id="mainCostChart" role="img" aria-label="Line chart of cost by year for each program"></canvas></div>
+      <p id="fx-chart-note" class="fine hidden" style="margin-top:12px">These programs charge in different currencies, so the chart converts them all to rupees.</p>
     </section>
 
     <section class="section">
       <div class="section-head">
         <div>
-          <h2>Share it</h2>
+          <h2>Send it to your parents</h2>
           <p>A plain-text version for WhatsApp or your notes.</p>
         </div>
         <button onclick="copySummaryToClipboard()" class="button"><span id="copy-btn-text">Copy summary</span></button>
@@ -990,8 +1026,8 @@
     let pendingProtectedAction = null;
     let activeFlagProgId = null;
 
-    // Line colours for up to three programs, readable on each theme's paper.
-    const SERIES = { light: ['#2f7d4f', '#b5760f', '#7b4b94'], dark: ['#8fcf98', '#e8b95c', '#c79ae0'] };
+    // Chart line colours, one per program.
+    const SERIES = { light: ['#2563eb', '#0e7490', '#6d28d9'], dark: ['#8ab4ff', '#22d3ee', '#c4b5fd'] };
     const seriesColor = (idx, theme = document.documentElement.dataset.theme) => SERIES[theme === 'dark' ? 'dark' : 'light'][idx % 3];
     const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -999,7 +1035,7 @@
     function syncThemeControls() {
       const dark = document.documentElement.dataset.theme === 'dark';
       document.getElementById('theme-toggle').textContent = dark ? 'Light mode' : 'Dark mode';
-      document.querySelector('meta[name=theme-color]').content = cssVar('--paper');
+      document.querySelector('meta[name=theme-color]').content = cssVar('--page');
     }
 
     function toggleTheme() {
@@ -1030,6 +1066,237 @@
       const extra = Math.max(0, calc.shockGapINR);
       const pct = v => `${(v / maxINR * 100).toFixed(2)}%`;
       return `<div class="bar" aria-hidden="true"><i style="width:${pct(gross - extra)}"></i><i style="width:${pct(extra)}"></i></div>`;
+    }
+
+    // The bill split into lines, at the midpoint of each range. The lines add up to calc.netMid.
+    function itemize(prog, calc) {
+      const { cfg } = calc;
+      const q = prog.quotas[cfg.quota] || Object.values(prog.quotas)[0];
+      const h = prog.housing[cfg.housing] || Object.values(prog.housing)[0];
+      const m = prog.mess[cfg.mess] || Object.values(prog.mess)[0];
+      const mid = r => (r.min + r.max) / 2;
+      let tuition = 0, hostel = 0, food = 0;
+      for (let yr = 1; yr <= Math.ceil(prog.years); yr++) {
+        const share = Math.min(1, prog.years - (yr - 1));
+        tuition += share * (q.yearly ? q.yearly[Math.min(yr, q.yearly.length) - 1] : mid(q) * Math.pow(1 + (prog.annualHike || 0) / 100, yr - 1));
+        hostel += share * mid(yr === 1 ? h.year1 : h.annual);
+        food += share * mid(m);
+      }
+      const rise = tuition - calc.brochureTotal;
+      return [
+        { label: 'Brochure tuition', value: calc.brochureTotal, kind: '' },
+        { label: 'Tuition changes', value: rise, kind: rise >= 0 ? 'extra' : 'off' },
+        { label: 'Hostel or rent', value: hostel, kind: 'extra' },
+        { label: 'Food and living', value: food, kind: 'extra' },
+        { label: 'Deposits', value: prog.cautionDeposit || 0, kind: 'extra' },
+        { label: 'Scholarship', value: -tuition * (Number(cfg.waiver) || 0) / 100, kind: 'off' },
+        { label: 'Stipend', value: calc.netMid - calc.grossMid, kind: 'off' }
+      ].filter((line, i) => i === 0 || Math.round(Math.abs(line.value)) > 0);
+    }
+
+    const LINE_ORDER = ['Brochure tuition', 'Tuition changes', 'Hostel or rent', 'Food and living', 'Deposits', 'Scholarship', 'Stipend'];
+
+    const tableRow = (label, cells, cls = '') =>
+      `<div class="cmp-row ${cls}" role="row"><span class="cmp-label" role="rowheader">${label}</span>${cells.map(c => `<div role="cell">${c}</div>`).join('')}</div>`;
+
+    const initials = p => {
+      const words = p.uni.replace(/\(.*?\)/g, '').replace(/[^A-Za-z. ]/g, '').trim().split(/\s+/);
+      return /^[A-Z]{2,}$/.test(words[0]) ? words[0].slice(0, 5) : words.slice(0, 2).map(w => w[0]).join('');
+    };
+
+    // Total as a bar on a shared scale: solid is brochure tuition, faded is the rest.
+    function meter(p, c, maxINR, idx) {
+      const total = c.netMidINR;
+      const base = Math.min(total, convertAmount(c.brochureTotal, p.currency, 'INR'));
+      return `<span class="meter col-${idx}" aria-hidden="true"><i style="width:${base / maxINR * 100}%"></i><i style="width:${(total - base) / maxINR * 100}%"></i></span>`;
+    }
+
+    // Cost lines and the total, one cell per program. A line shows if any program has it.
+    function costRows(calcs) {
+      const bills = calcs.map(({ p, c }) => itemize(p, c));
+      const rows = LINE_ORDER.filter(label => label === 'Food and living' || bills.some(b => b.some(l => l.label === label))).map(label =>
+        tableRow(label, calcs.map(({ p }, i) => {
+          const line = bills[i].find(l => l.label === label);
+          if (!line) return label === 'Food and living' ? '<span class="sub">In hostel fee</span>' : '<span class="sub">None</span>';
+          const sign = line.value < 0 ? '−' : line.kind === 'extra' && label === 'Tuition changes' ? '+' : '';
+          return sign + formatForProg(Math.abs(line.value), p.currency, true);
+        })));
+      const lengths = new Set(calcs.map(({ p }) => p.years));
+      const max = Math.max(...calcs.map(({ c }) => c.netMidINR));
+      const min = Math.min(...calcs.map(({ c }) => c.netMidINR));
+      rows.push(tableRow(lengths.size > 1 ? 'Total for the course' : `Total for ${calcs[0].p.years} years`,
+        calcs.map(({ p, c }, i) => `<span class="total amount">${formatForProg(c.netMid, p.currency, true)}</span>
+          ${meter(p, c, max, i)}
+          ${c.netMidINR === min && max - min > max * 0.01 ? '<span class="best">Costs least</span>' : ''}`), 'is-total'));
+      return rows.join('');
+    }
+
+    // One plain sentence on who is cheaper, in a currency both programs can be read in.
+    function verdictText(calcs) {
+      const plain = ({ p }) => {
+        const idx = calcs.findIndex(x => x.p === p);
+        if (blindMode) return shortName(p, idx);
+        const uni = p.uni.replace(/ \(.*\)/, '');
+        return calcs.filter(x => x.p.uni === p.uni).length > 1 ? `${uni} ${p.program}` : uni;
+      };
+      const ranked = [...calcs].sort((a, b) => a.c.netMidINR - b.c.netMidINR);
+      const low = ranked[0], high = ranked[ranked.length - 1];
+      const diff = high.c.netMidINR - low.c.netMidINR;
+      if (diff < high.c.netMidINR * 0.01) return `${plain(low)} and ${plain(high)} cost about the same.`;
+      const same = calcs.every(({ p }) => p.currency === low.p.currency);
+      const curr = displayCurrency !== 'LOCAL' ? displayCurrency : same ? low.p.currency : 'INR';
+      return `${plain(low)} costs ${formatValue(convertAmount(diff, 'INR', curr), curr, true)} less than ${plain(high)}.`;
+    }
+
+    let homePicks = ['hku-beng', 'ntu-beng'];
+
+    const searchLabel = p => `${p.uni}, ${p.program}`;
+    const homeInput = i => document.getElementById(i ? 'home-b' : 'home-a');
+    const homeProgram = i => PROGRAMS_DB.find(p => p.id === homePicks[i]);
+
+    // Each college's own page for each degree. A missing entry means no such page was found.
+    const PAGES = {
+      'bits-pilani-be': { btech: 'https://admissions.bits-pilani.ac.in/FD/FD.html' },
+      'vit-vellore-btech': { btech: 'https://vit.ac.in/engineering-programmes-vellore-campus', bca: 'https://vit.ac.in/all-courses/ug/bsc-computer-science-and-bca' },
+      'mit-manipal-btech': { btech: 'https://www.manipal.edu/mit/program-list/btech.html', barch: 'https://www.manipal.edu/msap/program-list/barch.html' },
+      'thapar-btech': { btech: 'https://www.thapar.edu/programmes' },
+      'srm-btech': { btech: 'https://www.srmist.edu.in/admission-india/engineering/', bca: 'https://www.srmist.edu.in/department/department-of-computer-applications/', barch: 'https://www.srmist.edu.in/program/b-arch-bachelor-of-architecture/' },
+      'hku-beng': { btech: 'https://ugadmissions.engg.hku.hk/academics-overview/' },
+      'hku-bba': { bba: 'https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-business-administration', econ: 'https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-economics-bachelor-of-economics-and-finance' },
+      'hkust-stem': { btech: 'https://join.hkust.edu.hk/our-programs/school-of-engineering', bba: 'https://join.hkust.edu.hk/our-programs/school-of-business-and-management' },
+      'cuhk-prog': { btech: 'https://www.erg.cuhk.edu.hk/erg/DegreeProgrammes', bba: 'https://ibba.bschool.cuhk.edu.hk/', liberal: 'https://www.arts.cuhk.edu.hk/web/programme-finder' },
+      'ntu-beng': { btech: 'https://www.ntu.edu.sg/engineering/coe-programmes/undergraduate' },
+      'ntu-rep': { btech: 'https://www.ntu.edu.sg/admissions/undergraduate/undergraduate-programme/renaissance-engineering-programme-(rep)' },
+      'ntu-biz': { bba: 'https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/home' },
+      'nus-eng': { btech: 'https://cde.nus.edu.sg/undergraduate/programmes/', barch: 'https://cde.nus.edu.sg/arch/programmes/bachelor-of-arts-in-architecture/' },
+      'utokyo-peak': { liberal: 'https://peak.c.u-tokyo.ac.jp/courses/index.html' },
+      'kaist-bs': { btech: 'https://admission.kaist.ac.kr/intl-undergraduate/before/sub01', bba: 'https://btm.kaist.ac.kr/en/index.do?menuSeq=3475' },
+      'nmims-bba': { bba: 'https://npat.nmims.edu/commerce.php', econ: 'https://npat.nmims.edu/commerce.php' },
+      'christ-bba': { bba: 'https://christuniversity.in/courses/NTYz', econ: 'https://christuniversity.in/courses/NTUz', psych: 'https://christuniversity.in/courses/NTU4' },
+      'scms-pune-bba': { bba: 'https://scmspune.ac.in/programmes' },
+      'sju-bcom': { bba: 'https://www.sju.edu.in/school-of-business/department-of-management/bachelor-of-business-administration', econ: 'https://www.sju.edu.in/school-of-business/department-of-commerce/bachelor-of-commerce' },
+      'icai-ca': { 'pro-cert': 'https://www.icai.org/students.shtml' },
+      'icsi-cs': { 'pro-cert': 'https://www.icsi.edu/students/become-a-cs' },
+      'cfa-program': { 'pro-cert': 'https://www.cfainstitute.org/programs/cfa-program' },
+      'iim-indore-ipm': { 'ipm-mba': 'https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/', bba: 'https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/' },
+      'ashoka-ba': { liberal: 'https://www.ashoka.edu.in/programme/majors/', econ: 'https://www.ashoka.edu.in/programme/undergraduate-in-economics-2/', psych: 'https://www.ashoka.edu.in/programme/undergraduate-programme-in-psychology/' },
+      'flame-ba': { liberal: 'https://www.flame.edu.in/academics/ug', econ: 'https://www.flame.edu.in/academics/ug/program-structure/major-minor-combinations', psych: 'https://www.flame.edu.in/academics/ug/program-structure/major-minor-combinations', bba: 'https://www.flame.edu.in/academics/schools-departments/flame-school-of-business' },
+      'jgu-ballb': { ballb: 'https://jgu.edu.in/jgls/ba-llb-hons/', liberal: 'https://jgu.edu.in/jslh/admissions/bahons-in-liberal-arts-humanities' },
+      'sls-pune-ballb': { ballb: 'https://www.symlaw.ac.in/program-offered.php' },
+      'nliu-ballb': { ballb: 'https://nliu.ac.in/b-a-ll-b-hons/' }
+    };
+
+    // The fee on file belongs to one course, so it is only shown under degrees it covers.
+    const FEE_DOES_NOT_COVER = {
+      'vit-vellore-btech': ['bca'], 'mit-manipal-btech': ['barch'], 'srm-btech': ['bca', 'barch'], 'christ-bba': ['psych']
+    };
+
+    let openStream = null;
+    let openDegree = null;
+
+    const hasPage = (p, degId) => PAGES[p.id] && PAGES[p.id][degId];
+
+    function collegeCard(p, degId) {
+      // Facts and fees on file describe one course, so other degrees only get the link.
+      const covered = !(FEE_DOES_NOT_COVER[p.id] || []).includes(degId);
+      const c = calculateProgram(p);
+      const picked = homePicks.includes(p.id);
+      return `
+        <article class="college">
+          <div class="college-top"><span class="avatar">${initials(p)}</span><div><h4>${p.uni}</h4><span class="sub">${p.city}</span></div></div>
+          ${covered ? `
+          <p class="college-course">${p.program} · ${p.years} years</p>
+          <p class="college-fee">${formatForProg(c.netMid > 0 ? c.netMid : c.grossMid, p.currency, true)}<span>full course, about</span></p>
+          <ul><li>${p.traps.housing}</li><li>${p.traps.fee}</li><li>${p.traps.bond}</li></ul>`
+          : `<p class="college-course">We have not checked fees for this course yet.</p>`}
+          <div class="college-foot">
+            <a href="${PAGES[p.id][degId]}" target="_blank" rel="noopener">College page ↗</a>
+            ${covered ? `<button class="button" onclick="addToClash('${p.id}')" ${picked ? 'disabled' : ''}>${picked ? 'In the clash' : 'Add to clash'}</button>` : ''}
+          </div>
+        </article>`;
+    }
+
+    function renderColleges() {
+      document.querySelectorAll('[data-stream]').forEach(el => el.setAttribute('aria-expanded', el.dataset.stream === openStream));
+      const box = document.getElementById('colleges');
+      if (!openStream) { box.innerHTML = ''; return; }
+      const degrees = DEGREE_CATALOG[openStream].filter(d => PROGRAMS_DB.some(p => hasPage(p, d.id)));
+      const deg = degrees.find(d => d.id === openDegree);
+      const list = deg ? PROGRAMS_DB.filter(p => hasPage(p, deg.id))
+        .sort((x, y) => calculateProgram(x).netMidINR - calculateProgram(y).netMidINR) : [];
+      box.className = `panel stream-${openStream}`;
+      box.innerHTML = `
+        <h3>Which degree do you want?</h3>
+        <div class="degrees">${degrees.map(d => `<button aria-pressed="${d.id === openDegree}" onclick="showDegree('${d.id}')">${d.title}<span>${PROGRAMS_DB.filter(p => hasPage(p, d.id)).length} colleges</span></button>`).join('')}</div>
+        ${deg ? `<p class="fine">${deg.desc}. ${deg.yearsLabel.toLowerCase()}.</p><div class="colleges">${list.map(p => collegeCard(p, deg.id)).join('')}</div>` : ''}`;
+    }
+
+    function showStream(key) {
+      openStream = openStream === key ? null : key;
+      openDegree = null;
+      renderColleges();
+      if (openStream) document.getElementById('colleges').scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto', block: 'nearest' });
+    }
+
+    function showDegree(id) {
+      openDegree = id;
+      renderColleges();
+    }
+
+    // The newest pick takes the older side of the clash.
+    function addToClash(id) {
+      if (homePicks.includes(id)) return;
+      homePicks = [homePicks[1], id];
+      renderHome();
+      renderColleges();
+      document.querySelector('.lift').scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto' });
+    }
+
+    function renderHome() {
+      document.getElementById('program-list').innerHTML = PROGRAMS_DB.map(p => `<option value="${searchLabel(p)}">${COUNTRIES[p.country].label}</option>`).join('');
+      blindMode = false;
+      const calcs = [0, 1].map(i => ({ p: homeProgram(i), c: calculateProgram(homeProgram(i)) }));
+      document.getElementById('home-table').innerHTML = costRows(calcs);
+      document.getElementById('home-answer').textContent = verdictText(calcs);
+      const count = new Set(PROGRAMS_DB.map(p => p.country)).size;
+      document.getElementById('hero-facts').innerHTML = [`${PROGRAMS_DB.length} programs`, `${count} countries`, 'Official fee links on every comparison'].map(f => `<li>${f}</li>`).join('');
+      calcs.forEach(({ p }, i) => {
+        document.getElementById(`home-${i ? 'b' : 'a'}-avatar`).textContent = initials(p);
+        homeInput(i).value = searchLabel(p);
+        document.getElementById(`home-${i ? 'b' : 'a'}-sub`).textContent = `${p.years} years · ${feeYear(p)}`;
+      });
+    }
+
+    // Empty the box on focus so typing searches every program; leaving without a match puts the old one back.
+    function openHomeSearch(i) {
+      homeInput(i).value = '';
+      homeInput(i).placeholder = 'Type a college or degree';
+    }
+
+    function closeHomeSearch(i) {
+      homeInput(i).value = searchLabel(homeProgram(i));
+    }
+
+    function setHomePick(i, text) {
+      const match = PROGRAMS_DB.find(p => searchLabel(p) === text);
+      if (!match) return;
+      if (match.id === homePicks[1 - i]) return showToast('That one is already on the other bill');
+      homePicks[i] = match.id;
+      renderHome();
+      renderColleges();
+    }
+
+    function launchFromHome() {
+      selectedPrograms = [...homePicks];
+      const progs = getActivePrograms();
+      // Point the earlier steps at a degree these programs share, so going back makes sense.
+      const degrees = Object.entries(DEGREE_CATALOG).flatMap(([stream, list]) => list.map(deg => ({ stream, deg })));
+      const fits = ({ deg }) => progs.filter(p => p.degreeIds.includes(deg.id)).length;
+      const best = degrees.sort((a, b) => fits(b) - fits(a))[0];
+      selectedStream = best.stream;
+      selectedDegree = best.deg;
+      selectedCountries = [...new Set(progs.map(p => p.country))];
+      launchArena();
     }
 
     function safeLoad(key, fallback) {
@@ -1094,7 +1361,7 @@
       }
       if (compact && Math.abs(amount) >= 1000000) return `${sym}${(amount / 1000000).toFixed(2)}M`;
       if (compact && Math.abs(amount) >= 1000) {
-        return `${sym}${(amount / 1000).toFixed(1)}k`;
+        return `${sym}${(amount / 1000).toFixed(1).replace('.0', '')}k`;
       }
       return `${sym}${Math.round(amount).toLocaleString('en-US')}`;
     }
@@ -1109,7 +1376,7 @@
       renderColleges();
       if (currentStep === 4) renderContenders();
       if (currentStep === 5) renderArena();
-      if (currentStep === 1) refreshCity();
+      if (currentStep === 1) renderHome();
       renderFeaturedClashes();
       showToast(val === 'LOCAL' ? 'Showing local currencies' : `Showing prices in ${val}`);
     }
@@ -1130,7 +1397,7 @@
       const trail = ['Home', STREAM_TITLES[selectedStream], selectedDegree.title, 'Programs', 'Clash'].slice(0, currentStep);
       el.innerHTML = trail.map((label, i) => i === trail.length - 1
         ? `<span aria-current="step">${label}</span>`
-        : `<button onclick="goToStep(${i + 1})">${label}</button><span aria-hidden="true">/</span>`).join('');
+        : `<button onclick="goToStep(${i + 1})">${label}</button>`).join('');
     }
 
     function goToStep(step) {
@@ -1139,10 +1406,13 @@
         document.getElementById(`screen-${n}`).classList.toggle('hidden', n !== step);
       });
       renderCrumbs();
-      if (step === 1) refreshCity();
+      if (step === 1) renderHome();
       if (step === 2) renderDegrees();
       if (step === 3) renderCountries();
-      if (step === 4) renderContenders();
+      if (step === 4) {
+        document.getElementById('program-search').value = '';
+        renderContenders();
+      }
       if (step === 5) renderArena();
       window.scrollTo(0, 0);
     }
@@ -1151,31 +1421,18 @@
       goToStep(4);
     }
 
-    function duelSVG(ids) {
-      const items = ids.map(id => PROGRAMS_DB.find(p => p.id === id)).map(p => ({ p, c: calculateProgram(p) }));
-      const inr = (v, p) => convertAmount(v, p.currency, 'INR');
-      const top = Math.max(...items.map(({ p, c }) => inr(c.grossMid, p)));
-      return `<svg viewBox="0 0 280 124" preserveAspectRatio="xMinYMax meet" aria-hidden="true">${items.map(({ p, c }, i) => {
-        const x = i * 140;
-        const full = Math.max(3, inr(c.grossMid, p) / top * 88);
-        const gap = Math.max(0, c.shockGapINR) / top * 88;
-        return `<rect x="${x}" y="${104 - full}" width="54" height="${gap}" fill="var(--rust-fill)"/>
-          <rect x="${x}" y="${104 - full + gap}" width="54" height="${full - gap}" fill="var(--brochure)"/>
-          <text x="${x + 62}" y="102">${formatForProg(c.netMid, p.currency, true)}${p.stipendOffsetTotal ? ' net' : ''}</text>
-          <text x="${x}" y="120">${p.uni}</text>`;
-      }).join('')}</svg>`;
-    }
-
     function renderFeaturedClashes() {
-      if (!document.getElementById('featured-clashes-grid')) return;
-      document.getElementById('featured-clashes-grid').innerHTML = FEATURED_CLASHES.map((fc, i) => `
-        <button onclick="runFeaturedClash(${i})" class="card duel">
-          ${duelSVG(fc.ids)}
+      document.getElementById('featured-clashes-grid').innerHTML = FEATURED_CLASHES.map((fc, i) => {
+        const calcs = fc.ids.map(id => PROGRAMS_DB.find(x => x.id === id)).map(p => ({ p, c: calculateProgram(p) }));
+        const max = Math.max(...calcs.map(({ c }) => c.netMidINR));
+        return `
+        <button onclick="runFeaturedClash(${i})" class="card">
           <h3>${fc.title}</h3>
           <p>${fc.desc}</p>
-          <span class="foot">Open this clash →</span>
-        </button>
-      `).join('');
+          <span class="pair">${calcs.map(({ p, c }, n) =>
+            `<span>${p.uni}<b class="num">${formatForProg(c.netMid, p.currency, true)}</b>${meter(p, c, max, n)}</span>`).join('')}</span>
+        </button>`;
+      }).join('');
     }
 
     function runFeaturedClash(idx) {
@@ -1200,11 +1457,8 @@
       document.getElementById('degree-stream-subtitle').textContent = STREAM_TITLES[selectedStream];
       document.getElementById('degrees-grid').innerHTML = (DEGREE_CATALOG[selectedStream] || []).map(deg => {
         const count = PROGRAMS_DB.filter(p => p.degreeIds.includes(deg.id)).length;
-        return `
-        <button onclick="selectDegree('${deg.id}')" class="card">
-          <div class="card-head"><h3>${deg.title}</h3><span>${deg.yearsLabel}</span></div>
-          <p>${deg.desc}</p>
-          <span class="foot">${count} program${count === 1 ? '' : 's'} →</span>
+        return `<button onclick="selectDegree('${deg.id}')" class="rowitem">
+          <strong>${deg.title}</strong><span>${deg.desc}. ${deg.yearsLabel.toLowerCase()}.</span><b>${count} program${count === 1 ? '' : 's'} →</b>
         </button>`;
       }).join('');
     }
@@ -1260,7 +1514,7 @@
         (p.degreeIds.includes(selectedDegree.id) && selectedCountries.includes(p.country))
       );
       document.getElementById('contenders-subtitle').textContent =
-        [selectedDegree.title, selectedCountries.map(c => COUNTRIES[c]?.label).join(', ')].filter(Boolean).join(' · ');
+        `${selectedDegree.title}${selectedCountries.length ? ` in ${selectedCountries.map(c => COUNTRIES[c].label).join(', ')}` : ''}. Cheapest first.`;
       document.getElementById('college-count-badge').textContent = `${selectedPrograms.length} of 3 selected`;
       document.getElementById('step4-cta-bar').classList.toggle('hidden', selectedPrograms.length < 2);
       document.getElementById('step4-cta-text').textContent = `Clash these ${selectedPrograms.length}`;
@@ -1270,15 +1524,23 @@
         return;
       }
 
-      const rows = matched.map(p => ({ p, c: calculateProgram(p) }));
+      const query = document.getElementById('program-search').value.trim().toLowerCase();
+      const rows = matched
+        .filter(p => selectedPrograms.includes(p.id) || `${p.uni} ${p.program} ${p.city}`.toLowerCase().includes(query))
+        .map(p => ({ p, c: calculateProgram(p) }))
+        .sort((a, b) => a.c.netMidINR - b.c.netMidINR);
+      if (rows.length === 0) {
+        grid.innerHTML = `<p class="fine">No program matches that search.</p>`;
+        return;
+      }
       const maxINR = Math.max(...rows.map(({ p, c }) => convertAmount(c.grossMid, p.currency, 'INR')));
 
       grid.innerHTML = rows.map(({ p, c }) => {
         const on = selectedPrograms.includes(p.id);
         const full = selectedPrograms.length >= 3 && !on;
         return `
-          <article class="card is-choice program ${on ? 'is-on' : ''} ${full ? 'is-full' : ''}">
-            <span class="status ${p.cycleLabel.includes('Verified') ? 'is-ok' : ''}">${feeYear(p)}</span>
+          <article class="card program ${on ? 'is-on' : ''} ${full ? 'is-full' : ''}" style="--slot:var(--slot-${Math.max(0, selectedPrograms.indexOf(p.id))})">
+            <span class="status">${feeYear(p)}</span>
             <h3>${p.uni}</h3>
             <p>${p.program}<br>${p.city} · ${p.years} years</p>
             ${costBar(p, c, maxINR)}
@@ -1286,7 +1548,7 @@
               <dt>Brochure tuition</dt><dd>${formatForProg(c.brochureTotal, p.currency, true)}</dd>
               <dt>Likely total</dt><dd>${formatForProg(c.netMid, p.currency, true)}</dd>
             </dl>
-            <div class="chips">${[p.traps.bond, p.traps.housing, p.traps.fee].map(trapChip).join('')}</div>
+            <ul class="traps">${[p.traps.bond, p.traps.housing, p.traps.fee].map(trapItem).join('')}</ul>
             <div class="program-foot">
               <button id="pick-${p.id}" class="button ${on ? 'button--go' : ''}" aria-pressed="${on}" ${full ? 'disabled' : ''} onclick="toggleProgram('${p.id}')">${on ? '✓ Selected' : 'Select'}</button>
               <a href="${p.officialUrl}" target="_blank" rel="noopener">Official fees ↗</a>
@@ -1296,9 +1558,9 @@
       }).join('');
     }
 
-    function trapChip(text) {
+    function trapItem(text) {
       const warn = /bond/i.test(text) && !/^no\b/i.test(text);
-      return `<span class="chip ${warn ? 'is-warn' : ''}">${text}</span>`;
+      return `<li class="${warn ? 'is-warn' : ''}">${text}</li>`;
     }
 
     function toggleProgram(id) {
@@ -1397,80 +1659,60 @@
       blindBtn.textContent = blindMode ? 'Show names' : 'Hide names';
       blindBtn.setAttribute('aria-pressed', blindMode);
 
-      document.getElementById('sim-college-names').textContent = progs.map(shortName).join(' vs ');
+      document.getElementById('verdict').textContent = verdictText(calcs);
+      const lengths = new Set(progs.map(p => p.years));
+      document.getElementById('sim-college-names').textContent = lengths.size > 1
+        ? 'These courses are different lengths, so check the cost per year below too.'
+        : `That is the full cost over ${progs[0].years} years. Change any option and it updates.`;
 
-      const bestValue = [...calcs].sort((a, b) => a.c.netMidINR - b.c.netMidINR)[0];
-      const biggestGap = [...calcs].sort((a, b) => b.c.shockGapINR - a.c.shockGapINR)[0];
+      const focusedId = document.activeElement?.id;
+      const select = (p, key, label, opts) =>
+        `<select id="cfg-${p.id}-${key}" aria-label="${label}, ${shortName(p, progs.indexOf(p))}" onchange="updateCfg('${p.id}','${key}',this.value)">${opts}</select>`;
+      const options = (obj, current) => Object.keys(obj).map(k => `<option value="${k}" ${current === k ? 'selected' : ''}>${k}</option>`).join('');
+      const waivers = cfg => [0, 25, 50, 75, 100].map(w => `<option value="${w}" ${Number(cfg.waiver) === w ? 'selected' : ''}>${w === 0 ? 'None' : `${w}% off tuition`}</option>`).join('');
+      const trap = text => /bond/i.test(text) && !/^no\b/i.test(text) ? `<span class="is-warn">${text}</span>` : text;
 
-      document.getElementById('verdict-strip').innerHTML = `
-        <div>
-          <span class="kicker">Costs least overall</span>
-          <strong class="num">${formatForProg(bestValue.c.netMid, bestValue.p.currency, true)}</strong>
-          <p>${displayName(bestValue.p, progs.indexOf(bestValue.p))}, over ${bestValue.p.years} years</p>
+      const table = document.getElementById('sim-cards-grid');
+      table.style.setProperty('--n', progs.length);
+      table.innerHTML = `
+        <div class="cmp-row cmp-head"><span></span>${calcs.map(({ p }, i) => `
+          <div class="col-${i}"><div class="name"><span class="avatar">${blindMode ? String.fromCharCode(65 + i) : initials(p)}</span><span>${shortName(p, i)}<span class="sub">${blindMode ? '' : `${p.program} · `}${p.years} years</span></span></div></div>`).join('')}</div>
+        <div class="cmp-body" role="table" aria-label="Costs side by side">
+          ${tableRow('Fee category', calcs.map(({ p, c }) => select(p, 'quota', 'Fee category', options(p.quotas, c.cfg.quota))))}
+          ${tableRow('Scholarship', calcs.map(({ p, c }) => select(p, 'waiver', 'Scholarship', waivers(c.cfg))))}
+          ${tableRow('Housing', calcs.map(({ p, c }) => select(p, 'housing', 'Housing', options(p.housing, c.cfg.housing))))}
+          ${tableRow('Food plan', calcs.map(({ p, c }) => select(p, 'mess', 'Food plan', options(p.mess, c.cfg.mess))))}
         </div>
-        <div class="is-gap">
-          <span class="kicker">Biggest gap from the brochure</span>
-          <strong class="num">${formatGap(biggestGap.c, biggestGap.p, true)}</strong>
-          <p>${displayName(biggestGap.p, progs.indexOf(biggestGap.p))}</p>
+        <div class="cmp-body" role="table" aria-label="The bill" style="margin-top:14px">
+          ${costRows(calcs)}
+          ${tableRow('Likely range', calcs.map(({ p, c }) => `<span class="sub">${formatForProg(c.netMin, p.currency, true)} to ${formatForProg(c.netMax, p.currency, true)}</span>`))}
         </div>
-      `;
+        <div class="cmp-body" role="table" aria-label="Good to know" style="margin-top:14px">
+          ${tableRow('Work bond', calcs.map(({ p }) => trap(p.traps.bond)))}
+          ${tableRow('Your course', calcs.map(({ p }) => p.traps.major))}
+          ${tableRow('Hostel', calcs.map(({ p }) => p.traps.housing))}
+          ${tableRow('Fees', calcs.map(({ p }) => trap(p.traps.fee)))}
+          ${tableRow('Starting pay', calcs.map(({ p }) => p.medianCtcLabel))}
+          ${tableRow('Next step', calcs.map(({ p }) => p.nextStep))}
+          ${tableRow('Fee year', calcs.map(({ p }) => blindMode ? 'Hidden' : feeYear(p)))}
+          ${blindMode ? '' : tableRow('Source', calcs.map(({ p }) => `<a href="${p.officialUrl}" target="_blank" rel="noopener">Official fees ↗</a><br><button onclick="openFlagModal('${p.id}')" class="link">Report outdated fee</button>`))}
+        </div>`;
+      if (focusedId?.startsWith('cfg-')) document.getElementById(focusedId)?.focus();
 
       const maxINR = Math.max(...calcs.map(({ p, c }) => convertAmount(c.grossMid, p.currency, 'INR')));
       document.getElementById('shock-index-grid').innerHTML = calcs.map(({ p, c }, idx) => `
         <div class="bill">
-          <div>
-            <h3>${shortName(p, idx)}</h3>
-            <span class="fine">${p.years} years. Next: ${p.nextStep}</span>
-          </div>
+          <h3>${shortName(p, idx)}</h3>
           <div>
             ${costBar(p, c, maxINR)}
             <div class="bill-nums">
               <span>Brochure <b>${formatForProg(c.brochureTotal, p.currency)}</b></span>
-              <span class="${c.shockGap >= 0 ? 'gap' : ''}">${c.shockGap >= 0 ? 'Left out' : 'Below brochure'} <b>${formatGap(c, p)}</b></span>
-              <span>Works out to <b>${formatForProg(c.annualAvgMid, p.currency)}</b> a year</span>
+              <span class="${c.shockGap >= 0 ? 'gap' : ''}">${c.shockGap >= 0 ? 'On top' : 'Below brochure'} <b>${formatGap(c, p)}</b></span>
+              <span>Per year <b>${formatForProg(c.annualAvgMid, p.currency)}</b></span>
             </div>
           </div>
         </div>
       `).join('');
-
-      const focusedId = document.activeElement?.id;
-      document.getElementById('sim-cards-grid').innerHTML = calcs.map(({ p, c }, idx) => {
-        const options = (obj, current) => Object.keys(obj).map(k => `<option value="${k}" ${current === k ? 'selected' : ''}>${k}</option>`).join('');
-        const waivers = [0, 25, 50, 75, 100].map(w => `<option value="${w}" ${Number(c.cfg.waiver) === w ? 'selected' : ''}>${w === 0 ? 'None' : `${w}% off tuition`}</option>`).join('');
-        const field = (key, label, opts) => `
-          <div class="field"><label for="cfg-${p.id}-${key}">${label}</label>
-            <select id="cfg-${p.id}-${key}" onchange="updateCfg('${p.id}','${key}',this.value)">${opts}</select></div>`;
-
-        return `
-          <article class="card" style="--accent:${seriesColor(idx)}">
-            <div>
-              <h3>${displayName(p, idx)}</h3>
-              <p>${blindMode ? `${p.years}-year program` : `${p.city} · ${feeYear(p)}`}</p>
-            </div>
-            <div class="fields">
-              ${field('quota', 'Fee category', options(p.quotas, c.cfg.quota))}
-              ${field('waiver', 'Scholarship', waivers)}
-              ${field('housing', 'Housing', options(p.housing, c.cfg.housing))}
-              ${field('mess', 'Food and living', options(p.mess, c.cfg.mess))}
-            </div>
-            <div class="chips">${[p.traps.major, p.traps.bond, p.traps.housing, p.traps.fee].map(trapChip).join('')}</div>
-            <div class="divide">
-              <span class="fine">Total over ${p.years} years</span>
-              <div class="total num">${formatForProg(c.netMin, p.currency)} – ${formatForProg(c.netMax, p.currency)}</div>
-              <dl class="facts" style="margin-top:8px">
-                ${p.stipendOffsetTotal ? `<dt>Stipend, already taken off</dt><dd>${formatForProg(p.stipendOffsetTotal, p.currency)}</dd>` : ''}
-                <dt>Typical starting pay</dt><dd>${p.medianCtcLabel}</dd>
-              </dl>
-            </div>
-            ${blindMode ? '' : `
-            <div class="program-foot">
-              <a href="${p.officialUrl}" target="_blank" rel="noopener">Official fees ↗</a>
-              <button onclick="openFlagModal('${p.id}')" class="link">Report an outdated fee</button>
-            </div>`}
-          </article>
-        `;
-      }).join('');
-      if (focusedId?.startsWith('cfg-')) document.getElementById(focusedId)?.focus();
 
       renderChart(progs, calcs);
       renderSummary(progs, calcs);
@@ -1519,7 +1761,7 @@
           borderWidth: 3,
           pointRadius: 5,
           pointStyle: ['circle', 'rect', 'triangle'][idx % 3],
-          pointBackgroundColor: cssVar('--white'),
+          pointBackgroundColor: cssVar('--page'),
           tension: 0.3,
           spanGaps: false
         };
@@ -1535,9 +1777,9 @@
           animation: motionOK() ? { duration: 400 } : false,
           interaction: { mode: 'index', intersect: false },
           plugins: {
-            legend: { labels: { color: cssVar('--ink'), usePointStyle: true, boxHeight: 8, font: { family: 'system-ui, sans-serif', size: 13 } } },
+            legend: { labels: { color: cssVar('--ink'), usePointStyle: true, boxHeight: 8, font: { family: "Archivo, system-ui, sans-serif", size: 13 } } },
             tooltip: {
-              backgroundColor: '#14261b',
+              backgroundColor: '#14143c',
               padding: 11,
               usePointStyle: true,
               callbacks: {
@@ -1546,9 +1788,9 @@
             }
           },
           scales: {
-            x: { grid: { color: cssVar('--line') }, ticks: { color: cssVar('--muted') } },
+            x: { grid: { color: cssVar('--hair') }, ticks: { color: cssVar('--muted') } },
             y: {
-              grid: { color: cssVar('--line') },
+              grid: { color: cssVar('--hair') },
               ticks: { color: cssVar('--muted'), callback: (v) => formatValue(v, chartCurr, true) }
             }
           }
@@ -1672,47 +1914,57 @@
       openDrawer('saved');
     }
 
-    function downloadClashCardPNG() {
+    async function downloadClashCardPNG() {
       const progs = getActivePrograms();
       const calcs = progs.map(p => ({ p, c: calculateProgram(p) }));
       const canvas = document.createElement('canvas');
-      canvas.width = 1080; canvas.height = 1350;
+      canvas.width = 1080;
       const ctx = canvas.getContext('2d');
-      const serif = "Georgia, 'Times New Roman', serif", sans = 'system-ui, sans-serif';
-      const write = (text, x, y, font, color, maxWidth) => {
-        ctx.font = font; ctx.fillStyle = color; ctx.fillText(text, x, y, maxWidth);
+      const ink = '#111827', grey = '#6b7280', blue = '#1d4ed8';
+      const font = (size, weight = 400) => `${weight} ${size}px Inter, system-ui, sans-serif`;
+      await Promise.all([400, 700].map(w => document.fonts?.load(font(20, w)))).catch(() => {});
+      const bills = calcs.map(({ p, c }) => itemize(p, c));
+      const labels = LINE_ORDER.filter(l => bills.some(b => b.some(x => x.label === l)));
+      const wrapText = (text, width) => text.split(' ').reduce((lines, word) => {
+        const next = lines.length ? `${lines[lines.length - 1]} ${word}` : word;
+        if (lines.length && ctx.measureText(next).width <= width) lines[lines.length - 1] = next; else lines.push(word);
+        return lines;
+      }, []);
+      ctx.font = font(58, 700);
+      const headline = wrapText(verdictText(calcs), 960);
+      const top = 190 + headline.length * 70;
+      const height = top + 120 + labels.length * 70 + 250;
+      canvas.height = height; // resizing clears the canvas, so measure first and paint after
+      const write = (text, x, y, size, color, weight, maxWidth) => {
+        ctx.font = font(size, weight); ctx.fillStyle = color; ctx.fillText(text, x, y, maxWidth);
       };
+      const rule = (y, color = '#e5e7eb') => { ctx.fillStyle = color; ctx.fillRect(60, y, 960, 2); };
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1080, height);
+      write('College', 60, 90, 32, ink, 700);
+      write('Clash', 60 + ctx.measureText('College').width, 90, 32, blue, 700);
+      headline.forEach((line, i) => write(line, 60, 180 + i * 70, 58, ink, 700, 960));
 
-      ctx.fillStyle = '#f6f3eb'; ctx.fillRect(0, 0, 1080, 1350);
-      ctx.fillStyle = '#203d30'; ctx.fillRect(0, 0, 1080, 290);
-      write('CollegeClash', 70, 92, `38px ${serif}`, '#dfedaa');
-      write(progs.map(shortName).join(' vs '), 70, 185, `62px ${serif}`, '#fcfaef', 940);
-      write('Brochure tuition in green, what it leaves out in orange', 70, 240, `26px ${sans}`, '#e1e8d9');
-
-      const winner = [...calcs].sort((a, b) => a.c.netMidINR - b.c.netMidINR)[0];
-      const maxINR = Math.max(...calcs.map(({ p, c }) => convertAmount(c.grossMid, p.currency, 'INR')));
-
-      calcs.forEach(({ p, c }, idx) => {
-        const y = 330 + idx * 305;
-        write(displayName(p, idx), 70, y + 34, `600 28px ${sans}`, '#202b23', p.id === winner.p.id ? 700 : 940);
-        if (p.id === winner.p.id) {
-          ctx.textAlign = 'right';
-          write('Costs least', 1010, y + 34, `600 26px ${sans}`, '#466846');
-          ctx.textAlign = 'left';
-        }
-        write(`${formatForProg(c.netMin, p.currency)} – ${formatForProg(c.netMax, p.currency)}`, 70, y + 100, `54px ${serif}`, '#202b23', 940);
-
-        const extra = Math.max(0, c.shockGapINR);
-        const base = convertAmount(c.grossMid, p.currency, 'INR') - extra;
-        ctx.fillStyle = '#7f9a7c'; ctx.fillRect(70, y + 126, base / maxINR * 940, 34);
-        ctx.fillStyle = '#c9683f'; ctx.fillRect(70 + base / maxINR * 940, y + 126, extra / maxINR * 940, 34);
-
-        write(`${formatGap(c, p)} against the brochure`, 70, y + 200, `600 25px ${sans}`, c.shockGap >= 0 ? '#a8492a' : '#466846', 940);
-        write(`About ${formatForProg(c.annualAvgMid, p.currency)} a year for ${p.years} years  ·  ${p.traps.bond}`, 70, y + 238, `25px ${sans}`, '#545d51', 940);
-        if (idx < calcs.length - 1) { ctx.fillStyle = '#d8d9cc'; ctx.fillRect(70, y + 270, 940, 2); }
+      const colW = 720 / calcs.length, col = i => 300 + i * colW;
+      calcs.forEach(({ p }, i) => {
+        write(shortName(p, i), col(i), top + 30, 28, ink, 700, colW - 20);
+        write(blindMode ? `${p.years} years` : p.program, col(i), top + 66, 20, grey, 400, colW - 20);
       });
-
-      write('collegeclashh.vercel.app  ·  Estimates. Check final fees on official university pages.', 70, 1300, `23px ${sans}`, '#545d51', 940);
+      let y = top + 100;
+      rule(y, ink);
+      labels.forEach(label => {
+        write(label, 60, y + 46, 24, grey, 400, 225);
+        calcs.forEach(({ p }, i) => {
+          const line = bills[i].find(l => l.label === label);
+          const sign = line && line.value < 0 ? '−' : '';
+          write(line ? sign + formatForProg(Math.abs(line.value), p.currency, true) : 'None', col(i), y + 46, 26, line ? ink : grey, 400, colW - 20);
+        });
+        y += 70;
+        rule(y);
+      });
+      ctx.fillStyle = '#eff4ff'; ctx.fillRect(60, y + 2, 960, 110);
+      write('You pay', 76, y + 70, 28, ink, 700);
+      calcs.forEach(({ p, c }, i) => write(formatForProg(c.netMid, p.currency, true), col(i), y + 74, 46, blue, 700, colW - 20));
+      write('collegeclashh.vercel.app. Estimates, so check the official fee pages.', 60, height - 50, 22, grey, 400, 960);
 
       const link = document.createElement('a');
       link.download = `CollegeClash-${Date.now()}.png`;
@@ -1733,8 +1985,7 @@
           <div class="card">
             <span class="fine">${s.region}</span>
             <h3>${s.name}</h3>
-            <p>${s.rule}</p>
-            <div class="chips"><span class="chip">${s.cover}</span></div>
+            <p><b>${s.cover}.</b> ${s.rule}</p>
           </div>
         `).join('');
       } else if (type === 'profile') {
@@ -1862,7 +2113,7 @@
         }
         if (currentStep === 4) renderContenders();
         if (currentStep === 5) renderArena();
-        if (currentStep === 1) refreshCity();
+        if (currentStep === 1) renderHome();
         renderFeaturedClashes();
       }
 
@@ -1885,328 +2136,10 @@
       }
     }
 
-    /* ------------------------------------------------------------------
-       The city on the home page. Each building is a program from
-       PROGRAMS_DB and its height is its cost in rupees, on one linear
-       scale: pale floors are brochure tuition, orange floors the rest.
-       ------------------------------------------------------------------ */
-    const City = (() => {
-      const canvas = document.getElementById('city-canvas');
-      const ctx = canvas.getContext('2d');
-      const tag = document.getElementById('city-tag');
-      const RUPEES_PER_UNIT = 2300000, TILT = 0.5, RISE = 0.87, SIZE = 0.64;
-      const NIGHT = '#1b3025';
-      let W = 0, H = 0, S = 38, ox = 0, oy = 0;
-      let yaw = 0.62, rise = 0, target = 1, frame = 0, active = null, hover = null, touched = false;
-
-      // Repeatable pseudo-random number, so windows and trees stay put between frames.
-      const rand = n => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
-
-      const blocks = [
-        { code: 'HK', x: -9.7, y: -6.1, w: 5.4, d: 5.6, cols: 2 },
-        { code: 'SG', x: -3.5, y: -6.1, w: 5.4, d: 5.6, cols: 2 },
-        { code: 'KR', x: 2.7, y: -6.1, w: 3.1, d: 5.6, cols: 1 },
-        { code: 'JP', x: 6.6, y: -6.1, w: 3.1, d: 5.6, cols: 1 },
-        { code: 'IN', x: -9.7, y: 0.5, w: 19.4, d: 5.6, cols: 9 }
-      ];
-      const buildings = [], trees = [];
-
-      blocks.forEach((b, bi) => {
-        const programs = PROGRAMS_DB.filter(p => p.country === b.code);
-        const stepX = (b.w - 1.4) / b.cols;
-        for (let i = 0; i < b.cols * 2; i++) {
-          const x = b.x + 0.7 + stepX * (i % b.cols + 0.5);
-          const y = b.y + 0.7 + 2.1 * (Math.floor(i / b.cols) + 0.5);
-          if (programs[i]) buildings.push({ p: programs[i], x, y, seed: bi * 100 + i });
-          else for (let t = 0; t < 7; t++) trees.push({ x: x + (rand(i * 9 + t + bi) - 0.5) * 1.7, y: y + (rand(i * 5 + t * 3 + bi) - 0.5) * 1.7, r: 0.2 + rand(t) * 0.14 });
-        }
-      });
-      for (let i = 0; i < 46; i++) {
-        const angle = rand(i) * Math.PI * 2, reach = 1.08 + rand(i + 60) * 0.22;
-        const x = Math.cos(angle) * 11.5 * reach, y = Math.sin(angle) * 8.6 * reach;
-        if (Math.abs(x) > 10.2 || Math.abs(y) > 6.7) trees.push({ x, y, r: 0.22 + rand(i + 9) * 0.2 });
-      }
-
-      const turn = (x, y) => [x * Math.cos(yaw) - y * Math.sin(yaw), x * Math.sin(yaw) + y * Math.cos(yaw)];
-      const project = (x, y, z = 0) => { const [a, b] = turn(x, y); return [ox + a * S, oy + b * S * TILT - z * S * RISE]; };
-      const poly = (points, fill) => {
-        ctx.beginPath();
-        points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-        ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
-      };
-      const shade = ([r, g, b], k) => `rgb(${r * k | 0},${g * k | 0},${b * k | 0})`;
-
-      function measure() {
-        buildings.forEach(b => {
-          const c = calculateProgram(b.p);
-          const gross = convertAmount(c.grossMid, b.p.currency, 'INR');
-          b.extra = Math.max(0, c.shockGapINR) / RUPEES_PER_UNIT;
-          b.base = Math.max(0.07, gross / RUPEES_PER_UNIT - b.extra);
-        });
-      }
-
-      function drawWalls(b, z0, z1, rgb, sides) {
-        if (z1 - z0 < 0.01) return;
-        sides.forEach(({ from, to, light }, si) => {
-          const at = (u, z) => project(from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u, z);
-          poly([at(0, z0), at(1, z0), at(1, z1), at(0, z1)], shade(rgb, light));
-          const floors = Math.floor((z1 - z0) / 0.36);
-          for (let f = 0; f < floors; f++) for (let w = 0; w < 4; w++) {
-            const lit = rand(b.seed * 31 + si * 7 + f * 13 + w * 3 + z0 * 5) > 0.52;
-            const u = 0.1 + w * 0.215, z = z0 + 0.1 + f * 0.36;
-            poly([at(u, z), at(u + 0.14, z), at(u + 0.14, z + 0.18), at(u, z + 0.18)], lit ? '#ffe2a0' : shade(rgb, light * 0.62));
-          }
-        });
-      }
-
-      function drawBuilding(b) {
-        const h = SIZE, top = b.base + b.extra * rise;
-        const corners = [[-h, -h], [h, -h], [h, h], [-h, h]].map(([x, y]) => [b.x + x, b.y + y]);
-        const sides = [];
-        for (let i = 0; i < 4; i++) {
-          const from = corners[i], to = corners[(i + 1) % 4];
-          const [nx, ny] = turn((from[0] + to[0]) / 2 - b.x, (from[1] + to[1]) / 2 - b.y);
-          if (ny > 0.001) sides.push({ from, to, light: 0.62 + 0.3 * (nx / h) * 0.6 });
-        }
-        const lifted = b === active || b === hover || selectedPrograms.includes(b.p.id) ? 1.16 : 1;
-        const pale = [214 * lifted, 214 * lifted, 191 * lifted].map(v => Math.min(255, v));
-        const orange = [226 * lifted, 122 * lifted, 80 * lifted].map(v => Math.min(255, v));
-        drawWalls(b, 0, b.base, pale, sides);
-        drawWalls(b, b.base, top, orange, sides);
-        const roof = b.extra * rise > 0.01 ? orange : pale;
-        const cap = corners.map(([x, y]) => project(x, y, top));
-        poly(cap, shade(roof, 0.95));
-        if (selectedPrograms.includes(b.p.id)) {
-          ctx.strokeStyle = '#dfedaa'; ctx.lineWidth = 3; ctx.stroke();
-        }
-        const base = corners.map(([x, y]) => project(x, y));
-        const all = [...cap, ...base];
-        b.hit = {
-          l: Math.min(...all.map(p => p[0])), r: Math.max(...all.map(p => p[0])),
-          t: Math.min(...cap.map(p => p[1])), b: Math.max(...base.map(p => p[1]))
-        };
-      }
-
-      function drawBlock(b) {
-        const quad = (x, y, w, d) => [project(x, y), project(x + w, y), project(x + w, y + d), project(x, y + d)];
-        poly(quad(b.x, b.y, b.w, b.d), '#2d4c3b');
-        // Paint the country name on the pavement along whichever edge faces the viewer.
-        const edges = [[0, 1], [0, -1], [1, 0], [-1, 0]].map(n => ({ n, facing: turn(...n)[1] }));
-        const wide = edges.filter(e => e.facing > 0).sort((p, q) => q.facing - p.facing)[0];
-        const n = wide.n;
-        let u = [n[1], -n[0]];
-        if (turn(...u)[0] < 0) u = [-u[0], -u[1]];
-        const length = Math.abs(u[0]) * b.w + Math.abs(u[1]) * b.d;
-        const mid = [b.x + b.w / 2, b.y + b.d / 2];
-        const reach = Math.abs(n[0]) * b.w / 2 + Math.abs(n[1]) * b.d / 2 - 0.16;
-        const start = [mid[0] + n[0] * reach - u[0] * (length / 2 - 0.3), mid[1] + n[1] * reach - u[1] * (length / 2 - 0.3)];
-        const [ux, uy] = turn(...u), [vx, vy] = turn(...n), [px, py] = project(...start);
-        ctx.save();
-        ctx.transform(ux * S / 40, uy * S * TILT / 40, vx * S / 40, vy * S * TILT / 40, px, py);
-        ctx.font = '600 21px system-ui, sans-serif'; ctx.fillStyle = '#dfedaacc';
-        ctx.fillText(COUNTRIES[b.code].label, 0, 0, (length - 0.6) * 40);
-        ctx.restore();
-      }
-
-      function draw() {
-        ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, W, H);
-        poly([[-10.4, -6.8], [10.4, -6.8], [10.4, 6.8], [-10.4, 6.8]].map(p => project(...p)), '#14241c');
-        blocks.forEach(drawBlock);
-
-        // Street lamps between the blocks.
-        for (let x = -9; x <= 9; x += 2) {
-          const [lx, ly] = project(x, 0);
-          const glow = ctx.createRadialGradient(lx, ly, 0, lx, ly, S * 0.8);
-          glow.addColorStop(0, '#ffd98a66'); glow.addColorStop(1, '#ffd98a00');
-          ctx.fillStyle = glow; ctx.fillRect(lx - S, ly - S, S * 2, S * 2);
-        }
-
-        [...buildings.map(b => ({ b, depth: turn(b.x, b.y)[1] })), ...trees.map(t => ({ t, depth: turn(t.x, t.y)[1] }))]
-          .sort((p, q) => p.depth - q.depth)
-          .forEach(({ b, t }) => {
-            if (b) return drawBuilding(b);
-            const [x, y] = project(t.x, t.y, t.r * 1.3);
-            ctx.beginPath(); ctx.arc(x, y, t.r * S, 0, Math.PI * 2); ctx.fillStyle = '#3d6446'; ctx.fill();
-            ctx.beginPath(); ctx.arc(x + t.r * S * 0.25, y - t.r * S * 0.3, t.r * S * 0.6, 0, Math.PI * 2); ctx.fillStyle = '#527d54'; ctx.fill();
-          });
-
-        // Keep the headline readable where it overlaps the city.
-        if (W > 860) {
-          const fade = ctx.createLinearGradient(0, 0, W * 0.5, 0);
-          fade.addColorStop(0, NIGHT); fade.addColorStop(0.62, NIGHT + 'd9'); fade.addColorStop(1, NIGHT + '00');
-          ctx.fillStyle = fade; ctx.fillRect(0, 0, W * 0.5, H);
-        }
-        placeTag();
-      }
-
-      function placeTag() {
-        if (!active || !active.hit) return tag.classList.add('hidden');
-        tag.classList.remove('hidden');
-        const mid = (active.hit.l + active.hit.r) / 2;
-        const above = active.hit.t - tag.offsetHeight - 14;
-        const fits = above >= 8;
-        // No room over a tall building: sit beside it instead, on whichever side is free.
-        const beside = active.hit.r + 256 < W ? active.hit.r + 12 : active.hit.l - 248;
-        const left = Math.min(Math.max(fits ? mid - 118 : beside, 10), W - 246);
-        const top = canvas.offsetTop + (fits ? above : Math.max(active.hit.t, 8));
-        tag.classList.toggle('is-beside', !fits);
-        tag.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
-        tag.style.setProperty('--stem', `${Math.round(Math.min(Math.max(mid - left, 12), 224))}px`);
-      }
-
-      function fillTag() {
-        if (!active) return;
-        const { p } = active, c = calculateProgram(p);
-        const money = v => {
-          const curr = displayCurrency === 'LOCAL' ? 'INR' : displayCurrency;
-          return formatValue(convertAmount(v, p.currency, curr), curr, true);
-        };
-        tag.innerHTML = `
-          <strong>${p.uni}</strong>${p.program}
-          <dl class="num"><dt>Brochure tuition</dt><dd>${money(c.brochureTotal)}</dd><dt>Before aid, ${p.years} years</dt><dd>${money(c.grossMid)}</dd></dl>
-          <a href="${Object.values(PAGES[p.id])[0]}" target="_blank" rel="noopener">Official page ↗</a>`;
-      }
-
-      function queue() { if (!frame) frame = requestAnimationFrame(tick); }
-      function tick() {
-        frame = 0;
-        if (rise !== target) {
-          rise += (target - rise) * 0.07;
-          if (Math.abs(target - rise) < 0.004 || !motionOK()) rise = target;
-          if (rise === target && target === 1 && !touched) choose(buildings.find(b => b.p.id === 'hku-beng'));
-        }
-        draw();
-        if (rise !== target) queue();
-      }
-
-      function choose(b) { active = b || null; fillTag(); queue(); }
-
-      function resize() {
-        if (!canvas.clientWidth) return;
-        const ratio = Math.min(devicePixelRatio || 1, 2);
-        W = canvas.clientWidth; H = canvas.clientHeight;
-        canvas.width = W * ratio; canvas.height = H * ratio;
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        const wide = W > 860;
-        S = wide ? Math.min(W / 33, H / 20, 46) : Math.min(W / 23, 30);
-        ox = wide ? W * 0.66 : W / 2;
-        oy = wide ? H * 0.64 : H * 0.76;
-        queue();
-      }
-
-      function find(e, slack) {
-        const box = canvas.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
-        return [...buildings].sort((p, q) => turn(q.x, q.y)[1] - turn(p.x, p.y)[1])
-          .find(({ hit }) => hit && x > hit.l - slack && x < hit.r + slack && y > hit.t - slack && y < hit.b + slack);
-      }
-
-      let drag = null;
-      canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, yaw, moved: false }; canvas.setPointerCapture(e.pointerId); });
-      canvas.addEventListener('pointermove', e => {
-        if (!drag) {
-          const over = find(e, 0) || null;
-          if (over !== hover) { hover = over; canvas.classList.toggle('is-over', !!over); queue(); }
-          return;
-        }
-        const dx = e.clientX - drag.x;
-        if (Math.abs(dx) > 5) { drag.moved = true; touched = true; canvas.classList.add('is-dragging'); }
-        if (drag.moved) { yaw = drag.yaw - dx * 0.006; queue(); }
-      });
-      const drop = e => {
-        if (drag && !drag.moved && e.type === 'pointerup') { touched = true; choose(find(e, e.pointerType === 'touch' ? 5 : 0)); }
-        drag = null; canvas.classList.remove('is-dragging');
-      };
-      canvas.addEventListener('pointerup', drop);
-      canvas.addEventListener('pointercancel', drop);
-      canvas.addEventListener('pointerleave', () => { if (hover) { hover = null; queue(); } });
-      new ResizeObserver(resize).observe(canvas);
-
-      return {
-        refresh() { measure(); fillTag(); queue(); },
-        view(v) { touched = true; target = v; queue(); }
-      };
-    })();
-
-    function refreshCity() {
-      City.refresh();
-    }
-
-    function setCityView(v) {
-      City.view(v);
-      document.getElementById('city-brochure').setAttribute('aria-pressed', v === 0);
-      document.getElementById('city-real').setAttribute('aria-pressed', v === 1);
-    }
-
-    // Each college's own page for each degree. A missing entry means no such page was found.
-    const PAGES = {
-      'bits-pilani-be': { btech: 'https://admissions.bits-pilani.ac.in/FD/FD.html' },
-      'vit-vellore-btech': { btech: 'https://vit.ac.in/engineering-programmes-vellore-campus', bca: 'https://vit.ac.in/all-courses/ug/bsc-computer-science-and-bca' },
-      'mit-manipal-btech': { btech: 'https://www.manipal.edu/mit/program-list/btech.html', barch: 'https://www.manipal.edu/msap/program-list/barch.html' },
-      'thapar-btech': { btech: 'https://www.thapar.edu/programmes' },
-      'srm-btech': { btech: 'https://www.srmist.edu.in/admission-india/engineering/', bca: 'https://www.srmist.edu.in/department/department-of-computer-applications/', barch: 'https://www.srmist.edu.in/program/b-arch-bachelor-of-architecture/' },
-      'hku-beng': { btech: 'https://ugadmissions.engg.hku.hk/academics-overview/' },
-      'hku-bba': { bba: 'https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-business-administration', econ: 'https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-economics-bachelor-of-economics-and-finance' },
-      'hkust-stem': { btech: 'https://join.hkust.edu.hk/our-programs/school-of-engineering', bba: 'https://join.hkust.edu.hk/our-programs/school-of-business-and-management' },
-      'cuhk-prog': { btech: 'https://www.erg.cuhk.edu.hk/erg/DegreeProgrammes', bba: 'https://ibba.bschool.cuhk.edu.hk/', liberal: 'https://www.arts.cuhk.edu.hk/web/programme-finder' },
-      'ntu-beng': { btech: 'https://www.ntu.edu.sg/engineering/coe-programmes/undergraduate' },
-      'ntu-rep': { btech: 'https://www.ntu.edu.sg/admissions/undergraduate/undergraduate-programme/renaissance-engineering-programme-(rep)' },
-      'ntu-biz': { bba: 'https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/home' },
-      'nus-eng': { btech: 'https://cde.nus.edu.sg/undergraduate/programmes/', barch: 'https://cde.nus.edu.sg/arch/programmes/bachelor-of-arts-in-architecture/' },
-      'utokyo-peak': { liberal: 'https://peak.c.u-tokyo.ac.jp/courses/index.html' },
-      'kaist-bs': { btech: 'https://admission.kaist.ac.kr/intl-undergraduate/before/sub01', bba: 'https://btm.kaist.ac.kr/en/index.do?menuSeq=3475' },
-      'nmims-bba': { bba: 'https://npat.nmims.edu/commerce.php', econ: 'https://npat.nmims.edu/commerce.php' },
-      'christ-bba': { bba: 'https://christuniversity.in/courses/NTYz', econ: 'https://christuniversity.in/courses/NTUz', psych: 'https://christuniversity.in/courses/NTU4' },
-      'scms-pune-bba': { bba: 'https://scmspune.ac.in/programmes' },
-      'sju-bcom': { bba: 'https://www.sju.edu.in/school-of-business/department-of-management/bachelor-of-business-administration', econ: 'https://www.sju.edu.in/school-of-business/department-of-commerce/bachelor-of-commerce' },
-      'icai-ca': { 'pro-cert': 'https://www.icai.org/students.shtml' },
-      'icsi-cs': { 'pro-cert': 'https://www.icsi.edu/students/become-a-cs' },
-      'cfa-program': { 'pro-cert': 'https://www.cfainstitute.org/programs/cfa-program' },
-      'iim-indore-ipm': { 'ipm-mba': 'https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/', bba: 'https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/' },
-      'ashoka-ba': { liberal: 'https://www.ashoka.edu.in/programme/majors/', econ: 'https://www.ashoka.edu.in/programme/undergraduate-in-economics-2/', psych: 'https://www.ashoka.edu.in/programme/undergraduate-programme-in-psychology/' },
-      'flame-ba': { liberal: 'https://www.flame.edu.in/academics/ug', econ: 'https://www.flame.edu.in/academics/ug/program-structure/major-minor-combinations', psych: 'https://www.flame.edu.in/academics/ug/program-structure/major-minor-combinations', bba: 'https://www.flame.edu.in/academics/schools-departments/flame-school-of-business' },
-      'jgu-ballb': { ballb: 'https://jgu.edu.in/jgls/ba-llb-hons/', liberal: 'https://jgu.edu.in/jslh/admissions/bahons-in-liberal-arts-humanities' },
-      'sls-pune-ballb': { ballb: 'https://www.symlaw.ac.in/program-offered.php' },
-      'nliu-ballb': { ballb: 'https://nliu.ac.in/b-a-ll-b-hons/' }
-    };
-
-    // The fee on file belongs to one course, so it is only shown under degrees it covers.
-    const FEE_DOES_NOT_COVER = {
-      'vit-vellore-btech': ['bca'], 'mit-manipal-btech': ['barch'], 'srm-btech': ['bca', 'barch'], 'christ-bba': ['psych']
-    };
-
-    let openStream = null;
-
-    function renderColleges() {
-      document.querySelectorAll('.stream-pick').forEach(el => el.setAttribute('aria-expanded', el.dataset.stream === openStream));
-      const target = displayCurrency === 'LOCAL' ? null : displayCurrency;
-      document.getElementById('colleges').innerHTML = !openStream ? '' : DEGREE_CATALOG[openStream].map(deg => {
-        const list = PROGRAMS_DB.filter(p => PAGES[p.id] && PAGES[p.id][deg.id]).map(p => {
-          const covered = !(FEE_DOES_NOT_COVER[p.id] || []).includes(deg.id);
-          const curr = target || p.currency;
-          const gross = calculateProgram(p).grossMid;
-          return { p, sort: covered ? convertAmount(gross, p.currency, 'INR') : Infinity, fee: covered ? formatValue(convertAmount(gross, p.currency, curr), curr, true) : '' };
-        }).sort((a, b) => a.sort - b.sort);
-        if (!list.length) return '';
-        return `
-          <h3 class="degree">${deg.title}</h3>
-          <div class="blocks">${list.map(({ p, fee }) => `
-            <a class="block" href="${PAGES[p.id][deg.id]}" target="_blank" rel="noopener" style="--accent:${{ science: '#56798c', commerce: '#7b9650', arts: '#86689a' }[openStream]}">
-              <strong>${p.uni}</strong>
-              <span class="where">${list.filter(x => x.p.uni === p.uni).length > 1 ? p.program : COUNTRIES[p.country].label}</span>
-              <span class="fee">${fee}</span>
-              <span class="go">Official page ↗</span>
-            </a>`).join('')}</div>`;
-      }).join('');
-    }
-
-    function showStream(key) {
-      openStream = openStream === key ? null : key;
-      renderColleges();
-      if (openStream) document.getElementById('colleges').scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto', block: 'start' });
-    }
-
     // Boot
     syncThemeControls();
+    renderFeaturedClashes();
+    updateSavedPill();
     goToStep(1);
     loadLiveFXRates();
     if (WEB3FORMS_KEY) {
