@@ -235,41 +235,67 @@
     }
 
     /* Campus header and cost scenes */
-    .hero { padding: 66px 0 96px; }
+    .hero { padding: 28px 0 96px; }
     .hero .wrap { display: grid; align-items: center; width: min(1200px, calc(100% - 48px)); grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px; }
     .campus { position: relative; }
     .campus svg { display: block; width: 100%; height: auto; overflow: visible; }
-    .tag { position: absolute; transform: translate(-50%, -100%); display: grid; gap: 1px; min-width: 112px; padding: 7px 11px 8px; border: 0; border-radius: 10px; background: #fff; color: #111827; text-align: left; font-size: .8rem; line-height: 1.35; box-shadow: 0 10px 22px -10px #000b; }
-    .tag::after { content: ""; position: absolute; left: 50%; top: 100%; height: 14px; border-left: 2px solid #fff; }
-    .tag strong { font-size: .84rem; }
-    .tag span, .scene dt { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
-    .tag i, .scene dt i { flex: none; width: 8px; height: 8px; border-radius: 3px; background: var(--c); }
-    .tag:hover { background: #eff4ff; }
-    .scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .scene { overflow: hidden; border: 1px solid var(--hair); border-radius: 18px; background: var(--page); box-shadow: 0 14px 34px -26px #172a6e8c; transition: box-shadow .3s; }
-    .scene.is-found { box-shadow: 0 0 0 3px var(--blue); }
-    .scene-art { padding: 14px 14px 0; background: linear-gradient(160deg, #1b3fa8, #0d1b4c); }
-    .scene-art svg { display: block; width: 100%; max-height: 250px; margin: 0 auto; }
-    .scene-body { padding: 16px 18px 18px; }
-    .scene-body p { color: var(--muted); font-size: .9rem; }
-    .scene dl { margin: 12px 0 0; }
-    .scene dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--hair); }
-    .scene dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
     @media (max-width: 860px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 700px) {
       .hero .wrap { width: calc(100% - 30px); }
-      .scenes { grid-template-columns: minmax(0, 1fr); }
-      .tag { min-width: 0; padding: 4px 7px; font-size: .68rem; }
-      .tag strong { font-size: .7rem; }
-      .tag span { display: none; }
     }
     @media (prefers-reduced-motion: no-preference) {
       .walk { animation: walk 3.2s ease-in-out infinite alternate; }
       .walk.late { animation-delay: -1.6s; animation-duration: 4s; }
       @keyframes walk { to { transform: translate(14px, 8px); } }
-      .scene { transition: box-shadow .3s, transform .2s; }
-      .scene:hover { transform: translateY(-3px); }
     }
+
+    /* The stacking bills */
+    .story { height: 420vh; margin-top: 56px; background: radial-gradient(90% 60% at 65% 45%, #1e40af 0%, #0b1740 75%); color: #fff; }
+    .story-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px 40px; width: min(1140px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0; }
+    .story-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+    .story-head h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .story-head span { color: #bfdbfe; font-size: .9rem; }
+    .story-text { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+    .story-steps { display: grid; }
+    .story-card { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .35s, transform .35s, visibility .35s; }
+    .story-card.on { opacity: 1; visibility: visible; transform: none; }
+    .story-card h3 { font-size: 1.5rem; color: #fff; }
+    .story-card p { margin-top: 6px; color: #dbeafe; }
+    .story-card:last-child p { font-size: 1.5rem; font-weight: 700; line-height: 1.35; color: #fff; }
+    .story-card .button { margin-top: 20px; background: #fff; color: #173a9c; }
+    .story-room svg { display: block; width: 100%; max-height: min(230px, 28vh); }
+    .story-card dl { margin: 0; }
+    .story-card dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #ffffff26; }
+    .story-card dt { display: flex; align-items: center; gap: 8px; }
+    .story-card dt i { width: 9px; height: 9px; border-radius: 3px; background: var(--c); box-shadow: 0 0 0 1px #fff; }
+    .story-card dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .story-keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .story-keys button { display: flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1px solid #ffffff40; border-radius: 20px; background: none; color: #fff; font-size: .85rem; font-weight: 600; }
+    .story-keys i { width: 10px; height: 10px; border-radius: 3px; }
+    .story-keys button:last-child i { display: none; }
+    .story-keys button[aria-current="true"] { background: #fff; color: #0b1740; }
+    .story-keys button[aria-current="true"] i { box-shadow: 0 0 0 1px #0b1740; }
+    .story-stage { display: flex; flex-direction: column; min-height: 0; }
+    .story-totals { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: center; }
+    .story-totals span { display: block; color: #bfdbfe; font-size: .9rem; }
+    .story-totals strong { display: block; font-size: clamp(1.9rem, 4.6vw, 3.4rem); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    #story-towers { flex: 1; min-height: 0; }
+    #story-towers svg { display: block; width: 100%; height: 100%; }
+    .slab { transition: transform .6s cubic-bezier(.2, .8, .3, 1), opacity .35s; }
+    .slab.waiting { opacity: 0; transform: translateY(-90px); }
+    @media (max-width: 800px) {
+      .story-pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; width: calc(100% - 30px); padding: 16px 0; }
+      .story-stage { grid-row: 2; }
+      .story-text { grid-row: 3; }
+      .story-card h3 { font-size: 1.15rem; }
+      .story-card p { font-size: .9rem; }
+      .story-card:last-child p { font-size: 1.1rem; }
+      .story-room { display: none; }
+      .story-card dl { margin-top: 8px; font-size: .9rem; }
+      .story-keys { gap: 5px; margin-top: 12px; }
+      .story-keys button { gap: 5px; padding: 5px 8px; font-size: .72rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .slab, .story-card { transition: none; } }
   </style>
 </head>
 <body>
@@ -326,11 +352,26 @@
         </div>
       </div>
 
-      <section class="section">
-        <div class="section-head"><div><h2>Where the money goes</h2><p>The brochure shows you the first one. Here are all four for your two picks.</p></div></div>
-        <div id="cost-scenes" class="scenes"></div>
-      </section>
+    </div>
 
+    <section id="story" class="story" aria-label="How the two bills add up">
+      <div class="story-pin">
+        <div class="story-head"><h2>What the whole course costs</h2><span id="story-unit"></span></div>
+        <div class="story-text">
+          <div id="story-steps" class="story-steps"></div>
+          <div class="story-keys"><button type="button" onclick="goStory(0)"><i style="background:#ffffff"></i>Tuition</button><button type="button" onclick="goStory(1)"><i style="background:#93c5fd"></i>Hostel</button><button type="button" onclick="goStory(2)"><i style="background:#3b82f6"></i>Food</button><button type="button" onclick="goStory(3)"><i style="background:#fbbf24"></i>Deposits</button><button type="button" onclick="goStory(4)"><i style="background:transparent"></i>Total</button></div>
+        </div>
+        <div class="story-stage">
+          <div class="story-totals">
+            <div><span id="story-name-0"></span><strong id="story-total-0"></strong></div>
+            <div><span id="story-name-1"></span><strong id="story-total-1"></strong></div>
+          </div>
+          <div id="story-towers"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
       <section class="section" id="subjects">
         <div class="section-head"><h2>Browse by subject</h2></div>
         <div class="subjects">
@@ -1282,44 +1323,113 @@
       return `<svg viewBox="-112 -82 224 210" aria-hidden="true">${s}</svg>`;
     }
 
-    const COSTS = [
-      { key: 'class', title: 'Tuition', blurb: 'The number on the brochure, plus any yearly rise.', lines: ['Brochure tuition', 'Tuition changes', 'Scholarship'], at: [8.1, 2.4, 7.6] },
-      { key: 'hostel', title: 'Hostel or rent', blurb: 'Where you sleep for the whole course.', lines: ['Hostel or rent'], at: [2.5, 3.8, 7] },
-      { key: 'food', title: 'Food and living', blurb: 'Mess, meals and day-to-day spending.', lines: ['Food and living'], at: [13.4, 4.2, 4] },
-      { key: 'office', title: 'Deposits', blurb: 'Paid up front. Ask what comes back.', lines: ['Deposits'], at: [3.4, 10.8, 3] }
+    /* ------------------------------------------------------------------
+       The one big scene: both bills stack up, block by block, as you scroll.
+       ------------------------------------------------------------------ */
+    const STACK = [
+      { key: 'class', title: 'First, the tuition', blurb: 'The number most brochures lead with.', color: '#ffffff', lines: ['Brochure tuition', 'Tuition changes', 'Scholarship', 'Stipend'] },
+      { key: 'hostel', title: 'Then a place to sleep', blurb: 'Hostel or rent for every year of the course.', color: '#93c5fd', lines: ['Hostel or rent'] },
+      { key: 'food', title: 'Then every meal', blurb: 'Mess, food and day-to-day spending.', color: '#3b82f6', lines: ['Food and living'] },
+      { key: 'office', title: 'And the deposits', blurb: 'Paid up front. Ask how much comes back.', color: '#fbbf24', lines: ['Deposits'] },
+      { title: 'This is the real bill', blurb: '' }
     ];
+    let storyStep = 0;
+    let storyData = null;
 
-    function costFor(cost, p, c) {
-      const sum = itemize(p, c).filter(l => cost.lines.includes(l.label)).reduce((total, l) => total + l.value, 0);
-      if (sum <= 0) return cost.key === 'food' ? 'In hostel fee' : 'None';
-      return formatForProg(sum, p.currency, true);
+    function stackSum(part, p, c) {
+      return itemize(p, c).filter(l => part.lines.includes(l.label)).reduce((total, l) => total + l.value, 0);
     }
 
-    // Labels float over the campus and show both picks; the scenes below repeat them in full.
-    function renderScenes(calcs) {
-      const campus = document.getElementById('campus');
-      if (!campus.firstChild) campus.innerHTML = campusSVG() + '<div id="campus-tags"></div>';
-      document.getElementById('campus-tags').innerHTML = COSTS.map(cost => {
-        const [x, y] = Iso.pt(...cost.at);
-        return `<button class="tag tag-${cost.key}" style="left:${((x + 240) / 530 * 100).toFixed(1)}%;top:${((y + 100) / 400 * 100).toFixed(1)}%" onclick="showCost('${cost.key}')">
-          <strong>${cost.title}</strong>${calcs.map(({ p, c }, i) => `<span class="col-${i}"><i></i>${costFor(cost, p, c)}</span>`).join('')}</button>`;
-      }).join('');
-      document.getElementById('cost-scenes').innerHTML = COSTS.map(cost => `
-        <article id="scene-${cost.key}" class="scene scene-${cost.key}">
-          <div class="scene-art">${roomSVG(cost.key)}</div>
-          <div class="scene-body">
-            <h3>${cost.title}</h3>
-            <p>${cost.blurb}</p>
-            <dl>${calcs.map(({ p, c }, i) => `<div class="col-${i}"><dt><i></i>${p.uni}</dt><dd>${costFor(cost, p, c)}</dd></div>`).join('')}</dl>
-          </div>
-        </article>`).join('');
+    // One block is a round amount of money, chosen so the dearer tower has about 20.
+    function blockSize(maxINR) {
+      const raw = maxINR / 20;
+      const power = Math.pow(10, Math.floor(Math.log10(raw)));
+      return [1, 2, 2.5, 5, 10].map(n => n * power).find(n => n >= raw);
     }
 
-    function showCost(key) {
-      const el = document.getElementById(`scene-${key}`);
-      el.scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto', block: 'center' });
-      el.classList.add('is-found');
-      setTimeout(() => el.classList.remove('is-found'), 1600);
+    function towerSVG(data) {
+      const { box, pt } = Iso;
+      const H = 0.5;
+      const xs = [[0, 7.4], [6.2, 1.2]];
+      let s = '';
+      xs.forEach(([x, y], i) => {
+        s += box(x - .5, y - .5, -.35, 4, 4, .35, i ? '#1d5f86' : '#2746a8');
+        let level = 0;
+        data.parts[i].forEach((amount, part) => {
+          let left = amount / data.block > .03 ? amount / data.block : 0;
+          let blocks = '';
+          // Fill what is left of the current block first, so every full block is worth the same.
+          while (left > 0.001) {
+            const room = 1 - (level % 1);
+            const take = Math.min(room, left);
+            const gap = take === room ? .07 : 0;
+            blocks += box(x, y, level * H, 3, 3, Math.max(.03, take * H - gap), STACK[part].color);
+            level += take;
+            left -= take;
+          }
+          s += `<g class="slab" data-part="${part}">${blocks}</g>`;
+        });
+      });
+      return `<svg viewBox="-215 -205 430 420" aria-hidden="true">${s}</svg>`;
+    }
+
+    function renderStory(calcs) {
+      const parts = calcs.map(({ p, c }) => STACK.slice(0, 4).map(part => convertAmount(stackSum(part, p, c), p.currency, 'INR')));
+      const block = blockSize(Math.max(...parts.map(list => list.reduce((a, b) => a + Math.max(0, b), 0))));
+      storyData = { calcs, parts, block };
+      document.getElementById('story-towers').innerHTML = towerSVG(storyData);
+      const target = displayCurrency === 'LOCAL' ? 'INR' : displayCurrency;
+      document.getElementById('story-unit').textContent = `Each block in the towers is ${formatValue(convertAmount(block, 'INR', target), target, true).replace('.0', '')}`;
+      document.getElementById('story-steps').innerHTML = STACK.map((part, n) => `
+        <div class="story-card" data-n="${n}">
+          <h3>${part.title}</h3>
+          <p>${part.key ? part.blurb : verdictText(calcs)}</p>
+          ${part.key ? `<div class="story-room">${roomSVG(part.key)}</div>
+          <dl>${calcs.map(({ p, c }, i) => `<div class="col-${i}"><dt><i></i>${p.uni}</dt><dd>${n ? '+ ' : ''}${formatForProg(stackSum(part, p, c), p.currency, true)}</dd></div>`).join('')}</dl>`
+          : '<button class="button" onclick="launchFromHome()">See full comparison</button>'}
+        </div>`).join('');
+      setStory(storyStep, true);
+    }
+
+    // Totals count up to what has been stacked so far.
+    function setStory(step, redraw) {
+      if (!storyData || (step === storyStep && !redraw)) return;
+      const before = redraw ? step : storyStep;
+      storyStep = step;
+      const story = document.getElementById('story');
+      story.querySelectorAll('.slab').forEach(el => el.classList.toggle('waiting', Number(el.dataset.part) > step));
+      story.querySelectorAll('.story-card').forEach(el => el.classList.toggle('on', Number(el.dataset.n) === step));
+      story.querySelectorAll('.story-keys button').forEach((el, n) => el.setAttribute('aria-current', n === step));
+      storyData.calcs.forEach(({ p, c }, i) => {
+        const upTo = s => s >= 4 ? c.netMid : STACK.slice(0, s + 1).reduce((total, part) => total + stackSum(part, p, c), 0);
+        const from = upTo(before), to = upTo(step);
+        const el = document.getElementById(`story-total-${i}`);
+        document.getElementById(`story-name-${i}`).textContent = p.uni;
+        const start = performance.now();
+        const tick = now => {
+          if (storyStep !== step) return;
+          const t = motionOK() ? Math.min(1, (now - start) / 600) : 1;
+          el.textContent = formatForProg(from + (to - from) * t, p.currency, true);
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        tick(start);
+      });
+    }
+
+    function storyScroll() {
+      const el = document.getElementById('story');
+      const room = el.offsetHeight - innerHeight;
+      if (room <= 0) return;
+      const progress = Math.max(0, Math.min(.999, -el.getBoundingClientRect().top / room));
+      setStory(Math.floor(progress * STACK.length));
+    }
+    addEventListener('scroll', storyScroll, { passive: true });
+    addEventListener('resize', storyScroll);
+
+    function goStory(step) {
+      const el = document.getElementById('story');
+      const top = el.getBoundingClientRect().top + scrollY + (step + .5) / STACK.length * (el.offsetHeight - innerHeight);
+      scrollTo({ top, behavior: motionOK() ? 'smooth' : 'auto' });
     }
 
     function renderHome() {
@@ -1328,7 +1438,9 @@
       const calcs = [0, 1].map(i => ({ p: homeProgram(i), c: calculateProgram(homeProgram(i)) }));
       document.getElementById('home-table').innerHTML = costRows(calcs);
       document.getElementById('home-answer').textContent = verdictText(calcs);
-      renderScenes(calcs);
+      const campus = document.getElementById('campus');
+      if (!campus.firstChild) campus.innerHTML = campusSVG();
+      renderStory(calcs);
       const count = new Set(PROGRAMS_DB.map(p => p.country)).size;
       document.getElementById('hero-facts').innerHTML = [`${PROGRAMS_DB.length} programs`, `${count} countries`, 'Official fee links on every comparison'].map(f => `<li>${f}</li>`).join('');
       calcs.forEach(({ p }, i) => {
