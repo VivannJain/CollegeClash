@@ -468,35 +468,43 @@
         mess: { 'Mess + Elec + Advances': { min: 44000, max: 56000 }, 'With Night Canteen / Extra': { min: 64000, max: 82000 } }
       },
       {
+        // Tuition: Group B (CSE, ECE, Mechanical, IT). Group A branches are cheaper.
+        // Hostel (room + veg mess; year 1 adds ₹15k admission + ₹15k caution): https://vit.ac.in/wp-content/uploads/2026/06/MH-First-Year-FEE-structure-Indian-NRI-FOREIGN-Category-2026-27.pdf
         id: 'vit-vellore-btech', uni: 'VIT Vellore', program: 'B.Tech (Cat 1–5 Matrix)', country: 'IN', city: 'Vellore, TN',
         currency: 'INR', stream: 'science', degreeIds: ['btech', 'bca'], years: 4, annualHike: 0,
-        nextStep: 'Direct Industry Entry', cycleLabel: '2025–26 Baseline', officialUrl: 'https://vit.ac.in/admissions',
-        brochureAnnual: 198000, cautionDeposit: 3000, stipendOffsetTotal: 0, medianCtcLabel: '~₹8–11 LPA (est.)',
+        nextStep: 'Direct Industry Entry', cycleLabel: '2026–27 Verified', officialUrl: 'https://vit.ac.in/admission/ug/fee-structure',
+        brochureAnnual: 195000, cautionDeposit: 3000, stipendOffsetTotal: 0, medianCtcLabel: '~₹8–11 LPA (est.)',
         traps: { major: 'Guaranteed at Entry', bond: 'No Work Bond', housing: 'Hostel Competitive Yr 2+', fee: 'Rank-Slab Cat 1–5' },
         quotas: {
-          'Category 1 (Merit)': { min: 198000, max: 210000 },
-          'Category 2': { min: 307000, max: 325000 },
-          'Category 3': { min: 405000, max: 420000 },
-          'Category 4': { min: 448000, max: 465000 },
-          'Category 5': { min: 493000, max: 520000 }
+          'Category 1 (Merit)': { min: 195000, max: 195000 },
+          'Category 2': { min: 304000, max: 304000 },
+          'Category 3': { min: 402000, max: 402000 },
+          'Category 4': { min: 445000, max: 445000 },
+          'Category 5': { min: 490000, max: 490000 }
         },
         housing: {
-          'Hostel (Non-AC Shared)': { year1: { min: 145000, max: 165000 }, annual: { min: 125000, max: 140000 } },
-          'Hostel (AC Shared)': { year1: { min: 215000, max: 245000 }, annual: { min: 190000, max: 215000 } },
-          'External PG': { year1: { min: 160000, max: 195000 }, annual: { min: 160000, max: 195000 } }
+          'Hostel (Non-AC Shared)': { year1: { min: 150700, max: 170900 }, annual: { min: 120700, max: 140900 } },
+          'Hostel (AC Shared)': { year1: { min: 177100, max: 241900 }, annual: { min: 147100, max: 211900 } },
+          'External PG + Food (est.)': { year1: { min: 204000, max: 247000 }, annual: { min: 204000, max: 247000 } }
         },
-        mess: { 'Standard Mess': { min: 44000, max: 52000 }, 'Special Catered Mess': { min: 62000, max: 74000 } }
+        mess: {
+          'Veg Mess (in hostel fee)': { min: 0, max: 0 },
+          'Non-Veg Mess Add-On': { min: 10200, max: 10200 },
+          'Special Mess Add-On': { min: 22900, max: 22900 }
+        }
       },
       {
+        // Published as 4-year totals, averaged per year: CSE ₹24,42,000 / $60,800 NRI; Mechanical ₹18,02,000 / $28,400 NRI (at ₹92.40).
+        // Mechanical: https://www.manipal.edu/academics/programs/btech-in-mechanical-engineering-mit-manipal
         id: 'mit-manipal-btech', uni: 'MIT Manipal', program: 'B.Tech / Core & CS', country: 'IN', city: 'Manipal, KA',
         currency: 'INR', stream: 'science', degreeIds: ['btech', 'bca', 'barch'], years: 4, annualHike: 0,
-        nextStep: 'Direct Industry Entry', cycleLabel: '2025–26 Baseline', officialUrl: 'https://manipal.edu/admissions',
-        brochureAnnual: 495000, cautionDeposit: 10000, stipendOffsetTotal: 0, medianCtcLabel: '~₹10–13 LPA (est.)',
+        nextStep: 'Direct Industry Entry', cycleLabel: '2026–27 Tuition Verified', officialUrl: 'https://www.manipal.edu/academics/programs/btech-computer-science-and-engineering-mit-manipal',
+        brochureAnnual: 610500, cautionDeposit: 10000, stipendOffsetTotal: 0, medianCtcLabel: '~₹10–13 LPA (est.)',
         traps: { major: 'Branch-Based Fee', bond: 'No Work Bond', housing: 'All Years On-Campus', fee: 'Annual Band Revision' },
         quotas: {
-          'CS / General MET': { min: 475000, max: 525000 },
-          'Core Tech Branches': { min: 360000, max: 410000 },
-          'NRI Quota': { min: 880000, max: 1050000 }
+          'CS / General MET': { min: 610500, max: 610500 },
+          'Core Tech Branches': { min: 450500, max: 450500 },
+          'NRI Quota': { min: 656040, max: 1404480 }
         },
         housing: {
           'Hostel (Non-AC)': { year1: { min: 120000, max: 135000 }, annual: { min: 110000, max: 125000 } },
@@ -519,17 +527,22 @@
         mess: { 'Regular Mess': { min: 48000, max: 56000 }, 'AC Dining Plan': { min: 62000, max: 74000 } }
       },
       {
+        // Hostel, year 1: https://webstor.srmist.edu.in/web_assets/downloads/2026/circular-for-all-first-year-btech-and-mtech-2026-boys.pdf
+        // Hostel, year 2: https://webstor.srmist.edu.in/web_assets/downloads/2026/srm-hostels-booking-schedule-boys-2nd-year-btech-mtech.pdf
         id: 'srm-btech', uni: 'SRM IST (KTR)', program: 'B.Tech / Computing', country: 'IN', city: 'Chennai, TN',
         currency: 'INR', stream: 'science', degreeIds: ['btech', 'bca', 'barch'], years: 4, annualHike: 0,
-        nextStep: 'Direct Industry Entry', cycleLabel: '2025–26 Baseline', officialUrl: 'https://www.srmist.edu.in/admission-india',
+        nextStep: 'Direct Industry Entry', cycleLabel: 'Tuition 2025–26 • Hostel 2026–27', officialUrl: 'https://www.srmist.edu.in/admission-india/engineering/',
         brochureAnnual: 400000, cautionDeposit: 10000, stipendOffsetTotal: 0, medianCtcLabel: '~₹6–9 LPA (est.)',
         traps: { major: 'Guaranteed at Entry', bond: 'No Work Bond', housing: 'Hostel Competitive Yr 2+', fee: 'Campus-Dependent' },
         quotas: { 'Category A (SRMJEEE)': { min: 400000, max: 460000 }, 'Category B / Mgmt': { min: 500000, max: 580000 } },
         housing: {
-          'Hostel (Non-AC)': { year1: { min: 130000, max: 145000 }, annual: { min: 120000, max: 135000 } },
-          'Hostel (AC Attached)': { year1: { min: 190000, max: 225000 }, annual: { min: 180000, max: 210000 } }
+          'Hostel (Non-AC)': { year1: { min: 45000, max: 100000 }, annual: { min: 45000, max: 80000 } },
+          'Hostel (AC Attached)': { year1: { min: 150000, max: 200000 }, annual: { min: 150000, max: 160000 } }
         },
-        mess: { 'Standard Mess': { min: 45000, max: 55000 }, 'International Mess': { min: 65000, max: 80000 } }
+        mess: {
+          'Standard Mess': { min: 73000, max: 73000 },
+          'Premium Mess': { min: 125000, max: 125000 }
+        }
       },
       {
         id: 'hku-beng', uni: 'HKU (Hong Kong)', program: 'B.Eng (STEM Non-Local)', country: 'HK', city: 'Hong Kong Island',
@@ -676,12 +689,16 @@
         mess: { 'Campus Cafeteria & Food': { min: 3600000, max: 4800000 } }
       },
       {
+        // BBA ₹4,75,000; B.Sc Finance ₹5,00,000. No NRI fee is published.
         id: 'nmims-bba', uni: 'NMIMS Mumbai', program: 'BBA / B.Sc Finance (ASMSOC)', country: 'IN', city: 'Mumbai, MH',
         currency: 'INR', stream: 'commerce', degreeIds: ['bba', 'econ'], years: 3, annualHike: 0,
-        nextStep: 'Often Followed by MBA', cycleLabel: '2025–26 Baseline', officialUrl: 'https://www.nmims.edu/admissions',
-        brochureAnnual: 350000, cautionDeposit: 5000, stipendOffsetTotal: 0, medianCtcLabel: '~₹6–8 LPA (UG est.)',
+        nextStep: 'Often Followed by MBA', cycleLabel: '2026–27 Tuition Verified', officialUrl: 'https://nmims.edu/docs/2027/NPAT_NCET_MST_NLAT-2027.pdf',
+        brochureAnnual: 475000, cautionDeposit: 5000, stipendOffsetTotal: 0, medianCtcLabel: '~₹6–8 LPA (UG est.)',
         traps: { major: 'Guaranteed at Entry', bond: 'No Work Bond', housing: 'No Guaranteed Hostel', fee: 'Mumbai Rent Shock' },
-        quotas: { 'General NPAT Merit': { min: 340000, max: 390000 }, 'NRI Quota': { min: 690000, max: 800000 } },
+        quotas: {
+          'General NPAT Merit': { min: 475000, max: 500000 },
+          'NRI Quota (2025–26 est.)': { min: 690000, max: 800000 }
+        },
         housing: {
           'University Residence': { year1: { min: 250000, max: 290000 }, annual: { min: 250000, max: 290000 } },
           'Vile Parle / Juhu Flat': { year1: { min: 300000, max: 380000 }, annual: { min: 300000, max: 380000 } }
@@ -689,15 +706,17 @@
         mess: { 'Tiffin Plan': { min: 65000, max: 80000 }, 'City Dining Outflow': { min: 95000, max: 130000 } }
       },
       {
+        // Low end: BBA. High end: B.Com Strategic Finance, https://christuniversity.in/courses/NTg4
+        // cautionDeposit holds the one-time ₹8,000 registration fee.
         id: 'christ-bba', uni: 'Christ University', program: 'BBA / B.Com / Econ (Central)', country: 'IN', city: 'Bengaluru, KA',
         currency: 'INR', stream: 'commerce', degreeIds: ['bba', 'econ', 'psych'], years: 3, annualHike: 0,
-        nextStep: 'Often Followed by MBA', cycleLabel: '2025–26 Baseline', officialUrl: 'https://christuniversity.in/admissions',
-        brochureAnnual: 226000, cautionDeposit: 5000, stipendOffsetTotal: 0, medianCtcLabel: '~₹5–7 LPA (est.)',
+        nextStep: 'Often Followed by MBA', cycleLabel: '2027–28 Tuition Verified', officialUrl: 'https://christuniversity.in/courses/NTYz',
+        brochureAnnual: 266000, cautionDeposit: 8000, stipendOffsetTotal: 0, medianCtcLabel: '~₹5–7 LPA (est.)',
         traps: { major: 'Guaranteed at Entry', bond: 'No Work Bond', housing: 'Limited Hostel Seats', fee: 'Domicile Fee Tiering' },
         quotas: {
-          'Karnataka Domicile': { min: 190000, max: 220000 },
-          'Other Indian States': { min: 250000, max: 285000 },
-          'NRI Category': { min: 400000, max: 470000 }
+          'Karnataka Domicile': { min: 266000, max: 289000 },
+          'Other Indian States': { min: 286000, max: 309000 },
+          'NRI Category': { min: 354000, max: 389000 }
         },
         housing: {
           'Campus Hostel (Limited)': { year1: { min: 85000, max: 105000 }, annual: { min: 80000, max: 95000 } },
@@ -706,25 +725,38 @@
         mess: { 'Basic Food Plan': { min: 45000, max: 55000 }, 'PG + Eateries': { min: 68000, max: 85000 } }
       },
       {
+        // NRI: $7,100/yr at ₹92.40. Hostel: twin and three-sharing; year 1 adds the ₹20k hostel deposit.
         id: 'scms-pune-bba', uni: 'Symbiosis (SCMS)', program: 'BBA (Pune)', country: 'IN', city: 'Pune, MH',
         currency: 'INR', stream: 'commerce', degreeIds: ['bba'], years: 3, annualHike: 0,
-        nextStep: 'Often Followed by MBA', cycleLabel: '2025–26 Baseline', officialUrl: 'https://www.scmspune.ac.in',
-        brochureAnnual: 380000, cautionDeposit: 20000, stipendOffsetTotal: 0, medianCtcLabel: '~₹6–8 LPA (est.)',
+        nextStep: 'Often Followed by MBA', cycleLabel: '2027–28 Verified', officialUrl: 'https://scmspune.ac.in/fees-structure',
+        brochureAnnual: 443000, cautionDeposit: 20000, stipendOffsetTotal: 0, medianCtcLabel: '~₹6–8 LPA (est.)',
         traps: { major: 'Guaranteed at Entry', bond: 'No Work Bond', housing: 'Limited Hostel Seats', fee: 'Optional 4th Hons Yr' },
-        quotas: { 'SET Merit Seat': { min: 380000, max: 420000 }, 'NRI Quota': { min: 580000, max: 680000 } },
+        quotas: {
+          'SET Merit Seat': { min: 443000, max: 443000 },
+          'NRI Quota (+$550 admin Yr 1)': { min: 656040, max: 656040 }
+        },
         housing: {
-          'Viman Nagar Hostel': { year1: { min: 180000, max: 215000 }, annual: { min: 170000, max: 200000 } },
+          'Viman Nagar Hostel': { year1: { min: 201000, max: 258600 }, annual: { min: 181000, max: 238600 } },
           'Off-Campus Shared Flat': { year1: { min: 200000, max: 250000 }, annual: { min: 200000, max: 250000 } }
         },
-        mess: { 'University Mess': { min: 55000, max: 68000 }, 'Special Meal Plan': { min: 75000, max: 90000 } }
+        mess: {
+          'University Mess': { min: 131600, max: 131600 },
+          'Off-Campus Food (est.)': { min: 75000, max: 90000 }
+        }
       },
       {
+        // B.Com: https://www.sju.edu.in/school-of-business/department-of-commerce/bachelor-of-commerce
         id: 'sju-bcom', uni: "St. Joseph's Univ.", program: 'BBA / B.Com Professional', country: 'IN', city: 'Bengaluru, KA',
         currency: 'INR', stream: 'commerce', degreeIds: ['bba', 'econ'], years: 3, annualHike: 0,
-        nextStep: 'Industry / CA / MBA', cycleLabel: '2025–26 Baseline', officialUrl: 'https://www.sju.edu.in',
-        brochureAnnual: 150000, cautionDeposit: 5000, stipendOffsetTotal: 0, medianCtcLabel: '~₹4–6 LPA (est.)',
+        nextStep: 'Industry / CA / MBA', cycleLabel: '2027–28 Tuition Verified', officialUrl: 'https://www.sju.edu.in/school-of-business/department-of-management/bachelor-of-business-administration',
+        brochureAnnual: 140000, cautionDeposit: 5000, stipendOffsetTotal: 0, medianCtcLabel: '~₹4–6 LPA (est.)',
         traps: { major: 'Guaranteed at Entry', bond: 'No Work Bond', housing: 'Off-Campus PG Needed', fee: 'Domicile Tiering' },
-        quotas: { 'Karnataka State Quota': { min: 140000, max: 170000 }, 'Non-Karnataka Indian': { min: 180000, max: 220000 } },
+        quotas: {
+          'BBA: Karnataka': { yearly: [140000, 145000, 150000] },
+          'BBA: Non-Karnataka': { yearly: [155000, 160000, 165000] },
+          'B.Com: Karnataka': { yearly: [110000, 115000, 120000] },
+          'B.Com: Non-Karnataka': { yearly: [125000, 130000, 135000] }
+        },
         housing: { 'Central Bangalore PG': { year1: { min: 160000, max: 210000 }, annual: { min: 160000, max: 210000 } } },
         mess: { 'PG Mess Plan': { min: 50000, max: 65000 } }
       },
@@ -776,13 +808,20 @@
         mess: { 'Mess Deposit (~₹54k/yr est.)': { min: 54000, max: 72000 }, 'Mess + Books & Campus Spend': { min: 110000, max: 150000 } }
       },
       {
+        // Residence ₹2,28,000 + essential services ₹5,400. Meals are pay-per-use, so the meal plans are estimates.
+        // Waiver bands: https://www.ashoka.edu.in/undergraduate-programme-scholarships/
         id: 'ashoka-ba', uni: 'Ashoka University', program: 'B.A. Liberal Arts / Econ', country: 'IN', city: 'Sonipat, HR',
         currency: 'INR', stream: 'arts', degreeIds: ['liberal', 'econ', 'psych'], years: 4, annualHike: 0,
-        nextStep: 'Policy / Consulting / Grad', cycleLabel: '2025–26 Baseline', officialUrl: 'https://www.ashoka.edu.in/admissions',
-        brochureAnnual: 920000, cautionDeposit: 25000, stipendOffsetTotal: 0, medianCtcLabel: '~₹9–12 LPA (est.)',
+        nextStep: 'Policy / Consulting / Grad', cycleLabel: '2027–28 Verified', officialUrl: 'https://www.ashoka.edu.in/undergraduate-fee-structure/',
+        brochureAnnual: 1122000, cautionDeposit: 145000, stipendOffsetTotal: 0, medianCtcLabel: '~₹9–12 LPA (est.)',
         traps: { major: 'Declare After Yr 1–2', bond: 'No Work Bond', housing: 'Fully Residential', fee: 'Need-Based Aid Varies' },
-        quotas: { 'Standard Tuition': { min: 890000, max: 980000 }, 'Need-Based Partial Aid': { min: 450000, max: 580000 } },
-        housing: { 'On-Campus AC Residence': { year1: { min: 245000, max: 275000 }, annual: { min: 240000, max: 265000 } } },
+        quotas: {
+          'Standard Tuition': { min: 1122000, max: 1122000 },
+          'Need-Based 50% Tuition Waiver': { min: 561000, max: 561000 }
+        },
+        housing: {
+          'On-Campus AC Residence': { year1: { min: 233400, max: 233400 }, annual: { min: 233400, max: 233400 } }
+        },
         mess: { 'Dining Hall Plan': { min: 70000, max: 85000 }, 'Dining + Food Court Flex': { min: 95000, max: 115000 } }
       },
       {
@@ -802,22 +841,34 @@
         mess: { 'Meals Included in Boarding': { min: 0, max: 0 }, 'Personal / Cafe Allowance': { min: 36000, max: 60000 } }
       },
       {
+        // Tuition, housing and services all rise 10%/yr. Housing after year 1 is the year 2-5 average; mess (all allied services) spans year 1 to year 5.
         id: 'jgu-ballb', uni: 'Jindal Global (JGLS)', program: 'B.A. LL.B / Liberal (5-Yr)', country: 'IN', city: 'Sonipat, HR',
-        currency: 'INR', stream: 'arts', degreeIds: ['ballb', 'liberal'], years: 5, annualHike: 0,
-        nextStep: 'Law Firms / Litigation', cycleLabel: '2025–26 Baseline', officialUrl: 'https://jgu.edu.in/admissions',
-        brochureAnnual: 720000, cautionDeposit: 50000, stipendOffsetTotal: 0, medianCtcLabel: '~₹12–16 LPA (Tier-1 est.)',
-        traps: { major: 'Guaranteed at Entry', bond: 'No Work Bond', housing: 'Residential AC Blocks', fee: 'High All-Inclusive Total' },
-        quotas: { 'Standard Tuition Band': { min: 675000, max: 775000 }, 'Merit Scholarship Tier': { min: 480000, max: 550000 } },
-        housing: { 'Global Residential AC': { year1: { min: 290000, max: 330000 }, annual: { min: 290000, max: 330000 } } },
-        mess: { 'Multi-Cuisine Mess': { min: 78000, max: 95000 } }
+        currency: 'INR', stream: 'arts', degreeIds: ['ballb', 'liberal'], years: 5, annualHike: 10,
+        nextStep: 'Law Firms / Litigation', cycleLabel: '2026–27 Verified', officialUrl: 'https://jgu.edu.in/opjgublog/5-year-integrated-law-course-in-delhi/',
+        brochureAnnual: 700000, cautionDeposit: 50000, stipendOffsetTotal: 0, medianCtcLabel: '~₹12–16 LPA (Tier-1 est.)',
+        traps: { major: 'Guaranteed at Entry', bond: 'No Work Bond', housing: 'Residential AC Blocks', fee: '10%/yr Fee Increase' },
+        quotas: {
+          'Standard Tuition Band': { min: 700000, max: 700000 },
+          'Merit Scholarship Tier (est.)': { min: 480000, max: 550000 }
+        },
+        housing: {
+          'Global Residential AC': { year1: { min: 231100, max: 231100 }, annual: { min: 294900, max: 294900 } }
+        },
+        mess: {
+          'Multi-Cuisine Mess': { min: 124900, max: 182900 }
+        }
       },
       {
+        // 2026-27 prospectus: https://www.symlaw.ac.in/assets/images/admissions/Final-BA-BBA-BCOM-LLB-Prospectus-23-08-2025-.pdf
         id: 'sls-pune-ballb', uni: 'Symbiosis Law (SLS)', program: 'B.A. / BBA LL.B (Pune)', country: 'IN', city: 'Pune, MH',
         currency: 'INR', stream: 'arts', degreeIds: ['ballb'], years: 5, annualHike: 0,
-        nextStep: 'Corp Law / Judiciary', cycleLabel: '2025–26 Baseline', officialUrl: 'https://www.symlaw.ac.in/admission-process',
-        brochureAnnual: 430000, cautionDeposit: 20000, stipendOffsetTotal: 0, medianCtcLabel: '~₹9–14 LPA (est.)',
+        nextStep: 'Corp Law / Judiciary', cycleLabel: '2026–27 Tuition Verified', officialUrl: 'https://www.symlaw.ac.in/five-year-process.php',
+        brochureAnnual: 506000, cautionDeposit: 20000, stipendOffsetTotal: 0, medianCtcLabel: '~₹9–14 LPA (est.)',
         traps: { major: 'Guaranteed at Entry', bond: 'No Work Bond', housing: 'Hostel Competitive', fee: 'Annual Band Revision' },
-        quotas: { 'SLAT Open Merit': { min: 420000, max: 460000 }, 'NRI Quota': { min: 650000, max: 750000 } },
+        quotas: {
+          'SLAT Open Merit': { min: 506000, max: 506000 },
+          'NRI Quota (+$550 admin Yr 1)': { min: 759000, max: 759000 }
+        },
         housing: {
           'SLS Student Residence': { year1: { min: 190000, max: 230000 }, annual: { min: 180000, max: 215000 } },
           'Off-Campus PG': { year1: { min: 210000, max: 260000 }, annual: { min: 210000, max: 260000 } }
@@ -825,18 +876,23 @@
         mess: { 'Law School Mess': { min: 58000, max: 70000 } }
       },
       {
+        // Tuition rises ₹5,000/yr, other fees 5%/yr. NRI: $10,000 tuition at ₹92.40 + the same other fees. No separate MP-domicile fee.
+        // cautionDeposit: ₹12,100 admission + ₹15,000 refundable deposits.
         id: 'nliu-ballb', uni: 'NLIU Bhopal (NLU)', program: 'B.A. LL.B (Hons)', country: 'IN', city: 'Bhopal, MP',
         currency: 'INR', stream: 'arts', degreeIds: ['ballb'], years: 5, annualHike: 0,
-        nextStep: 'Tier-1 Law / Courts', cycleLabel: '2025–26 Baseline', officialUrl: 'https://www.nliu.ac.in',
-        brochureAnnual: 170000, cautionDeposit: 15000, stipendOffsetTotal: 0, medianCtcLabel: '~₹14–18 LPA (est.)',
-        traps: { major: 'Guaranteed at Entry', bond: 'No Work Bond', housing: 'All Years On-Campus', fee: 'Public NLU Low Tuition' },
+        nextStep: 'Tier-1 Law / Courts', cycleLabel: '2027–28 Tentative', officialUrl: 'https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/NLIU.pdf',
+        brochureAnnual: 225500, cautionDeposit: 27100, stipendOffsetTotal: 0, medianCtcLabel: '~₹14–18 LPA (est.)',
+        traps: { major: 'Guaranteed at Entry', bond: 'No Work Bond', housing: 'All Years On-Campus', fee: 'Rises Every Year' },
         quotas: {
-          'All-India General (CLAT)': { min: 190000, max: 220000 },
-          'MP State Domicile': { min: 150000, max: 180000 },
-          'NRI Sponsored Quota': { min: 450000, max: 550000 }
+          'All Indian Students (CLAT)': { yearly: [225500, 233725, 242111, 250667, 259400] },
+          'NRI Sponsored Quota': { yearly: [988500, 991725, 995111, 998667, 1002400] }
         },
-        housing: { 'Campus Hostel': { year1: { min: 70000, max: 85000 }, annual: { min: 65000, max: 80000 } } },
-        mess: { 'Student Mess Committee': { min: 45000, max: 55000 } }
+        housing: {
+          'Campus Hostel': { year1: { min: 31400, max: 31400 }, annual: { min: 32970, max: 38170 } }
+        },
+        mess: {
+          'Student Mess Committee': { min: 47600, max: 57860 }
+        }
       }
     ];
 
