@@ -234,60 +234,25 @@
       @keyframes grow { from { transform: scaleX(0); } }
     }
 
-    /* Playful layer: illustration, VS badge, confetti */
-    :root { --sun: #ffd23f; --coral: #ff6b6b; --mint: #34d399; }
-    .hero { position: relative; overflow: hidden; }
-    .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff38 1.5px, transparent 2px); background-size: 26px 26px; -webkit-mask: linear-gradient(100deg, transparent 40%, #000); mask: linear-gradient(100deg, transparent 40%, #000); }
-    .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: center; }
-    .hero h1 em { position: relative; color: var(--sun); white-space: nowrap; }
-    .hero h1 em svg { position: absolute; left: -2%; bottom: -.16em; width: 104%; height: .28em; overflow: visible; }
-    .art { width: 100%; max-width: 390px; justify-self: end; overflow: visible; }
-    .cmp-head .pick { position: relative; }
-    .vs { display: grid; place-items: center; width: 74px; height: 74px; margin: 0 auto 30px; background: var(--sun); color: #172554; font-size: 1.5rem; font-weight: 900; font-style: italic;
-      clip-path: polygon(50% 0, 61% 16%, 79% 7%, 80% 27%, 100% 29%, 88% 45%, 100% 62%, 81% 67%, 83% 89%, 63% 83%, 52% 100%, 39% 84%, 20% 93%, 18% 72%, 0 68%, 12% 52%, 0 35%, 19% 30%, 17% 10%, 37% 17%); }
-    .lift .cmp-head > :first-child { align-self: center; text-align: center; }
-    .lift .cmp-head .fine { display: block; margin-top: -20px; font-size: .84rem; }
-    .dice { border-style: dashed; }
-    .answer { position: relative; clear: both; }
-    .lift .key { float: left; margin-bottom: 8px; }
-    .hero h1 { font-size: clamp(2.3rem, 4.6vw, 3.3rem); }
-    .answer p::before { content: "🎉"; margin-right: 10px; }
-    .verdict-banner { position: relative; overflow: hidden; }
-    .verdict-banner > * { position: relative; }
-    .col-0 { --c: #2563eb; } .col-1 { --c: #f0564f; } .col-2 { --c: #7c3aed; }
-    .avatar { border-radius: 50%; box-shadow: 0 0 0 3px var(--page), 0 0 0 5px var(--c); }
-    .who { margin-bottom: 12px; padding-left: 5px; gap: 14px; }
-    .best { background: var(--sun); color: #172554; font-size: .8rem; transform: rotate(-3deg); }
-    .best::before { content: "🏆 "; }
-    .meter { height: 12px; border-radius: 6px; }
-    .subject:nth-child(1) { --s: #2563eb; --bg: #e8f0ff; } .subject:nth-child(2) { --s: #0f9f6e; --bg: #e3f8ef; } .subject:nth-child(3) { --s: #e2554f; --bg: #ffeceb; }
-    .subject { position: relative; overflow: hidden; background: var(--bg); border: 0; }
-    :root[data-theme=dark] .subject { background: var(--soft); }
-    .subject::after { content: ""; position: absolute; right: -34px; top: -34px; width: 120px; height: 120px; border-radius: 50%; border: 18px solid var(--s); opacity: .16; }
-    .subject svg { background: var(--s); width: 54px; height: 54px; }
-    .subject b { color: var(--s); }
-    :root[data-theme=dark] .subject b { color: var(--blue-ink); }
-    #featured-clashes-grid .card { border-top: 6px solid var(--blue); }
-    #featured-clashes-grid .card:nth-child(2) { border-top-color: var(--coral); }
-    #featured-clashes-grid .card:nth-child(3) { border-top-color: var(--sun); }
-    .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-    .confetti i { position: absolute; top: -14px; width: 8px; height: 13px; border-radius: 2px; opacity: 0; }
-    @media (max-width: 700px) {
-      .hero .wrap { grid-template-columns: minmax(0, 1fr); }
-      .art { max-width: 250px; justify-self: center; }
-      .lift .cmp-head > :first-child { display: block; grid-column: 1 / -1; order: 0; }
-      .lift .cmp-head .col-0 { order: -1; }
-      .vs { width: 54px; height: 54px; margin: 6px auto; font-size: 1.1rem; }
-      .lift .cmp-head .fine { display: none; }
-    }
+    /* Live cost chart in the header */
+    .hero { background: radial-gradient(90% 130% at 80% 10%, #2f62e0 0%, #1b3fa8 45%, #0d1b4c 100%); }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+    .hero h1 { font-size: clamp(2.3rem, 4.8vw, 3.4rem); }
+    .hero h1 em { color: #8ab4ff; }
+    .gapchart { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 22px 26px 18px; border: 1px solid #ffffff24; border-radius: 20px; background: #ffffff0f; }
+    .gapchart figure { display: flex; flex-direction: column; justify-content: flex-end; margin: 0; min-width: 0; text-align: center; }
+    .gapchart b { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .gapchart .stack-bar { display: flex; flex-direction: column-reverse; width: min(100%, 92px); margin: 10px auto 12px; border-radius: 8px 8px 2px 2px; overflow: hidden; }
+    .gapchart .stack-bar i { display: block; background: #fff; }
+    .gapchart .stack-bar i + i { background: #60a5fa; }
+    .gapchart figcaption { font-size: .86rem; line-height: 1.3; color: #dbeafe; min-height: 2.6em; }
+    .gapchart p { grid-column: 1 / -1; display: flex; justify-content: center; gap: 18px; margin: 0; padding-top: 12px; border-top: 1px solid #ffffff24; font-size: .8rem; color: #c7d6f8; }
+    .gapchart p i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; background: #fff; }
+    .gapchart p span + span i { background: #60a5fa; }
+    @media (max-width: 700px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
     @media (prefers-reduced-motion: no-preference) {
-      .art .float { animation: float 4s ease-in-out infinite alternate; }
-      .art .float.late { animation-delay: -2s; animation-duration: 5s; }
-      @keyframes float { to { transform: translateY(-12px); } }
-      .vs { animation: pop .6s cubic-bezier(.3, 1.8, .5, 1) both; }
-      @keyframes pop { from { transform: scale(0) rotate(-90deg); } }
-      .confetti i { animation: fall var(--t) ease-in var(--d) forwards; }
-      @keyframes fall { 0% { opacity: 1; transform: translateY(0) rotate(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(150px) rotate(var(--r)); } }
+      .gapchart .stack-bar { animation: rise .7s cubic-bezier(.2, .8, .2, 1) both; transform-origin: bottom; }
+      @keyframes rise { from { transform: scaleY(0); } }
     }
   </style>
 </head>
@@ -320,51 +285,26 @@
     <section class="hero">
       <div class="wrap">
         <div>
-          <h1>Compare what college <em>really<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C25 2 70 1 98 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></em> costs</h1>
+          <h1>Compare what college <em>really</em> costs</h1>
           <p>Tuition, hostel and food added up, not just the brochure number.</p>
           <ul id="hero-facts" class="hero-facts"></ul>
         </div>
-        <svg class="art" viewBox="0 0 360 260" aria-hidden="true">
-          <circle cx="190" cy="132" r="112" fill="#ffffff1f"/>
-          <g stroke="#172554" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M96 214V122l92-52 92 52v92z" fill="#fff"/>
-            <path d="M84 126l104-60 104 60" fill="none"/>
-            <path d="M188 70V34" fill="none"/><path d="M188 36h34l-9 10 9 10h-34z" fill="#ff6b6b"/>
-            <circle cx="188" cy="118" r="17" fill="#ffd23f"/><path d="M188 108v10l7 5" fill="none"/>
-            <path d="M172 214v-40a16 16 0 0132 0v40z" fill="#2563eb"/>
-            <path d="M115 152h26v26h-26zM235 152h26v26h-26z" fill="#bfdbfe"/>
-            <path d="M66 214h250" fill="none"/>
-            <g class="float">
-              <path d="M40 62l44-20 44 20-44 20z" fill="#172554"/><path d="M60 74v20c12 10 36 10 48 0V74" fill="#2563eb"/><path d="M122 66v28" fill="none"/><circle cx="122" cy="99" r="6" fill="#ffd23f"/>
-            </g>
-            <g class="float late">
-              <circle cx="307" cy="78" r="30" fill="#ffd23f"/><text x="307" y="90" text-anchor="middle" font-size="34" font-weight="800" fill="#172554" stroke="none" font-family="Inter, system-ui, sans-serif">₹</text>
-            </g>
-            <g class="float">
-              <path d="M300 160l48-18-18 46-10-18z" fill="#fff"/><path d="M320 170l28-28" fill="none"/>
-            </g>
-            <g class="float late">
-              <path d="M20 190h50v14H20zM26 176h42v14H26z" fill="#34d399"/><path d="M22 162h46v14H22z" fill="#ff6b6b"/>
-            </g>
-          </g>
-        </svg>
+        <div id="hero-chart" class="gapchart"></div>
       </div>
     </section>
     <div class="wrap">
       <div class="lift">
         <div class="cmp">
           <div class="cmp-row cmp-head">
-            <div><span class="vs" aria-hidden="true">VS</span><span class="fine">Search any two</span></div>
+            <span class="fine">Search any two colleges</span>
             <div class="pick col-0"><div class="who"><span id="home-a-avatar" class="avatar"></span><b>First college</b></div><input id="home-a" list="program-list" type="text" autocomplete="off" aria-label="First program, type to search" onfocus="openHomeSearch(0)" onblur="closeHomeSearch(0)" oninput="setHomePick(0, this.value)" /><span id="home-a-sub" class="sub"></span></div>
             <div class="pick col-1"><div class="who"><span id="home-b-avatar" class="avatar"></span><b>Second college</b></div><input id="home-b" list="program-list" type="text" autocomplete="off" aria-label="Second program, type to search" onfocus="openHomeSearch(1)" onblur="closeHomeSearch(1)" oninput="setHomePick(1, this.value)" /><span id="home-b-sub" class="sub"></span></div>
             <datalist id="program-list"></datalist>
           </div>
           <div id="home-table" class="cmp-body" role="table" aria-live="polite"></div>
         </div>
-        <button class="button dice" style="margin-top:14px;float:right" onclick="surpriseMe()">🎲 Surprise me</button>
         <p class="key"><span><i></i>Brochure tuition</span><span><i class="soft"></i>What comes on top</span></p>
         <div class="answer">
-          <span id="home-confetti" class="confetti" aria-hidden="true"></span>
           <p id="home-answer" aria-live="polite"></p>
           <button class="button" onclick="launchFromHome()">See full comparison</button>
         </div>
@@ -437,7 +377,6 @@
   <!-- STEP 5: THE CLASH -->
   <main id="screen-5" class="screen wrap hidden">
     <div class="verdict-banner">
-      <span id="arena-confetti" class="confetti" aria-hidden="true"></span>
       <h1 id="verdict"></h1>
       <p id="sim-college-names" class="lede"></p>
       <div class="row" style="margin-top:22px">
@@ -1078,7 +1017,7 @@
     let activeFlagProgId = null;
 
     // Chart line colours, one per program.
-    const SERIES = { light: ['#2563eb', '#e2463f', '#7c3aed'], dark: ['#8ab4ff', '#ff8f85', '#c4b5fd'] };
+    const SERIES = { light: ['#2563eb', '#0e7490', '#6d28d9'], dark: ['#8ab4ff', '#22d3ee', '#c4b5fd'] };
     const seriesColor = (idx, theme = document.documentElement.dataset.theme) => SERIES[theme === 'dark' ? 'dark' : 'light'][idx % 3];
     const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1205,38 +1144,16 @@
     const homeInput = i => document.getElementById(i ? 'home-b' : 'home-a');
     const homeProgram = i => PROGRAMS_DB.find(p => p.id === homePicks[i]);
 
-    // A short burst of paper when there is a new result to show.
-    function confetti(id) {
-      const box = document.getElementById(id);
-      if (!box || !motionOK()) return;
-      const colors = ['#ffd23f', '#ff6b6b', '#34d399', '#93c5fd', '#fff'];
-      box.innerHTML = Array.from({ length: 36 }, (_, i) =>
-        `<i style="left:${Math.random() * 100}%;background:${colors[i % colors.length]};--t:${1 + Math.random()}s;--d:${Math.random() * .4}s;--r:${Math.random() * 720 - 360}deg"></i>`).join('');
-    }
-
-    // Count the big totals up to their value. The final text is restored exactly.
-    function countUp(root) {
-      if (!motionOK()) return;
-      root.querySelectorAll('.total').forEach(el => {
-        const text = el.textContent, match = text.match(/\d+(\.\d+)?/);
-        if (!match) return;
-        const end = parseFloat(match[0]), places = (match[0].split('.')[1] || '').length, start = performance.now();
-        const step = now => {
-          const t = Math.min(1, Math.max(0, (now - start) / 600));
-          el.textContent = t === 1 ? text : text.replace(match[0], (end * (1 - (1 - t) ** 3)).toFixed(places));
-          if (t < 1 && el.isConnected) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      });
-    }
-
-    // Two random programs that teach the same degree, so the comparison makes sense.
-    function surpriseMe() {
-      const degrees = Object.values(DEGREE_CATALOG).flat().map(d => PROGRAMS_DB.filter(p => p.degreeIds.includes(d.id))).filter(list => list.length > 1);
-      const list = [...degrees[Math.floor(Math.random() * degrees.length)]];
-      homePicks = [0, 1].map(() => list.splice(Math.floor(Math.random() * list.length), 1)[0].id);
-      renderHome();
-      confetti('home-confetti');
+    // The two picks as columns on one scale: white is brochure tuition, blue is the rest.
+    function renderHeroChart(calcs) {
+      const max = Math.max(...calcs.map(({ c }) => c.netMidINR)) || 1;
+      document.getElementById('hero-chart').innerHTML = calcs.map(({ p, c }) => {
+        const base = Math.min(c.netMidINR, convertAmount(c.brochureTotal, p.currency, 'INR'));
+        const px = v => `${Math.round(v / max * 170)}px`;
+        return `<figure><b>${formatForProg(c.netMid, p.currency, true)}</b>
+          <span class="stack-bar" aria-hidden="true"><i style="height:${px(base)}"></i><i style="height:${px(c.netMidINR - base)}"></i></span>
+          <figcaption>${p.uni}</figcaption></figure>`;
+      }).join('') + '<p><span><i></i>Brochure tuition</span><span><i></i>What comes on top</span></p>';
     }
 
     function renderHome() {
@@ -1245,7 +1162,7 @@
       const calcs = [0, 1].map(i => ({ p: homeProgram(i), c: calculateProgram(homeProgram(i)) }));
       document.getElementById('home-table').innerHTML = costRows(calcs);
       document.getElementById('home-answer').textContent = verdictText(calcs);
-      countUp(document.getElementById('home-table'));
+      renderHeroChart(calcs);
       const count = new Set(PROGRAMS_DB.map(p => p.country)).size;
       document.getElementById('hero-facts').innerHTML = [`${PROGRAMS_DB.length} programs`, `${count} countries`, 'Official fee links on every comparison'].map(f => `<li>${f}</li>`).join('');
       calcs.forEach(({ p }, i) => {
@@ -1271,7 +1188,6 @@
       if (match.id === homePicks[1 - i]) return showToast('That one is already on the other bill');
       homePicks[i] = match.id;
       renderHome();
-      confetti('home-confetti');
     }
 
     function launchFromHome() {
@@ -1400,11 +1316,7 @@
         document.getElementById('program-search').value = '';
         renderContenders();
       }
-      if (step === 5) {
-        renderArena();
-        confetti('arena-confetti');
-        countUp(document.getElementById('sim-cards-grid'));
-      }
+      if (step === 5) renderArena();
       window.scrollTo(0, 0);
     }
 
