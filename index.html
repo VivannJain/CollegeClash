@@ -355,7 +355,7 @@
           Continue
         </button>
       </form>
-      <p class="text-[10px] text-slate-500 text-center">Stored locally in this browser preview. Never sold to lead brokers.</p>
+      <p id="signin-privacy" class="text-[10px] text-slate-500 text-center">Stored locally in this browser preview. Never sold to lead brokers.</p>
     </div>
   </div>
 
@@ -878,6 +878,39 @@
     }
     function safeSave(key, val) {
       try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    // Web3Forms access key: emails fee corrections and sign-ups to the site owner.
+    // The key is meant to be public. While it is empty, nothing leaves the browser.
+    const WEB3FORMS_KEY = '';
+
+    async function sendToOwner(subject, fields) {
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: 'College Clash', ...fields })
+        });
+        const data = await res.json();
+        return res.ok && data.success === true;
+      } catch { return false; }
+    }
+
+    // Only profiles marked sent === false are sent, so sign-ins made
+    // while the site said "stored locally" stay in the browser.
+    async function sendPendingSignUp() {
+      if (!WEB3FORMS_KEY || !userProfile || userProfile.sent !== false) return;
+      const profile = userProfile;
+      const ok = await sendToOwner('New College Clash sign-up', {
+        name: profile.name,
+        contact: profile.contact,
+        intake: profile.intake,
+        signed_up_at: profile.at
+      });
+      if (ok) {
+        profile.sent = true;
+        safeSave('cc_user', profile);
+      }
     }
 
     let userProfile = safeLoad('cc_user', null);
@@ -1502,7 +1535,9 @@
         intake: document.getElementById('si-intake').value,
         at: new Date().toISOString()
       };
+      if (WEB3FORMS_KEY) userProfile.sent = false;
       safeSave('cc_user', userProfile);
+      sendPendingSignUp();
       const act = pendingProtectedAction;
       closeSigninModal();
       showToast(`Signed in as ${userProfile.name}`);
@@ -1690,20 +1725,40 @@
       document.getElementById('flag-modal').classList.remove('hidden');
     }
 
-    function submitFeeFlag(e) {
+    async function submitFeeFlag(e) {
       e.preventDefault();
-      const flags = safeLoad('cc_fee_flags', []);
-      flags.push({
+      const button = e.target.querySelector('button[type="submit"]');
+      if (button.disabled) return;
+      const flag = {
         progId: activeFlagProgId,
         url: document.getElementById('flag-url').value.trim(),
         note: document.getElementById('flag-note').value.trim(),
         at: new Date().toISOString()
-      });
+      };
+      if (WEB3FORMS_KEY) {
+        const p = PROGRAMS_DB.find(x => x.id === flag.progId);
+        button.disabled = true;
+        const ok = await sendToOwner(`Fee correction: ${p.uni}`, {
+          college: p.uni,
+          program: p.program,
+          program_id: flag.progId,
+          note: flag.note,
+          source_link: flag.url || 'Not given',
+          reported_at: flag.at
+        });
+        button.disabled = false;
+        if (!ok) {
+          showToast('Could not send your correction. Please try again.');
+          return;
+        }
+      }
+      const flags = safeLoad('cc_fee_flags', []);
+      flags.push(flag);
       safeSave('cc_fee_flags', flags);
       document.getElementById('flag-modal').classList.add('hidden');
       document.getElementById('flag-url').value = '';
       document.getElementById('flag-note').value = '';
-      showToast('Fee flag saved locally (connect Formspree/Sheets in Stage 2).');
+      showToast(WEB3FORMS_KEY ? 'Thanks! Your correction was sent.' : 'Correction saved in this browser.');
     }
 
     async function loadLiveFXRates() {
@@ -1750,6 +1805,11 @@
     updateSavedPill();
     goToStep(1);
     loadLiveFXRates();
+    if (WEB3FORMS_KEY) {
+      document.getElementById('signin-privacy').textContent =
+        'We send these details to the College Clash team by email, using Web3Forms. Never sold to lead brokers.';
+    }
+    sendPendingSignUp();
   </script>
 </body>
 </html>
