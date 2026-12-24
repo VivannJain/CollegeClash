@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CollegeClash · What a degree really costs</title>
   <meta name="description" content="Compare what universities advertise with what you would actually pay: tuition, hostel, food, deposits and scholarships across India, Singapore, Hong Kong, Japan and South Korea." />
-  <meta name="theme-color" content="#ffffff" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 19V9h5v10zM13 19V5h5v14z' fill='%23fff'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#f6f3ee" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2314120f'/%3E%3Cpath d='M6 19V9h5v10zM13 19V5h5v14z' fill='%23fff'/%3E%3C/svg%3E" />
   <script>
     // Set the theme before first paint so the page never flashes the wrong colours.
     try {
@@ -17,17 +17,17 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      --page: #ffffff; --soft: #f9fafb; --ink: #111827; --muted: #6b7280; --hair: #e5e7eb; --edge: #d1d5db;
-      --blue: #5b3df5; --blue-ink: #4527d9; --tint: #f4f1ff; --bad: #b42318; --focus: #5b3df5; --brochure: #c3cad5;
+      --page: #f6f3ee; --soft: #efeae2; --ink: #14120f; --muted: #6b655c; --hair: #d5cec2; --edge: #b9b1a3;
+      --blue: #a3471f; --blue-ink: #8a3a17; --tint: #ede6da; --bad: #a11d12; --focus: #a3471f; --brochure: #c9c0b1;
     }
     :root[data-theme=dark] {
       color-scheme: dark;
-      --page: #0f1115; --soft: #161a21; --ink: #eef0f4; --muted: #9aa3b2; --hair: #262b35; --edge: #3a4150;
-      --blue: #6d55f7; --blue-ink: #b3a5ff; --tint: #1e1a36; --bad: #ff8f85; --focus: #b3a5ff; --brochure: #4b5466;
+      --page: #15130f; --soft: #1d1a15; --ink: #f1ede5; --muted: #a9a195; --hair: #37322a; --edge: #524b40;
+      --blue: #c96a3d; --blue-ink: #eb9a70; --tint: #252119; --bad: #ff8f85; --focus: #eb9a70; --brochure: #5a5347;
     }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; }
@@ -48,7 +48,7 @@
     .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 20px; border: 1px solid var(--edge); border-radius: 10px; background: var(--page); font-weight: 600; font-size: .95rem; text-decoration: none; }
     .button:hover { background: var(--soft); }
     .button--go { background: var(--blue); border-color: var(--blue); color: #fff; }
-    .button--go:hover { background: #4527d9; }
+    .button--go:hover { background: #8a3a17; }
     .button:disabled { opacity: .45; cursor: not-allowed; }
     .link { padding: 6px 0; border: 0; background: none; color: var(--blue-ink); font-size: .9rem; font-weight: 500; }
     .link:hover { text-decoration: underline; }
@@ -169,165 +169,77 @@
     }
     @media (prefers-reduced-motion: no-preference) { .bar i { transition: width .3s ease-out; } }
 
-    /* Colour and depth */
-    .site-head { background: #fff; }
-    :root[data-theme=dark] .site-head { background: var(--page); }
+    /* Editorial look: paper, ink, serif headlines, hairline rules */
+    h1, h2, h3, .total, .answer p, .stream-fee, .sbs-total, .brand { font-family: Newsreader, Georgia, serif; font-weight: 500; letter-spacing: -.01em; }
+    .brand { font-size: 1.55rem; }
+    .brand b { font-weight: 500; color: inherit; }
+    .site-head { border-bottom: 1px solid var(--ink); }
+    .wrap { width: min(1100px, calc(100% - 48px)); }
+    .button, .nav-box, .pick input, .cmp select, .field input, .field select, .field textarea { border-radius: 2px; }
+    .rows, .cmp-body, .card, .choice, .summary, .modal, .switch, .switch button, .name, .avatar { border-radius: 2px; }
+    .button--go { background: var(--ink); border-color: var(--ink); color: var(--page); }
+    .button--go:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .entry h1 { font-size: clamp(2rem, 4.4vw, 3rem); }
+
     #screen-1 { padding-top: 0; }
-    .hero { background: radial-gradient(120% 140% at 85% 0%, #8b6cff 0%, #5b3df5 38%, #1b1240 100%); color: #fff; padding: 52px 0 128px; }
-    .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.7rem); font-weight: 800; max-width: 17ch; }
-    .hero h1 em { font-style: normal; color: #ffb4a8; }
-    .hero p { margin-top: 14px; font-size: 1.1rem; color: #e4defc; max-width: 54ch; }
-    .hero-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
-    .hero-facts li { padding: 7px 14px; border: 1px solid #ffffff40; border-radius: 30px; background: #ffffff14; font-size: .88rem; font-weight: 600; }
-    .lift { position: relative; margin-top: -84px; padding: 22px; border: 1px solid var(--hair); border-radius: 20px; background: var(--page); box-shadow: 0 24px 60px -28px #2a176973; }
-    .lift .cmp-head { margin-bottom: 16px; }
-    .answer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: #1b1240; color: #fff; }
-    .answer p { font-size: clamp(1.1rem, 2.2vw, 1.35rem); font-weight: 700; letter-spacing: -.015em; }
-    .answer .button { border-color: #fff; background: #fff; color: #1b1240; }
+    .masthead h1 { max-width: 22ch; padding: 40px 0 34px; font-size: clamp(2.4rem, 5.6vw, 4.2rem); font-weight: 400; line-height: 1.02; letter-spacing: -.02em; }
+    .streams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--ink); }
+    .stream { display: flex; flex-direction: column; align-items: flex-start; padding: 24px 28px 24px 0; border: 0; background: none; text-align: left; }
+    .stream + .stream { padding-left: 28px; border-left: 1px solid var(--hair); }
+    .stream strong { font: 500 1.8rem/1.1 Newsreader, Georgia, serif; }
+    .stream-desc { margin-top: 6px; color: var(--muted); font-size: .9rem; }
+    .stream-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 16px; width: 100%; margin-top: auto; padding-top: 26px; }
+    .stream-foot small { display: block; color: var(--muted); font-size: .78rem; }
+    .stream-fee { display: block; font-size: 2.7rem; font-weight: 400; line-height: 1.05; }
+    .stream-go { border-bottom: 2px solid var(--blue); font-size: .9rem; font-weight: 600; }
+    .stream:hover strong { color: var(--blue-ink); }
 
-    .avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--c); color: #fff; font-size: .82rem; font-weight: 700; letter-spacing: .02em; }
+    .side { margin-top: 56px; }
+    .side .section-head { align-items: baseline; }
+    .side h2, .section h2 { font-size: clamp(1.7rem, 3vw, 2.1rem); }
+    .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 22px; }
     .who { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; min-width: 0; }
-    .who b { line-height: 1.25; }
-    .col-0 { --c: #5b3df5; } .col-1 { --c: #e0523f; } .col-2 { --c: #6d28d9; }
-    .amount { display: block; }
-    .meter { display: flex; height: 8px; margin-top: 7px; border-radius: 4px; overflow: hidden; background: var(--hair); }
-    .meter i { background: var(--c); } .meter i + i { opacity: .42; }
-    .best { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 20px; background: #dcfce7; color: #14532d; font-size: .76rem; font-weight: 700; }
-    .is-total .total { color: var(--ink); }
-    .key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; color: var(--muted); font-size: .82rem; }
-    .key i { display: inline-block; width: 14px; height: 8px; margin-right: 6px; border-radius: 4px; background: var(--blue); }
-    .key i + i { margin: 0; } .key i.soft { opacity: .42; }
-
-    .subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
-    .subject { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 22px; border: 1px solid var(--hair); border-radius: 18px; background: var(--tint); text-align: left; }
-    .subject svg { width: 46px; height: 46px; padding: 10px; border-radius: 14px; background: var(--blue); color: #fff; }
-    .subject strong { font-size: 1.2rem; letter-spacing: -.015em; }
-    .subject span { color: var(--muted); font-size: .92rem; }
-    .subject b { margin-top: auto; padding-top: 8px; color: var(--blue-ink); font-size: .9rem; }
-    .subject:hover { border-color: var(--blue); }
+    .who b { font-size: .9rem; }
+    .avatar { display: grid; place-items: center; flex: none; min-width: 36px; height: 26px; padding: 0 6px; background: var(--ink); color: var(--page); font-size: .72rem; font-weight: 600; }
+    .key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .82rem; }
+    .key i, .sbs-nums i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; }
+    .sbs-row { display: grid; grid-template-columns: 180px minmax(0, 1fr) 160px; gap: 8px 24px; align-items: center; padding: 18px 0; border-top: 1px solid var(--hair); }
+    .sbs-bar { display: flex; height: 14px; }
+    .sbs-bar i { display: block; height: 100%; }
+    .sbs-total { text-align: right; font-size: 2rem; line-height: 1; white-space: nowrap; }
+    .sbs-nums { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 2px 20px; color: var(--muted); font-size: .84rem; font-variant-numeric: tabular-nums; }
+    .sbs-nums b { color: var(--ink); font-weight: 600; }
+    .answer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 20px 0; border-block: 1px solid var(--ink); }
+    .answer p { font-size: clamp(1.3rem, 2.6vw, 1.75rem); }
+    .card:hover { border-color: var(--ink); }
     .card .pair > span { flex-wrap: wrap; gap: 2px 12px; }
     .card .pair .meter { flex-basis: 100%; margin: 0 0 6px; }
-    .entry h1 { font-weight: 800; }
-    .verdict-banner { padding: clamp(22px, 4vw, 34px); border-radius: 20px; background: radial-gradient(120% 160% at 90% 0%, #8b6cff 0%, #5b3df5 36%, #1b1240 100%); color: #fff; margin-bottom: 26px; }
-    .verdict-banner .lede { color: #e4defc; }
-    .verdict-banner .button { background: transparent; border-color: #ffffff80; color: #fff; }
-    .verdict-banner .button:hover { background: #ffffff1f; }
-    .verdict-banner .button--go { background: #fff; border-color: #fff; color: #1b1240; }
-    .verdict-banner .button--go:hover { background: #e4defc; }
-    .verdict-banner .link { color: #fff; }
-    .verdict-banner :focus-visible { outline-color: #fff; }
-    .cmp .name { height: 100%; display: flex; align-items: center; gap: 10px; border-top: 4px solid var(--c); }
-    .rows, .cmp-body, .card { box-shadow: 0 8px 24px -20px #2a176959; }
-    .button--go { box-shadow: 0 8px 18px -10px #5b3df5cc; }
+
+    .col-0 { --c: var(--ink); } .col-1 { --c: var(--blue); } .col-2 { --c: #8c6a18; }
+    :root[data-theme=dark] .col-2 { --c: #d9a441; }
+    .amount { display: block; }
+    .meter { display: flex; height: 8px; margin-top: 7px; overflow: hidden; background: var(--hair); }
+    .meter i { background: var(--c); } .meter i + i { opacity: .45; }
+    .best { display: inline-block; margin-top: 6px; border-bottom: 2px solid var(--blue); font-size: .76rem; font-weight: 700; }
+    .is-total .total { color: var(--ink); font-weight: 500; font-size: clamp(1.6rem, 3.2vw, 2.1rem); }
+    .verdict-banner { margin-bottom: 26px; padding: 0 0 26px; border-bottom: 1px solid var(--ink); }
+    .cmp .name { height: 100%; display: flex; align-items: center; gap: 10px; border-width: 4px 0 0; border-color: var(--c); padding-inline: 0; }
     #sim-cards-grid .cmp-head { align-items: stretch; }
-    @media (max-width: 700px) {
-      .hero { padding: 32px 0 108px; }
-      .lift { padding: 12px; }
-      .lift .cmp-head > .pick { grid-column: 1 / -1; }
-      .who .avatar { width: 30px; height: 30px; border-radius: 9px; font-size: .7rem; }
+
+    @media (max-width: 800px) {
+      .wrap, .site-head .wrap { width: calc(100% - 30px); }
+      .masthead h1 { padding: 26px 0 22px; }
+      .streams { grid-template-columns: minmax(0, 1fr); }
+      .stream, .stream + .stream { padding: 18px 0; border-left: 0; }
+      .stream + .stream { border-top: 1px solid var(--hair); }
+      .stream strong { font-size: 1.5rem; }
+      .stream-foot { padding-top: 14px; }
+      .stream-fee { font-size: 2.1rem; }
+      .picks { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .sbs-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .sbs-bar { grid-column: 1 / -1; grid-row: 2; }
+      .sbs-nums { grid-column: 1 / -1; }
       .cmp .name { flex-direction: column; align-items: flex-start; gap: 6px; }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .card, .subject { transition: transform .18s, border-color .18s, box-shadow .18s; }
-      button.card:hover, .subject:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -22px #2a17698c; }
-      .meter i { animation: grow .5s ease-out both; transform-origin: left; }
-      @keyframes grow { from { transform: scaleX(0); } }
-    }
-
-    /* Campus header and cost scenes */
-    .hero { padding: 28px 0 96px; }
-    .hero .wrap { display: grid; align-items: center; width: min(1200px, calc(100% - 48px)); grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px; }
-    .campus { position: relative; }
-    .campus svg { display: block; width: 100%; height: auto; overflow: visible; }
-    @media (max-width: 860px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
-    @media (max-width: 700px) {
-      .hero .wrap { width: calc(100% - 30px); }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .walk { animation: walk 3.2s ease-in-out infinite alternate; }
-      .walk.late { animation-delay: -1.6s; animation-duration: 4s; }
-      @keyframes walk { to { transform: translate(14px, 8px); } }
-    }
-
-    /* The stacking bills */
-    .story { height: 420vh; margin-top: 56px; background: radial-gradient(90% 60% at 65% 45%, #3a2483 0%, #140e2e 75%); color: #fff; }
-    .story-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px 40px; width: min(1140px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0; }
-    .story-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
-    .story-head h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2.2rem); }
-    .story-head span { color: #ffb4a8; font-size: .9rem; }
-    .story-text { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
-    .story-steps { display: grid; }
-    .story-card { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .35s, transform .35s, visibility .35s; }
-    .story-card.on { opacity: 1; visibility: visible; transform: none; }
-    .story-card h3 { font-size: 1.5rem; color: #fff; }
-    .story-card p { margin-top: 6px; color: #e4defc; }
-    .story-card:last-child p { font-size: 1.5rem; font-weight: 700; line-height: 1.35; color: #fff; }
-    .story-card .button { margin-top: 20px; background: #fff; color: #1b1240; }
-    .story-room svg { display: block; width: 100%; max-height: min(230px, 28vh); }
-    .story-card dl { margin: 0; }
-    .story-card dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #ffffff26; }
-    .story-card dt { display: flex; align-items: center; gap: 8px; }
-    .story-card dt i { width: 9px; height: 9px; border-radius: 3px; background: var(--c); box-shadow: 0 0 0 1px #fff; }
-    .story-card dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .story-keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-    .story-keys button { display: flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1px solid #ffffff40; border-radius: 20px; background: none; color: #fff; font-size: .85rem; font-weight: 600; }
-    .story-keys i { width: 10px; height: 10px; border-radius: 3px; }
-    .story-keys button:last-child i { display: none; }
-    .story-keys button[aria-current="true"] { background: #fff; color: #140e2e; }
-    .story-keys button[aria-current="true"] i { box-shadow: 0 0 0 1px #140e2e; }
-    .story-stage { display: flex; flex-direction: column; min-height: 0; }
-    .story-totals { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: center; }
-    .story-totals span { display: block; color: #ffb4a8; font-size: .9rem; }
-    .story-totals strong { display: block; font-size: clamp(1.9rem, 4.6vw, 3.4rem); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
-    #story-towers { flex: 1; min-height: 0; }
-    #story-towers svg { display: block; width: 100%; height: 100%; }
-    .slab { transition: transform .6s cubic-bezier(.2, .8, .3, 1), opacity .35s; }
-    .slab.waiting { opacity: 0; transform: translateY(-90px); }
-    @media (max-width: 800px) {
-      .story-pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; width: calc(100% - 30px); padding: 16px 0; }
-      .story-stage { grid-row: 2; }
-      .story-text { grid-row: 3; }
-      .story-card h3 { font-size: 1.15rem; }
-      .story-card p { font-size: .9rem; }
-      .story-card:last-child p { font-size: 1.1rem; }
-      .story-room { display: none; }
-      .story-card dl { margin-top: 8px; font-size: .9rem; }
-      .story-keys { gap: 5px; margin-top: 12px; }
-      .story-keys button { gap: 5px; padding: 5px 8px; font-size: .72rem; }
-    }
-    @media (prefers-reduced-motion: reduce) { .slab, .story-card { transition: none; } }
-
-    /* Streams first, in a violet and coral look */
-    .hero { background: radial-gradient(55% 75% at 92% 0%, #ff6b5766, transparent 65%), radial-gradient(80% 120% at 62% 8%, #5b3df5, transparent 72%), #140e2e; padding: 12px 0 100px; }
-    .campus { max-width: 470px; width: 100%; justify-self: end; }
-    .streams { position: relative; margin-top: -70px; padding: 22px; border: 1px solid var(--hair); border-radius: 24px; background: var(--page); box-shadow: 0 24px 60px -30px #2a176999; }
-    .streams h2 { margin-bottom: 14px; }
-    .stream-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .stream { --s: #5b3df5; display: flex; flex-direction: column; overflow: hidden; padding: 0; border: 1px solid var(--hair); border-radius: 18px; background: var(--page); text-align: left; }
-    .stream-commerce { --s: #0c8576; }
-    .stream-arts { --s: #d9482f; }
-    .stream-art { display: block; padding: 6px 0 0; background: color-mix(in srgb, var(--s) 13%, var(--page)); }
-    .stream-art svg { display: block; width: 100%; height: 130px; }
-    .stream-body { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 14px 16px 16px; border-top: 3px solid var(--s); }
-    .stream-body strong { font-size: 1.15rem; letter-spacing: -.015em; }
-    .stream-body > span { color: var(--muted); font-size: .9rem; }
-    .stream-body .stream-meta { color: var(--ink); font-weight: 600; }
-    .stream-body b { margin-top: auto; padding-top: 8px; color: var(--s); font-size: .9rem; }
-    :root[data-theme=dark] .stream-body b { color: color-mix(in srgb, var(--s) 45%, #fff); }
-    .stream:hover { border-color: var(--s); }
-    @media (prefers-reduced-motion: no-preference) { .stream { transition: transform .18s, box-shadow .18s; } .stream:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -22px var(--s); } }
-    .pair-head { margin: 48px 0 14px; }
-    .wrap > .lift { margin-top: 0; }
-    @media (max-width: 800px) {
-      .hero .hero-facts { display: none; }
-      .campus { max-width: 270px; justify-self: center; }
-      .streams { padding: 12px; }
-      .stream-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-      .stream { flex-direction: row; }
-      .stream-art { display: flex; align-items: center; flex: 0 0 108px; padding: 0; }
-      .stream-art svg { height: auto; }
-      .stream-body { border-top: 0; border-left: 3px solid var(--s); padding: 11px 12px; }
-      .stream-body b { display: none; }
     }
   </style>
 </head>
@@ -357,73 +269,37 @@
 
   <!-- STEP 1: HOME -->
   <main id="screen-1" class="screen">
-    <section class="hero">
-      <div class="wrap">
-        <div>
-          <h1>Compare what college <em>really</em> costs</h1>
-          <p>Tuition, hostel and food added up, not just the brochure number.</p>
-          <ul id="hero-facts" class="hero-facts"></ul>
-        </div>
-        <div id="campus" class="campus"></div>
-      </div>
-    </section>
     <div class="wrap">
-      <section id="subjects" class="streams">
-        <h2>Pick your stream</h2>
-        <div class="stream-grid">
-          <button onclick="selectStream('science')" class="stream stream-science">
-            <span class="stream-art" id="art-science"></span>
-            <span class="stream-body"><strong>Science &amp; Tech</strong><span>B.Tech, B.Eng, computing and architecture</span><span class="stream-meta" id="meta-science"></span><b>See degrees →</b></span>
-          </button>
-          <button onclick="selectStream('commerce')" class="stream stream-commerce">
-            <span class="stream-art" id="art-commerce"></span>
-            <span class="stream-body"><strong>Commerce &amp; Management</strong><span>BBA, economics, CA, CS, CFA and five-year MBA</span><span class="stream-meta" id="meta-commerce"></span><b>See degrees →</b></span>
-          </button>
-          <button onclick="selectStream('arts')" class="stream stream-arts">
-            <span class="stream-art" id="art-arts"></span>
-            <span class="stream-body"><strong>Arts, Humanities &amp; Law</strong><span>Law, liberal arts, psychology and media</span><span class="stream-meta" id="meta-arts"></span><b>See degrees →</b></span>
-          </button>
+      <div class="masthead"><h1>What a degree really costs, before you sign up for it.</h1></div>
+      <section id="subjects" class="streams" aria-label="Pick your stream">
+        <button onclick="selectStream('science')" class="stream">
+          <strong>Science &amp; Tech</strong><span class="stream-desc">B.Tech, B.Eng, computing and architecture</span>
+          <span class="stream-foot"><span><small>Full course from</small><span class="stream-fee" id="fee-science"></span></span><span class="stream-go" id="meta-science"></span></span>
+        </button>
+        <button onclick="selectStream('commerce')" class="stream">
+          <strong>Commerce &amp; Management</strong><span class="stream-desc">BBA, economics, CA, CS, CFA and five-year MBA</span>
+          <span class="stream-foot"><span><small>Full course from</small><span class="stream-fee" id="fee-commerce"></span></span><span class="stream-go" id="meta-commerce"></span></span>
+        </button>
+        <button onclick="selectStream('arts')" class="stream">
+          <strong>Arts, Humanities &amp; Law</strong><span class="stream-desc">Law, liberal arts, psychology and media</span>
+          <span class="stream-foot"><span><small>Full course from</small><span class="stream-fee" id="fee-arts"></span></span><span class="stream-go" id="meta-arts"></span></span>
+        </button>
+      </section>
+
+      <section class="side">
+        <div class="section-head"><h2>Side by side</h2><p class="key" id="sbs-key"></p></div>
+        <div class="picks">
+          <div class="pick col-0"><div class="who"><span id="home-a-avatar" class="avatar"></span><b>First college</b></div><input id="home-a" list="program-list" type="text" autocomplete="off" aria-label="First program, type to search" onfocus="openHomeSearch(0)" onblur="closeHomeSearch(0)" oninput="setHomePick(0, this.value)" /><span id="home-a-sub" class="sub"></span></div>
+          <div class="pick col-1"><div class="who"><span id="home-b-avatar" class="avatar"></span><b>Second college</b></div><input id="home-b" list="program-list" type="text" autocomplete="off" aria-label="Second program, type to search" onfocus="openHomeSearch(1)" onblur="closeHomeSearch(1)" oninput="setHomePick(1, this.value)" /><span id="home-b-sub" class="sub"></span></div>
+          <datalist id="program-list"></datalist>
+        </div>
+        <div id="sbs" aria-live="polite"></div>
+        <div class="answer">
+          <p id="home-answer" aria-live="polite"></p>
+          <button class="button button--go" onclick="launchFromHome()">See full comparison</button>
         </div>
       </section>
 
-      <div class="section-head pair-head"><h2>Or compare any two colleges</h2></div>
-      <div class="lift">
-        <div class="cmp">
-          <div class="cmp-row cmp-head">
-            <span class="fine">Search any two colleges</span>
-            <div class="pick col-0"><div class="who"><span id="home-a-avatar" class="avatar"></span><b>First college</b></div><input id="home-a" list="program-list" type="text" autocomplete="off" aria-label="First program, type to search" onfocus="openHomeSearch(0)" onblur="closeHomeSearch(0)" oninput="setHomePick(0, this.value)" /><span id="home-a-sub" class="sub"></span></div>
-            <div class="pick col-1"><div class="who"><span id="home-b-avatar" class="avatar"></span><b>Second college</b></div><input id="home-b" list="program-list" type="text" autocomplete="off" aria-label="Second program, type to search" onfocus="openHomeSearch(1)" onblur="closeHomeSearch(1)" oninput="setHomePick(1, this.value)" /><span id="home-b-sub" class="sub"></span></div>
-            <datalist id="program-list"></datalist>
-          </div>
-          <div id="home-table" class="cmp-body" role="table" aria-live="polite"></div>
-        </div>
-        <p class="key"><span><i></i>Brochure tuition</span><span><i class="soft"></i>What comes on top</span></p>
-        <div class="answer">
-          <p id="home-answer" aria-live="polite"></p>
-          <button class="button" onclick="launchFromHome()">See full comparison</button>
-        </div>
-      </div>
-
-    </div>
-
-    <section id="story" class="story" aria-label="How the two bills add up">
-      <div class="story-pin">
-        <div class="story-head"><h2>What the whole course costs</h2><span id="story-unit"></span></div>
-        <div class="story-text">
-          <div id="story-steps" class="story-steps"></div>
-          <div class="story-keys"><button type="button" onclick="goStory(0)"><i style="background:#ffffff"></i>Tuition</button><button type="button" onclick="goStory(1)"><i style="background:#ff9e8f"></i>Hostel</button><button type="button" onclick="goStory(2)"><i style="background:#8b6cff"></i>Food</button><button type="button" onclick="goStory(3)"><i style="background:#fbbf24"></i>Deposits</button><button type="button" onclick="goStory(4)"><i style="background:transparent"></i>Total</button></div>
-        </div>
-        <div class="story-stage">
-          <div class="story-totals">
-            <div><span id="story-name-0"></span><strong id="story-total-0"></strong></div>
-            <div><span id="story-name-1"></span><strong id="story-total-1"></strong></div>
-          </div>
-          <div id="story-towers"></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="wrap">
       <section class="section">
         <div class="section-head"><h2>Popular comparisons</h2><p class="fine">North America and Europe are coming next.</p></div>
         <div id="featured-clashes-grid" class="cards"></div>
@@ -488,7 +364,7 @@
     <section class="section">
       <div class="section-head"><div>
         <h2>Brochure price vs what you pay</h2>
-        <p>Grey is brochure tuition. Blue is what comes on top.</p>
+        <p>Grey is brochure tuition. Rust is what comes on top.</p>
       </div></div>
       <div id="shock-index-grid"></div>
     </section>
@@ -1113,7 +989,7 @@
     let activeFlagProgId = null;
 
     // Chart line colours, one per program.
-    const SERIES = { light: ['#5b3df5', '#e0523f', '#6d28d9'], dark: ['#b3a5ff', '#22d3ee', '#c4b5fd'] };
+    const SERIES = { light: ['#14120f', '#a3471f', '#8c6a18'], dark: ['#f1ede5', '#eb9a70', '#d9a441'] };
     const seriesColor = (idx, theme = document.documentElement.dataset.theme) => SERIES[theme === 'dark' ? 'dark' : 'light'][idx % 3];
     const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1240,265 +1116,36 @@
     const homeInput = i => document.getElementById(i ? 'home-b' : 'home-a');
     const homeProgram = i => PROGRAMS_DB.find(p => p.id === homePicks[i]);
 
-    /* ------------------------------------------------------------------
-       Isometric artwork, drawn as SVG. One campus stands for any pair of
-       colleges, so it stays the same however many programs are listed.
-       ------------------------------------------------------------------ */
-    const Iso = (() => {
-      const K = 0.866;
-      const pt = (x, y, z = 0) => [(x - y) * K * 20, (x + y) * 10 - z * 20];
-      const poly = (points, fill, extra = '') => `<polygon points="${points.map(p => pt(...p).map(n => n.toFixed(1)).join(',')).join(' ')}" fill="${fill}" ${extra}/>`;
-      const shade = (hex, k) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * k))).toString(16).padStart(2, '0')).join('');
-      const box = (x, y, z, w, d, h, c) =>
-        poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], shade(c, 0.9)) +
-        poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], shade(c, 0.74)) +
-        poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], c);
-      // Panels painted on the two faces the viewer can see.
-      const front = (x, y, z, w, h, c) => poly([[x, y, z], [x + w, y, z], [x + w, y, z + h], [x, y, z + h]], c);
-      const side = (x, y, z, d, h, c) => poly([[x, y, z], [x, y + d, z], [x, y + d, z + h], [x, y, z + h]], c);
-      const lit = n => (Math.sin(n * 91.7) * 4375.5 % 1 + 1) % 1 > 0.42 ? '#ffd98a' : '#4b3c8f';
-      const windows = (x, y, z, w, d, cols, sideCols, rows, seed) => {
-        let out = '';
-        for (let r = 0; r < rows; r++) {
-          for (let i = 0; i < cols; i++) out += front(x + 0.25 + i * (w - 0.3) / cols, y + d, z + 0.35 + r * 0.8, (w - 0.3) / cols - 0.2, 0.45, lit(seed + r * 13 + i));
-          for (let i = 0; i < sideCols; i++) out += side(x + w, y + 0.25 + i * (d - 0.3) / sideCols, z + 0.35 + r * 0.8, (d - 0.3) / sideCols - 0.2, 0.45, lit(seed + r * 7 + i + 40));
-        }
-        return out;
-      };
-      const ball = (x, y, z, r, c) => { const [cx, cy] = pt(x, y, z); return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${c}"/>`; };
-      const tree = (x, y, s = 1) => box(x - 0.08, y - 0.08, 0, 0.16, 0.16, 0.6 * s, '#8a6a52') + ball(x, y, 1.05 * s, 11 * s, '#2f9e79') + ball(x + 0.1, y - 0.15, 1.45 * s, 7.5 * s, '#4cc79a');
-      const person = (x, y, z, shirt, cls = '') => `<g class="${cls}">${box(x - 0.13, y - 0.13, z, 0.26, 0.26, 0.5, shirt)}${ball(x, y, z + 0.72, 3.8, '#f2bd94')}${ball(x - 0.02, y - 0.02, z + 0.83, 3, '#2b2440')}</g>`;
-      const lamp = (x, y) => box(x - 0.04, y - 0.04, 0, 0.08, 0.08, 1.2, '#221a4a') + ball(x, y, 1.3, 11, '#ffd98a33') + ball(x, y, 1.3, 3.5, '#ffe9b0');
-      return { pt, poly, box, front, side, windows, ball, tree, person, lamp };
-    })();
-
-    function campusSVG() {
-      const { poly, box, front, side, windows, ball, tree, person, lamp, pt } = Iso;
-      const flat = (x, y, w, d, c, z = 0) => poly([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], c);
-      let s = box(0, 0, -0.7, 16, 13, 0.7, '#5642ad');
-      s += flat(0.4, 0.4, 15.2, 12.2, '#6a55c9') + flat(7.2, 4.6, 1.8, 8.4, '#ddd5fa') + flat(0, 7.6, 16, 1.5, '#ddd5fa') + flat(5.6, 4.6, 5, 3, '#e7e1fc');
-      for (let i = 0; i < 9; i++) s += flat(0.5 + i * 1.8, 8.28, 0.8, 0.14, '#a99be0');
-
-      // Lecture block at the back, with columns, a pediment and a clock tower
-      s += tree(4.4, 1.2, 1.2) + tree(11.7, 1.1, 1.1);
-      s += box(5, 1, 0, 6.2, 2.8, 3, '#f4f7ff') + windows(5, 1, 0.5, 6.2, 2.8, 6, 3, 3, 3);
-      s += box(7, 1.6, 3, 2.2, 1.6, 2.2, '#e6edff') + box(6.85, 1.45, 5.2, 2.5, 1.9, 0.3, '#3d2a8c') + box(7.5, 2, 5.5, 1.2, .8, .7, '#3d2a8c');
-      s += ball(8.1, 3.2, 4.3, 9, '#ffd23f') + box(8.08, 2.2, 6.2, .06, .06, 1, '#e6edff') + poly([[8.1, 2.2, 7.2], [9.1, 2.2, 7], [8.1, 2.2, 6.75]], '#ff7a70');
-      s += box(5.4, 3.8, 0, 5.4, 0.9, 0.3, '#c5d4f5');
-      for (let i = 0; i < 6; i++) s += box(5.65 + i * 0.95, 4.15, 0.3, 0.28, 0.28, 2.2, '#ffffff');
-      s += box(5.4, 3.8, 2.5, 5.4, 0.85, 0.35, '#dfe7fb') + poly([[5.4, 4.65, 2.85], [10.8, 4.65, 2.85], [8.1, 4.65, 3.85]], '#3d2a8c') + front(7.6, 3.81, 0.3, 1, 1.5, '#221a4a');
-
-      // Hostel tower on the left
-      s += box(1, 2.2, 0, 3, 3.2, 5.6, '#ffc9a8') + windows(1, 2.2, 0.3, 3, 3.2, 3, 3, 6, 11) + box(0.85, 2.05, 5.6, 3.3, 3.5, 0.3, '#e2735a') + box(1.5, 2.7, 5.9, .9, .9, .7, '#e9eefc') + box(2.7, 4, 5.9, .7, .7, .45, '#a99be0');
-      s += front(2, 5.4, 0, 1, 1.1, '#221a4a') + box(1.8, 5.4, 1.15, 1.4, 0.5, 0.15, '#e2735a');
-
-      // Canteen on the right with a striped awning and outdoor tables
-      s += box(11.6, 2.6, 0, 3.4, 3.4, 1.9, '#bfeedd') + front(11.9, 6, 0.3, 2.8, 1.05, '#ffd98a') + side(15, 2.9, 0.3, 2.8, 1.05, '#ffd98a') + box(11.45, 2.45, 1.9, 3.7, 3.7, 0.3, '#2f9e79');
-      for (let i = 0; i < 8; i++) s += poly([[11.6 + i * .425, 6, 1.55], [12.025 + i * .425, 6, 1.55], [12.025 + i * .425, 6.8, 1.2], [11.6 + i * .425, 6.8, 1.2]], i % 2 ? '#fff' : '#ff7a70');
-      s += box(13, 3.4, 2.2, .8, .8, .5, '#e9eefc') + ball(13.4, 3.8, 3.1, 7, '#ffffff55') + ball(13.6, 3.6, 3.6, 9, '#ffffff33');
-      [[10.6, 6.4], [12.4, 7.1], [14.3, 7.1]].forEach(([x, y], i) => {
-        s += box(x - .05, y - .05, 0, .1, .1, .5, '#221a4a') + box(x - .4, y - .4, .5, .8, .8, .08, '#fff') + person(x - .6, y, 0, ['#ff7a70', '#ffd23f', '#7c5cff'][i]) + person(x + .55, y + .1, 0, '#3d2a8c');
-      });
-
-      // Fees office and gate at the front
-      s += tree(1.2, 7) + tree(3, 6.7, .8) + lamp(6.6, 7.3) + lamp(9.6, 7.3);
-      s += box(1.6, 9.8, 0, 3.6, 2, 1.7, '#e6dcff') + windows(1.6, 9.8, 0, 3.6, 2, 4, 2, 2, 21) + box(1.45, 9.65, 1.7, 3.9, 2.3, 0.28, '#7c5cff') + box(2.8, 10.5, 1.98, 1.2, .7, .4, '#ffd23f');
-      s += box(6.5, 12.3, 0, .5, .5, 1.8, '#f4f7ff') + box(9.2, 12.3, 0, .5, .5, 1.8, '#f4f7ff') + box(6.5, 12.4, 1.8, 3.2, .3, .45, '#3d2a8c') + ball(6.75, 12.55, 2.1, 4, '#ffe9b0') + ball(9.45, 12.55, 2.1, 4, '#ffe9b0');
-
-      // Bus, lawn and people
-      s += box(10.6, 8, .25, 2.8, .95, 1, '#ffd23f') + [0, 1, 2, 3].map(i => front(10.8 + i * .6, 8.95, .7, .42, .4, '#4b3c8f')).join('') + [11, 12.9].map(x => ball(x, 8.98, .22, 4.5, '#221a4a')).join('');
-      s += tree(11, 10.4) + tree(12.6, 11.3, 1.15) + tree(14.6, 10, .9) + tree(14.4, 12.2) + tree(.8, 12.2, .9) + lamp(11.6, 9.4) + lamp(5.6, 9.4);
-      s += person(7.7, 5.6, 0, '#ff7a70', 'walk') + person(8.4, 6.6, 0, '#fff', 'walk late') + person(7.9, 9.9, 0, '#ffd23f', 'walk') + person(8.3, 11.2, 0, '#7c5cff', 'walk late') + person(4.6, 8.2, 0, '#2f9e79', 'walk') + person(10, 8.5, 0, '#ff7a70');
-      return `<svg viewBox="-240 -100 530 400" role="img" aria-label="An illustrated campus with a lecture hall, hostel, canteen and fees office">${s}</svg>`;
-    }
-
-    // The four cost scenes: a cut-away room each, two walls and a floor.
-    function roomSVG(kind) {
-      const { poly, box, front, side, ball, person } = Iso;
-      const flat = (x, y, w, d, c, z = 0) => poly([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], c);
-      const room = (floor, wallA, wallB, tile) => {
-        let s = box(0, 0, -.4, 6, 6, .4, floor) + box(-.25, 0, 0, .25, 6, 3.6, wallA) + box(0, -.25, 0, 6, .25, 3.6, wallB);
-        for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) if ((i + j) % 2) s += flat(i, j, 1, 1, tile);
-        return s;
-      };
-      const window_ = (x, z) => front(x, 0, z, 1.5, 1.4, '#fff') + front(x + .1, 0, z + .1, 1.3, 1.2, '#3b2a85') + front(x + .7, 0, z + .1, .08, 1.2, '#fff') + ball(x + 1.05, 0, z + .95, 4, '#ffe9b0');
-      let s = '';
-      if (kind === 'class') {
-        s = room('#d9a978', '#dfe8ff', '#eef3ff', '#cf9a68');
-        s += front(1, 0, 1.2, 3.4, 1.7, '#8a6a52') + front(1.1, 0, 1.3, 3.2, 1.5, '#1f6f5c') + front(1.4, 0, 2.3, 1.6, .07, '#fff') + front(1.4, 0, 1.95, 2.3, .07, '#fff') + front(1.4, 0, 1.6, 1.1, .07, '#ffd23f') + ball(5.2, 0, 2.9, 8, '#fff') + ball(5.2, 0, 2.9, 2, '#221a4a');
-        s += person(4.9, 1.1, 0, '#7c5cff') + box(3.6, .9, 0, 1, .6, .9, '#8a6a52');
-        for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
-          const x = .6 + c * 1.8, y = 2.6 + r * 1.7;
-          s += box(x, y, 0, 1.2, .6, .7, '#f1c28f') + box(x + .25, y + .1, .7, .5, .35, .05, '#fff') + person(x + .6, y + .95, 0, ['#5b3df5', '#ff7a70', '#2f9e79', '#ffd23f', '#3d2a8c', '#7c5cff'][r * 3 + c]);
-        }
-      } else if (kind === 'hostel') {
-        s = room('#c99a73', '#ffd9c4', '#ffe7da', '#bf8e66') + window_(2.3, 1.4);
-        s += side(0, 3.4, 1.7, 1.3, 1, '#fff') + side(0, 3.5, 1.8, 1.1, .8, '#ff7a70') + box(.1, .5, 2.4, .5, 1.6, .12, '#8a6a52') + [0, 1, 2, 3].map(i => box(.15, .6 + i * .32, 2.52, .35, .2, .55, ['#5b3df5', '#2f9e79', '#ffd23f', '#7c5cff'][i])).join('');
-        s += box(.3, .4, 0, 1.8, 3.2, .5, '#8a6a52') + box(.35, .45, .5, 1.7, 3.1, .25, '#fff') + box(.35, 1.5, .75, 1.7, 2.05, .12, '#5b3df5') + box(.6, .6, .75, 1.1, .65, .22, '#dfe8ff');
-        s += box(3.9, .4, 0, 1.8, .9, 1, '#e0b186') + box(4.4, .55, 1, .8, .1, .6, '#221a4a') + box(3.95, .6, 1, .12, .12, .8, '#221a4a') + ball(4, .7, 1.9, 6, '#ffd98a') + box(4.3, 1.6, 0, .8, .8, .55, '#3d2a8c') + person(4.7, 2, .55, '#ff7a70');
-        s += flat(2.4, 3.2, 2.4, 1.8, '#ff7a70', .02) + flat(2.65, 3.45, 1.9, 1.3, '#ffd9c4', .03) + box(5.1, 4.6, 0, .5, .5, .5, '#e2735a') + ball(5.35, 4.85, 1, 10, '#2f9e79') + box(2.9, 5, 0, .9, .55, .45, '#7c5cff');
-      } else if (kind === 'food') {
-        s = room('#b9d8cf', '#d3f3e7', '#e4f9f1', '#a9ccc2');
-        s += front(.6, 0, 2.3, 4.6, .8, '#221a4a') + [0, 1, 2, 3].map(i => front(.9 + i * 1.1, 0, 2.55, .7, .1, '#ffd98a') + front(.9 + i * 1.1, 0, 2.8, .5, .08, '#fff')).join('');
-        s += person(1.6, .7, 0, '#fff') + person(3.8, .7, 0, '#fff') + box(.5, 1.1, 0, 4.8, .8, 1, '#2f9e79') + box(.5, 1.1, 1, 4.8, .8, .1, '#eef7f4');
-        s += [0, 1, 2, 3].map(i => box(.85 + i * 1.15, 1.25, 1.1, .7, .45, .18, ['#ffb347', '#ff7a70', '#ffe27a', '#8fd07a'][i])).join('') + ball(1.2, 1.4, 1.9, 6, '#ffffff66') + ball(3.5, 1.4, 2.1, 7, '#ffffff55');
-        s += person(5.3, 2.4, 0, '#7c5cff');
-        [[1.2, 3.4], [3.8, 3.8]].forEach(([x, y]) => {
-          s += person(x + .5, y - .35, 0, '#5b3df5') + box(x, y, .6, 1.3, 1, .12, '#fff') + box(x + .55, y + .4, 0, .2, .2, .6, '#6d8f86') + box(x + .2, y + .2, .72, .4, .35, .08, '#ffb347') + box(x + .8, y + .45, .72, .18, .18, .25, '#5b3df5') + person(x - .35, y + .5, 0, '#ff7a70') + person(x + .7, y + 1.35, 0, '#ffd23f');
-        });
-      } else {
-        s = room('#c7c2e8', '#e6dcff', '#f1ebff', '#b9b3de') + window_(.5, 1.4);
-        s += front(3, 0, 1.6, 2.4, 1.2, '#fff') + [0, 1, 2, 3].map(i => front(3.25, 0, 1.85 + i * .22, 1.9 - i * .25, .07, '#7c5cff')).join('');
-        s += box(.2, 3.4, 0, .9, 2, 2.2, '#a99be0') + [0, 1, 2].map(i => side(1.1, 3.55, .25 + i * .65, 1.7, .5, '#dfe8ff') + side(1.1, 4.2, .45 + i * .65, .4, .09, '#4b3c8f')).join('');
-        s += person(3.6, 1.4, 0, '#3d2a8c') + box(2, 2, 0, 3.2, 1, 1.1, '#7c5cff') + box(2, 2, 1.1, 3.2, 1, .1, '#f7f5ff');
-        s += box(2.4, 2.3, 1.2, .9, .5, .12, '#fff') + box(4.2, 2.2, 1.2, .5, .4, .55, '#221a4a') + [0, 1, 2, 3, 4].map(i => box(3.55, 2.35, 1.2 + i * .1, .42, .42, .08, '#ffd23f')).join('');
-        s += person(2.9, 4, 0, '#ff7a70') + person(3.7, 4.9, 0, '#2f9e79') + box(5, 4.8, 0, .55, .55, .5, '#e2735a') + ball(5.28, 5.08, 1.05, 11, '#2f9e79');
-      }
-      return `<svg viewBox="-112 -82 224 210" aria-hidden="true">${s}</svg>`;
-    }
-
-    /* ------------------------------------------------------------------
-       The one big scene: both bills stack up, block by block, as you scroll.
-       ------------------------------------------------------------------ */
-    const STACK = [
-      { key: 'class', title: 'First, the tuition', blurb: 'The number most brochures lead with.', color: '#ffffff', lines: ['Brochure tuition', 'Tuition changes', 'Scholarship', 'Stipend'] },
-      { key: 'hostel', title: 'Then a place to sleep', blurb: 'Hostel or rent for every year of the course.', color: '#ff9e8f', lines: ['Hostel or rent'] },
-      { key: 'food', title: 'Then every meal', blurb: 'Mess, food and day-to-day spending.', color: '#8b6cff', lines: ['Food and living'] },
-      { key: 'office', title: 'And the deposits', blurb: 'Paid up front. Ask how much comes back.', color: '#fbbf24', lines: ['Deposits'] },
-      { title: 'This is the real bill', blurb: '' }
+    // Side by side: one bar per college on a shared scale, split by where the money goes.
+    const PARTS = [
+      { label: 'Tuition', color: 'var(--ink)', lines: ['Brochure tuition', 'Tuition changes', 'Scholarship', 'Stipend'] },
+      { label: 'Hostel', color: 'var(--blue)', lines: ['Hostel or rent'] },
+      { label: 'Food and living', color: '#d9a441', lines: ['Food and living'] },
+      { label: 'Deposits', color: 'var(--edge)', lines: ['Deposits'] }
     ];
-    let storyStep = 0;
-    let storyData = null;
 
-    function stackSum(part, p, c) {
-      return itemize(p, c).filter(l => part.lines.includes(l.label)).reduce((total, l) => total + l.value, 0);
-    }
-
-    // One block is a round amount of money, chosen so the dearer tower has about 20.
-    function blockSize(maxINR) {
-      const raw = maxINR / 20;
-      const power = Math.pow(10, Math.floor(Math.log10(raw)));
-      return [1, 2, 2.5, 5, 10].map(n => n * power).find(n => n >= raw);
-    }
-
-    function towerSVG(data) {
-      const { box, pt } = Iso;
-      const H = 0.5;
-      const xs = [[0, 7.4], [6.2, 1.2]];
-      let s = '';
-      xs.forEach(([x, y], i) => {
-        s += box(x - .5, y - .5, -.35, 4, 4, .35, i ? '#a33f38' : '#3d2a8c');
-        let level = 0;
-        data.parts[i].forEach((amount, part) => {
-          let left = amount / data.block > .03 ? amount / data.block : 0;
-          let blocks = '';
-          // Fill what is left of the current block first, so every full block is worth the same.
-          while (left > 0.001) {
-            const room = 1 - (level % 1);
-            const take = Math.min(room, left);
-            const gap = take === room ? .07 : 0;
-            blocks += box(x, y, level * H, 3, 3, Math.max(.03, take * H - gap), STACK[part].color);
-            level += take;
-            left -= take;
-          }
-          s += `<g class="slab" data-part="${part}">${blocks}</g>`;
-        });
-      });
-      return `<svg viewBox="-215 -205 430 420" aria-hidden="true">${s}</svg>`;
-    }
-
-    function renderStory(calcs) {
-      const parts = calcs.map(({ p, c }) => STACK.slice(0, 4).map(part => convertAmount(stackSum(part, p, c), p.currency, 'INR')));
-      const block = blockSize(Math.max(...parts.map(list => list.reduce((a, b) => a + Math.max(0, b), 0))));
-      storyData = { calcs, parts, block };
-      document.getElementById('story-towers').innerHTML = towerSVG(storyData);
-      const target = displayCurrency === 'LOCAL' ? 'INR' : displayCurrency;
-      document.getElementById('story-unit').textContent = `Each block in the towers is ${formatValue(convertAmount(block, 'INR', target), target, true).replace('.0', '')}`;
-      document.getElementById('story-steps').innerHTML = STACK.map((part, n) => `
-        <div class="story-card" data-n="${n}">
-          <h3>${part.title}</h3>
-          <p>${part.key ? part.blurb : verdictText(calcs)}</p>
-          ${part.key ? `<div class="story-room">${roomSVG(part.key)}</div>
-          <dl>${calcs.map(({ p, c }, i) => `<div class="col-${i}"><dt><i></i>${p.uni}</dt><dd>${n ? '+ ' : ''}${formatForProg(stackSum(part, p, c), p.currency, true)}</dd></div>`).join('')}</dl>`
-          : '<button class="button" onclick="launchFromHome()">See full comparison</button>'}
+    function renderSides(calcs) {
+      const sums = calcs.map(({ p, c }) => PARTS.map(part => itemize(p, c).filter(l => part.lines.includes(l.label)).reduce((total, l) => total + l.value, 0)));
+      const inr = sums.map((list, i) => list.map(v => Math.max(0, convertAmount(v, calcs[i].p.currency, 'INR'))));
+      const max = Math.max(1, ...inr.map(list => list.reduce((a, b) => a + b, 0)));
+      document.getElementById('sbs-key').innerHTML = PARTS.map(part => `<span><i style="background:${part.color}"></i>${part.label}</span>`).join('');
+      document.getElementById('sbs').innerHTML = calcs.map(({ p, c }, i) => `
+        <div class="sbs-row">
+          <strong>${p.uni}</strong>
+          <span class="sbs-bar" aria-hidden="true">${PARTS.map((part, n) => `<i style="width:${inr[i][n] / max * 100}%;background:${part.color}"></i>`).join('')}</span>
+          <span class="sbs-total">${formatForProg(c.netMid, p.currency, true)}</span>
+          <span class="sbs-nums">${PARTS.map((part, n) => sums[i][n] ? `<span><i style="background:${part.color}"></i>${part.label} <b>${formatForProg(sums[i][n], p.currency, true)}</b></span>` : '').join('')}</span>
         </div>`).join('');
-      setStory(storyStep, true);
-    }
-
-    // Totals count up to what has been stacked so far.
-    function setStory(step, redraw) {
-      if (!storyData || (step === storyStep && !redraw)) return;
-      const before = redraw ? step : storyStep;
-      storyStep = step;
-      const story = document.getElementById('story');
-      story.querySelectorAll('.slab').forEach(el => el.classList.toggle('waiting', Number(el.dataset.part) > step));
-      story.querySelectorAll('.story-card').forEach(el => el.classList.toggle('on', Number(el.dataset.n) === step));
-      story.querySelectorAll('.story-keys button').forEach((el, n) => el.setAttribute('aria-current', n === step));
-      storyData.calcs.forEach(({ p, c }, i) => {
-        const upTo = s => s >= 4 ? c.netMid : STACK.slice(0, s + 1).reduce((total, part) => total + stackSum(part, p, c), 0);
-        const from = upTo(before), to = upTo(step);
-        const el = document.getElementById(`story-total-${i}`);
-        document.getElementById(`story-name-${i}`).textContent = p.uni;
-        const start = performance.now();
-        const tick = now => {
-          if (storyStep !== step) return;
-          const t = motionOK() ? Math.min(1, (now - start) / 600) : 1;
-          el.textContent = formatForProg(from + (to - from) * t, p.currency, true);
-          if (t < 1) requestAnimationFrame(tick);
-        };
-        tick(start);
-      });
-    }
-
-    function storyScroll() {
-      const el = document.getElementById('story');
-      const room = el.offsetHeight - innerHeight;
-      if (room <= 0) return;
-      const progress = Math.max(0, Math.min(.999, -el.getBoundingClientRect().top / room));
-      setStory(Math.floor(progress * STACK.length));
-    }
-    addEventListener('scroll', storyScroll, { passive: true });
-    addEventListener('resize', storyScroll);
-
-    function goStory(step) {
-      const el = document.getElementById('story');
-      const top = el.getBoundingClientRect().top + scrollY + (step + .5) / STACK.length * (el.offsetHeight - innerHeight);
-      scrollTo({ top, behavior: motionOK() ? 'smooth' : 'auto' });
-    }
-
-    // A small desk scene for each stream, in that stream's colour.
-    function streamSVG(kind) {
-      const { box, front, side, ball, person, poly } = Iso;
-      const c = { science: '#6d55f7', commerce: '#0f9f8c', arts: '#ff6b57' }[kind];
-      let s = box(0, 0, -.35, 6, 6, .35, '#ffffff');
-      if (kind === 'science') {
-        s += box(.5, .5, 0, 2.6, 1.1, 1, c) + box(1, .7, 1, 1.5, .15, 1.2, '#221a4a') + front(1.1, .85, 1.1, 1.3, .95, '#9ff0e0') + front(1.25, .85, 1.75, .8, .09, '#221a4a') + front(1.25, .85, 1.45, .55, .09, '#221a4a');
-        s += box(4.2, .7, 0, 1.1, 1.1, 1.4, '#cfc6ff') + box(4.35, .85, 1.4, .8, .8, .7, c) + front(4.5, 1.65, 1.65, .18, .18, '#fff') + front(4.85, 1.65, 1.65, .18, .18, '#fff') + ball(4.75, 1.25, 2.55, 4, '#ff6b57');
-        s += person(1.8, 2.4, 0, '#221a4a') + box(3.4, 3.4, 0, 1.6, 1.6, .25, '#e7e1fc') + box(3.8, 3.8, .25, .8, .8, .8, '#ffb347') + person(2.9, 4.6, 0, c) + ball(5.2, 3.1, 1.9, 9, '#ffd98a');
-      } else if (kind === 'commerce') {
-        [.9, 1.5, 2.2, 3].forEach((h, i) => { s += box(.5 + i * 1.3, .6, 0, .9, .9, h, i === 3 ? c : '#9fded3'); });
-        for (let i = 0; i < 5; i++) s += box(1, 3.6, i * .22, 1, 1, .16, '#fbbf24');
-        for (let i = 0; i < 3; i++) s += box(2.3, 4.2, i * .22, 1, 1, .16, '#fbbf24');
-        s += person(4.2, 3.2, 0, '#221a4a') + person(5, 4.2, 0, c);
-      } else {
-        s += box(.6, .6, 0, 4.2, 1.6, .3, '#ffd9d3');
-        for (let i = 0; i < 4; i++) s += box(.9 + i * 1.05, 1, .3, .4, .4, 1.9, '#ffffff');
-        s += box(.6, .6, 2.2, 4.2, 1.6, .35, c) + poly([[.6, 2.2, 2.55], [4.8, 2.2, 2.55], [2.7, 2.2, 3.6]], '#e0523f');
-        ['#221a4a', c, '#fbbf24'].forEach((col, i) => { s += box(1 + i * .08, 3.8, i * .3, 1.4, 1, .28, col); });
-        s += person(3.4, 3.6, 0, '#6d55f7') + person(4.3, 4.3, 0, c) + ball(5.1, 2.6, 1.3, 11, '#0f9f8c') + box(5, 2.5, 0, .2, .2, 1, '#8a6a52');
-      }
-      return `<svg viewBox="-112 -82 224 210" aria-hidden="true">${s}</svg>`;
     }
 
     function renderStreams() {
       const target = displayCurrency === 'LOCAL' ? 'INR' : displayCurrency;
       ['science', 'commerce', 'arts'].forEach(kind => {
-        const art = document.getElementById(`art-${kind}`);
-        if (!art.firstChild) art.innerHTML = streamSVG(kind);
         const list = PROGRAMS_DB.filter(p => p.stream === kind);
         // Before stipends, so a paid traineeship never reads as free.
         const lowest = Math.min(...list.map(p => convertAmount(calculateProgram(p).grossMid, p.currency, 'INR')));
-        document.getElementById(`meta-${kind}`).textContent = list.length ? `${list.length} program${list.length === 1 ? '' : 's'}, full course from ${formatValue(convertAmount(lowest, 'INR', target), target, true)}` : '';
+        document.getElementById(`fee-${kind}`).textContent = formatValue(convertAmount(lowest, 'INR', target), target, true);
+        document.getElementById(`meta-${kind}`).textContent = `${list.length} programs →`;
       });
     }
 
@@ -1506,14 +1153,9 @@
       document.getElementById('program-list').innerHTML = PROGRAMS_DB.map(p => `<option value="${searchLabel(p)}">${COUNTRIES[p.country].label}</option>`).join('');
       blindMode = false;
       const calcs = [0, 1].map(i => ({ p: homeProgram(i), c: calculateProgram(homeProgram(i)) }));
-      document.getElementById('home-table').innerHTML = costRows(calcs);
+      renderSides(calcs);
       document.getElementById('home-answer').textContent = verdictText(calcs);
-      const campus = document.getElementById('campus');
-      if (!campus.firstChild) campus.innerHTML = campusSVG();
-      renderStory(calcs);
       renderStreams();
-      const count = new Set(PROGRAMS_DB.map(p => p.country)).size;
-      document.getElementById('hero-facts').innerHTML = [`${PROGRAMS_DB.length} programs`, `${count} countries`, 'Official fee links on every comparison'].map(f => `<li>${f}</li>`).join('');
       calcs.forEach(({ p }, i) => {
         document.getElementById(`home-${i ? 'b' : 'a'}-avatar`).textContent = initials(p);
         homeInput(i).value = searchLabel(p);
@@ -2031,7 +1673,7 @@
           plugins: {
             legend: { labels: { color: cssVar('--ink'), usePointStyle: true, boxHeight: 8, font: { family: "Archivo, system-ui, sans-serif", size: 13 } } },
             tooltip: {
-              backgroundColor: '#14143c',
+              backgroundColor: '#14120f',
               padding: 11,
               usePointStyle: true,
               callbacks: {
@@ -2172,7 +1814,7 @@
       const canvas = document.createElement('canvas');
       canvas.width = 1080;
       const ctx = canvas.getContext('2d');
-      const ink = '#111827', grey = '#6b7280', blue = '#4527d9';
+      const ink = '#111827', grey = '#6b7280', blue = '#8a3a17';
       const font = (size, weight = 400) => `${weight} ${size}px Inter, system-ui, sans-serif`;
       await Promise.all([400, 700].map(w => document.fonts?.load(font(20, w)))).catch(() => {});
       const bills = calcs.map(({ p, c }) => itemize(p, c));
@@ -2213,7 +1855,7 @@
         y += 70;
         rule(y);
       });
-      ctx.fillStyle = '#f4f1ff'; ctx.fillRect(60, y + 2, 960, 110);
+      ctx.fillStyle = '#ede6da'; ctx.fillRect(60, y + 2, 960, 110);
       write('You pay', 76, y + 70, 28, ink, 700);
       calcs.forEach(({ p, c }, i) => write(formatForProg(c.netMid, p.currency, true), col(i), y + 74, 46, blue, 700, colW - 20));
       write('collegeclashh.vercel.app. Estimates, so check the official fee pages.', 60, height - 50, 22, grey, 400, 960);
